@@ -60,6 +60,108 @@ resource "vulnetix_factory_settings" "default" {
     ci_fix = {
       enabled = true
     }
+    cli_advisories = {
+      enabled = true
+    }
+    cli_ai_firewall = {
+      enabled = true
+    }
+    cli_aibom = {
+      enabled = true
+    }
+    cli_analyze = {
+      enabled = true
+    }
+    cli_api_surface = {
+      enabled = true
+    }
+    cli_attest = {
+      enabled = true
+    }
+    cli_bom_diff = {
+      enabled = true
+    }
+    cli_bom_hygiene = {
+      enabled = true
+    }
+    cli_cbom_pqc = {
+      enabled = true
+    }
+    cli_cbom_pqc_fix = {
+      enabled = true
+    }
+    cli_config_plan = {
+      enabled = true
+    }
+    cli_containers = {
+      enabled = true
+    }
+    cli_containers_fix = {
+      enabled = true
+    }
+    cli_defend = {
+      enabled = true
+    }
+    cli_gha_onboard = {
+      enabled = true
+    }
+    cli_gha_posture = {
+      enabled = true
+    }
+    cli_gha_posture_fix = {
+      enabled = true
+    }
+    cli_iac = {
+      enabled = true
+    }
+    cli_iac_fix = {
+      enabled = true
+    }
+    cli_ignore_sync = {
+      enabled = true
+    }
+    cli_image = {
+      enabled = true
+    }
+    cli_jail_gate = {
+      enabled = true
+    }
+    cli_license = {
+      enabled = true
+    }
+    cli_malscan = {
+      enabled = true
+    }
+    cli_package_firewall = {
+      enabled = true
+    }
+    cli_sast = {
+      enabled = true
+    }
+    cli_sast_fix = {
+      enabled = true
+    }
+    cli_sbom_publish = {
+      enabled = true
+    }
+    cli_sca = {
+      enabled = true
+    }
+    cli_sca_fix = {
+      enabled = true
+    }
+    cli_scan_nightly = {
+      enabled = true
+    }
+    cli_secrets = {
+      enabled = true
+    }
+    cli_tea_release = {
+      enabled = true
+    }
+    cli_vex_triage = {
+      enabled = true
+    }
     conflict_fix = {
       enabled = true
     }
@@ -71,6 +173,9 @@ resource "vulnetix_factory_settings" "default" {
       enabled = true
     }
     pr_review = {
+      enabled = true
+    }
+    repo_scout = {
       enabled = true
     }
     test_sweep = {
