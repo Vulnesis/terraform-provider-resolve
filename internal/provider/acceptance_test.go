@@ -152,6 +152,7 @@ func TestAccGitHubInstallation(t *testing.T)    { testAccKind(t, "GitHubInstalla
 func TestAccJailExemption(t *testing.T)         { testAccKind(t, "JailExemption") }
 func TestAccJailPolicy(t *testing.T)            { testAccKind(t, "JailPolicy") }
 func TestAccLibraryItem(t *testing.T)           { testAccKind(t, "LibraryItem") }
+func TestAccGuardianSubscription(t *testing.T)  { testAccKind(t, "GuardianSubscription") }
 func TestAccLogSource(t *testing.T)             { testAccKind(t, "LogSource") }
 func TestAccMalwareIoc(t *testing.T)            { testAccKind(t, "MalwareIoc") }
 func TestAccMember(t *testing.T)                { testAccKind(t, "Member") }

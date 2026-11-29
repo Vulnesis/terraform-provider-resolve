@@ -41,6 +41,7 @@ var served = map[string]bool{
 	"LicenseExceptions":     true,
 	"LicensePolicy":         true,
 	"LogSource":             true,
+	"GuardianSubscription":  true,
 	"MalwareIoc":            true,
 	"Member":                true,
 	"MessagingConnection":   true,

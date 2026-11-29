@@ -93,6 +93,108 @@ resource "vulnetix_factory_settings" "default" {
     ci_fix = {
       enabled = true
     }
+    cli_advisories = {
+      enabled = true
+    }
+    cli_ai_firewall = {
+      enabled = true
+    }
+    cli_aibom = {
+      enabled = true
+    }
+    cli_analyze = {
+      enabled = true
+    }
+    cli_api_surface = {
+      enabled = true
+    }
+    cli_attest = {
+      enabled = true
+    }
+    cli_bom_diff = {
+      enabled = true
+    }
+    cli_bom_hygiene = {
+      enabled = true
+    }
+    cli_cbom_pqc = {
+      enabled = true
+    }
+    cli_cbom_pqc_fix = {
+      enabled = true
+    }
+    cli_config_plan = {
+      enabled = true
+    }
+    cli_containers = {
+      enabled = true
+    }
+    cli_containers_fix = {
+      enabled = true
+    }
+    cli_defend = {
+      enabled = true
+    }
+    cli_gha_onboard = {
+      enabled = true
+    }
+    cli_gha_posture = {
+      enabled = true
+    }
+    cli_gha_posture_fix = {
+      enabled = true
+    }
+    cli_iac = {
+      enabled = true
+    }
+    cli_iac_fix = {
+      enabled = true
+    }
+    cli_ignore_sync = {
+      enabled = true
+    }
+    cli_image = {
+      enabled = true
+    }
+    cli_jail_gate = {
+      enabled = true
+    }
+    cli_license = {
+      enabled = true
+    }
+    cli_malscan = {
+      enabled = true
+    }
+    cli_package_firewall = {
+      enabled = true
+    }
+    cli_sast = {
+      enabled = true
+    }
+    cli_sast_fix = {
+      enabled = true
+    }
+    cli_sbom_publish = {
+      enabled = true
+    }
+    cli_sca = {
+      enabled = true
+    }
+    cli_sca_fix = {
+      enabled = true
+    }
+    cli_scan_nightly = {
+      enabled = true
+    }
+    cli_secrets = {
+      enabled = true
+    }
+    cli_tea_release = {
+      enabled = true
+    }
+    cli_vex_triage = {
+      enabled = true
+    }
     conflict_fix = {
       enabled = true
     }
@@ -104,6 +206,9 @@ resource "vulnetix_factory_settings" "default" {
       enabled = false
     }
     pr_review = {
+      enabled = true
+    }
+    repo_scout = {
       enabled = true
     }
     test_sweep = {
@@ -403,6 +508,108 @@ resource "vulnetix_factory_settings" "default" {
     ci_fix = {
       enabled = true
     }
+    cli_advisories = {
+      enabled = true
+    }
+    cli_ai_firewall = {
+      enabled = true
+    }
+    cli_aibom = {
+      enabled = true
+    }
+    cli_analyze = {
+      enabled = true
+    }
+    cli_api_surface = {
+      enabled = true
+    }
+    cli_attest = {
+      enabled = true
+    }
+    cli_bom_diff = {
+      enabled = true
+    }
+    cli_bom_hygiene = {
+      enabled = true
+    }
+    cli_cbom_pqc = {
+      enabled = true
+    }
+    cli_cbom_pqc_fix = {
+      enabled = true
+    }
+    cli_config_plan = {
+      enabled = true
+    }
+    cli_containers = {
+      enabled = true
+    }
+    cli_containers_fix = {
+      enabled = true
+    }
+    cli_defend = {
+      enabled = true
+    }
+    cli_gha_onboard = {
+      enabled = true
+    }
+    cli_gha_posture = {
+      enabled = true
+    }
+    cli_gha_posture_fix = {
+      enabled = true
+    }
+    cli_iac = {
+      enabled = true
+    }
+    cli_iac_fix = {
+      enabled = true
+    }
+    cli_ignore_sync = {
+      enabled = true
+    }
+    cli_image = {
+      enabled = true
+    }
+    cli_jail_gate = {
+      enabled = true
+    }
+    cli_license = {
+      enabled = true
+    }
+    cli_malscan = {
+      enabled = true
+    }
+    cli_package_firewall = {
+      enabled = true
+    }
+    cli_sast = {
+      enabled = true
+    }
+    cli_sast_fix = {
+      enabled = true
+    }
+    cli_sbom_publish = {
+      enabled = true
+    }
+    cli_sca = {
+      enabled = true
+    }
+    cli_sca_fix = {
+      enabled = true
+    }
+    cli_scan_nightly = {
+      enabled = true
+    }
+    cli_secrets = {
+      enabled = true
+    }
+    cli_tea_release = {
+      enabled = true
+    }
+    cli_vex_triage = {
+      enabled = true
+    }
     conflict_fix = {
       enabled = true
     }
@@ -414,6 +621,9 @@ resource "vulnetix_factory_settings" "default" {
       enabled = true
     }
     pr_review = {
+      enabled = true
+    }
+    repo_scout = {
       enabled = true
     }
     test_sweep = {
@@ -764,11 +974,46 @@ Optional:
 
 - `approve_ready` (Attributes) (see [below for nested schema](#nestedatt--defaults--approve_ready))
 - `ci_fix` (Attributes) (see [below for nested schema](#nestedatt--defaults--ci_fix))
+- `cli_advisories` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_advisories))
+- `cli_ai_firewall` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_ai_firewall))
+- `cli_aibom` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_aibom))
+- `cli_analyze` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_analyze))
+- `cli_api_surface` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_api_surface))
+- `cli_attest` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_attest))
+- `cli_bom_diff` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_bom_diff))
+- `cli_bom_hygiene` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_bom_hygiene))
+- `cli_cbom_pqc` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_cbom_pqc))
+- `cli_cbom_pqc_fix` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_cbom_pqc_fix))
+- `cli_config_plan` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_config_plan))
+- `cli_containers` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_containers))
+- `cli_containers_fix` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_containers_fix))
+- `cli_defend` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_defend))
+- `cli_gha_onboard` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_gha_onboard))
+- `cli_gha_posture` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_gha_posture))
+- `cli_gha_posture_fix` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_gha_posture_fix))
+- `cli_iac` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_iac))
+- `cli_iac_fix` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_iac_fix))
+- `cli_ignore_sync` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_ignore_sync))
+- `cli_image` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_image))
+- `cli_jail_gate` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_jail_gate))
+- `cli_license` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_license))
+- `cli_malscan` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_malscan))
+- `cli_package_firewall` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_package_firewall))
+- `cli_sast` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_sast))
+- `cli_sast_fix` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_sast_fix))
+- `cli_sbom_publish` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_sbom_publish))
+- `cli_sca` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_sca))
+- `cli_sca_fix` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_sca_fix))
+- `cli_scan_nightly` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_scan_nightly))
+- `cli_secrets` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_secrets))
+- `cli_tea_release` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_tea_release))
+- `cli_vex_triage` (Attributes) (see [below for nested schema](#nestedatt--defaults--cli_vex_triage))
 - `conflict_fix` (Attributes) (see [below for nested schema](#nestedatt--defaults--conflict_fix))
 - `enabled` (Boolean) The master switch of the default workflows. Off, no default is seeded and none starts. Schema default: `true`.
 - `issue_to_pr` (Attributes) (see [below for nested schema](#nestedatt--defaults--issue_to_pr))
 - `lint_sweep` (Attributes) (see [below for nested schema](#nestedatt--defaults--lint_sweep))
 - `pr_review` (Attributes) (see [below for nested schema](#nestedatt--defaults--pr_review))
+- `repo_scout` (Attributes) (see [below for nested schema](#nestedatt--defaults--repo_scout))
 - `test_sweep` (Attributes) (see [below for nested schema](#nestedatt--defaults--test_sweep))
 
 <a id="nestedatt--defaults--approve_ready"></a>
@@ -785,6 +1030,278 @@ Optional:
 Optional:
 
 - `enabled` (Boolean) Whether the CI fix default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_advisories"></a>
+### Nested Schema for `defaults.cli_advisories`
+
+Optional:
+
+- `enabled` (Boolean) Whether the draft security advisories default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_ai_firewall"></a>
+### Nested Schema for `defaults.cli_ai_firewall`
+
+Optional:
+
+- `enabled` (Boolean) Whether the AI firewall policy default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_aibom"></a>
+### Nested Schema for `defaults.cli_aibom`
+
+Optional:
+
+- `enabled` (Boolean) Whether the AI inventory default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_analyze"></a>
+### Nested Schema for `defaults.cli_analyze`
+
+Optional:
+
+- `enabled` (Boolean) Whether the exposure analysis default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_api_surface"></a>
+### Nested Schema for `defaults.cli_api_surface`
+
+Optional:
+
+- `enabled` (Boolean) Whether the API surface default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_attest"></a>
+### Nested Schema for `defaults.cli_attest`
+
+Optional:
+
+- `enabled` (Boolean) Whether the release provenance check default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_bom_diff"></a>
+### Nested Schema for `defaults.cli_bom_diff`
+
+Optional:
+
+- `enabled` (Boolean) Whether the SBOM change on a pull request default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_bom_hygiene"></a>
+### Nested Schema for `defaults.cli_bom_hygiene`
+
+Optional:
+
+- `enabled` (Boolean) Whether the SBOM hygiene default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_cbom_pqc"></a>
+### Nested Schema for `defaults.cli_cbom_pqc`
+
+Optional:
+
+- `enabled` (Boolean) Whether the cryptography inventory default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_cbom_pqc_fix"></a>
+### Nested Schema for `defaults.cli_cbom_pqc_fix`
+
+Optional:
+
+- `enabled` (Boolean) Whether the cryptography migration default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_config_plan"></a>
+### Nested Schema for `defaults.cli_config_plan`
+
+Optional:
+
+- `enabled` (Boolean) Whether the Vulnetix configuration plan default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_containers"></a>
+### Nested Schema for `defaults.cli_containers`
+
+Optional:
+
+- `enabled` (Boolean) Whether the container findings default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_containers_fix"></a>
+### Nested Schema for `defaults.cli_containers_fix`
+
+Optional:
+
+- `enabled` (Boolean) Whether the container fixes default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_defend"></a>
+### Nested Schema for `defaults.cli_defend`
+
+Optional:
+
+- `enabled` (Boolean) Whether the rules for findings with no fix default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_gha_onboard"></a>
+### Nested Schema for `defaults.cli_gha_onboard`
+
+Optional:
+
+- `enabled` (Boolean) Whether the onboard to Vulnetix workflows default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_gha_posture"></a>
+### Nested Schema for `defaults.cli_gha_posture`
+
+Optional:
+
+- `enabled` (Boolean) Whether the workflow posture default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_gha_posture_fix"></a>
+### Nested Schema for `defaults.cli_gha_posture_fix`
+
+Optional:
+
+- `enabled` (Boolean) Whether the workflow fixes default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_iac"></a>
+### Nested Schema for `defaults.cli_iac`
+
+Optional:
+
+- `enabled` (Boolean) Whether the infrastructure findings default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_iac_fix"></a>
+### Nested Schema for `defaults.cli_iac_fix`
+
+Optional:
+
+- `enabled` (Boolean) Whether the infrastructure fixes default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_ignore_sync"></a>
+### Nested Schema for `defaults.cli_ignore_sync`
+
+Optional:
+
+- `enabled` (Boolean) Whether the suppression sync default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_image"></a>
+### Nested Schema for `defaults.cli_image`
+
+Optional:
+
+- `enabled` (Boolean) Whether the published image inventory default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_jail_gate"></a>
+### Nested Schema for `defaults.cli_jail_gate`
+
+Optional:
+
+- `enabled` (Boolean) Whether the jail gate on a pull request default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_license"></a>
+### Nested Schema for `defaults.cli_license`
+
+Optional:
+
+- `enabled` (Boolean) Whether the licence policy default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_malscan"></a>
+### Nested Schema for `defaults.cli_malscan`
+
+Optional:
+
+- `enabled` (Boolean) Whether the malware scan default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_package_firewall"></a>
+### Nested Schema for `defaults.cli_package_firewall`
+
+Optional:
+
+- `enabled` (Boolean) Whether the package firewall advice default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_sast"></a>
+### Nested Schema for `defaults.cli_sast`
+
+Optional:
+
+- `enabled` (Boolean) Whether the code findings default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_sast_fix"></a>
+### Nested Schema for `defaults.cli_sast_fix`
+
+Optional:
+
+- `enabled` (Boolean) Whether the code fixes default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_sbom_publish"></a>
+### Nested Schema for `defaults.cli_sbom_publish`
+
+Optional:
+
+- `enabled` (Boolean) Whether the SBOM publishing default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_sca"></a>
+### Nested Schema for `defaults.cli_sca`
+
+Optional:
+
+- `enabled` (Boolean) Whether the dependency findings default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_sca_fix"></a>
+### Nested Schema for `defaults.cli_sca_fix`
+
+Optional:
+
+- `enabled` (Boolean) Whether the dependency fixes default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_scan_nightly"></a>
+### Nested Schema for `defaults.cli_scan_nightly`
+
+Optional:
+
+- `enabled` (Boolean) Whether the nightly scan default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_secrets"></a>
+### Nested Schema for `defaults.cli_secrets`
+
+Optional:
+
+- `enabled` (Boolean) Whether the secrets default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_tea_release"></a>
+### Nested Schema for `defaults.cli_tea_release`
+
+Optional:
+
+- `enabled` (Boolean) Whether the release to TEA default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--cli_vex_triage"></a>
+### Nested Schema for `defaults.cli_vex_triage`
+
+Optional:
+
+- `enabled` (Boolean) Whether the VEX triage default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
 
 
 <a id="nestedatt--defaults--conflict_fix"></a>
@@ -817,6 +1334,14 @@ Optional:
 Optional:
 
 - `enabled` (Boolean) Whether the pull request review default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
+
+
+<a id="nestedatt--defaults--repo_scout"></a>
+### Nested Schema for `defaults.repo_scout`
+
+Optional:
+
+- `enabled` (Boolean) Whether the repo scout default workflow is on for the tenant. A repository can still opt out with defaultsOff. Schema default: `true`.
 
 
 <a id="nestedatt--defaults--test_sweep"></a>

@@ -134,6 +134,7 @@ The provider speaks for Vulnesis (vulnes.is) by default: the default `endpoint` 
 | [`vulnetix_jail_policy`](resources/jail_policy) | JailPolicy |
 | [`vulnetix_library_item`](resources/library_item) | LibraryItem |
 | [`vulnetix_log_source`](resources/log_source) | LogSource |
+| [`vulnetix_guardian_subscription`](resources/guardian_subscription) | GuardianSubscription |
 | [`vulnetix_malware_ioc`](resources/malware_ioc) | MalwareIoc |
 | [`vulnetix_member`](resources/member) | Member, owner token |
 | [`vulnetix_messaging_connection`](resources/messaging_connection) | MessagingConnection |

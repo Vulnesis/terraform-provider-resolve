@@ -55,6 +55,74 @@ spec:
       enabled: true
     ci-fix:
       enabled: true
+    cli-advisories:
+      enabled: true
+    cli-ai-firewall:
+      enabled: true
+    cli-aibom:
+      enabled: true
+    cli-analyze:
+      enabled: true
+    cli-api-surface:
+      enabled: true
+    cli-attest:
+      enabled: true
+    cli-bom-diff:
+      enabled: true
+    cli-bom-hygiene:
+      enabled: true
+    cli-cbom-pqc:
+      enabled: true
+    cli-cbom-pqc-fix:
+      enabled: true
+    cli-config-plan:
+      enabled: true
+    cli-containers:
+      enabled: true
+    cli-containers-fix:
+      enabled: true
+    cli-defend:
+      enabled: true
+    cli-gha-onboard:
+      enabled: true
+    cli-gha-posture:
+      enabled: true
+    cli-gha-posture-fix:
+      enabled: true
+    cli-iac:
+      enabled: true
+    cli-iac-fix:
+      enabled: true
+    cli-ignore-sync:
+      enabled: true
+    cli-image:
+      enabled: true
+    cli-jail-gate:
+      enabled: true
+    cli-license:
+      enabled: true
+    cli-malscan:
+      enabled: true
+    cli-package-firewall:
+      enabled: true
+    cli-sast:
+      enabled: true
+    cli-sast-fix:
+      enabled: true
+    cli-sbom-publish:
+      enabled: true
+    cli-sca:
+      enabled: true
+    cli-sca-fix:
+      enabled: true
+    cli-scan-nightly:
+      enabled: true
+    cli-secrets:
+      enabled: true
+    cli-tea-release:
+      enabled: true
+    cli-vex-triage:
+      enabled: true
     conflict-fix:
       enabled: true
     enabled: true
@@ -63,6 +131,8 @@ spec:
     lint-sweep:
       enabled: true
     pr-review:
+      enabled: true
+    repo-scout:
       enabled: true
     test-sweep:
       enabled: true

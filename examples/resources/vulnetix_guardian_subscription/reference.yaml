@@ -1,0 +1,10 @@
+# Every field with a schema default, set to that default, plus the required
+# fields from config-schemas examples/GuardianSubscription/minimal.yaml. reference.tf is the same
+# document as Terraform.
+apiVersion: vulnetix.com/v1
+kind: GuardianSubscription
+metadata:
+  name: default
+spec:
+  maxMonthlyAmountCents: 9900
+  pack: guardian_5
