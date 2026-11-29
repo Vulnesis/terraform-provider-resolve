@@ -57,7 +57,7 @@ func TestMoveRawStateToleratesSchemaDrift(t *testing.T) {
 	}
 }
 
-// A vulnetix_widget created by the pre-3.0.0 provider name moves to
+// A vulnetix_widget created by the vulnetix/resolve (1.x) provider name moves to
 // vulnesis_widget through a moved block: Terraform plans no create or delete,
 // and nothing is written to the server.
 func TestMovedFromVulnetixType(t *testing.T) {

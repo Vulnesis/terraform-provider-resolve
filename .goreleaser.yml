@@ -9,7 +9,7 @@ version: 2
 
 # The registries name archives terraform-provider-{type}_..., and the type in
 # the address vulnesis/resolve is "resolve". Resources are vulnesis_*: the
-# provider's type name (provider.go), which matches the namespace from 3.0.0.
+# provider's type name (provider.go), which matches the vulnesis namespace (from 0.0.1).
 project_name: terraform-provider-resolve
 
 before:

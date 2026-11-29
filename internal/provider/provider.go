@@ -42,7 +42,7 @@ type vulnetixProvider struct {
 	// kinds are the resources served. Tests add kinds generated from test
 	// schemas; a release serves generatedKinds.
 	kinds []kindSpec
-	// typeName overrides the provider type name; tests serve the pre-3.0.0
+	// typeName overrides the provider type name; tests serve the 1.x
 	// name (vulnetix) beside this one to exercise moved blocks. Empty: vulnesis.
 	typeName string
 }
