@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_package_list Resource - vulnetix"
+page_title: "vulnesis_package_list Resource - vulnesis"
 subcategory: ""
 description: |-
   Entries for the tenant's package firewall allow list or deny list. The tenant has one of each; every PackageList contributes its entries to one of them, and owns only the entries it declares. A deny entry always blocks, in every mode, ahead of every other check. An allow entry waives every policy block (thresholds, KEV, exploits, bad actors, end of life, cooldown, version lag) but never an exact-version malware match, a known-bad artifact hash or a malware scan verdict.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_package_list (Resource)
+# vulnesis_package_list (Resource)
 
 Entries for the tenant's package firewall allow list or deny list. The tenant has one of each; every PackageList contributes its entries to one of them, and owns only the entries it declares. A deny entry always blocks, in every mode, ahead of every other check. An allow entry waives every policy block (thresholds, KEV, exploits, bad actors, end of life, cooldown, version lag) but never an exact-version malware match, a known-bad artifact hash or a malware scan verdict.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/PackageList/minimal.yaml.
 
-resource "vulnetix_package_list" "banned" {
+resource "vulnesis_package_list" "banned" {
   name = "banned"
   entries = [
     {
@@ -45,7 +45,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/PackageList/advanced.yaml.
 
-resource "vulnetix_package_list" "first_party" {
+resource "vulnesis_package_list" "first_party" {
   name = "first-party"
   entries = [
     {
@@ -78,7 +78,7 @@ resource "vulnetix_package_list" "first_party" {
   }
 }
 
-resource "vulnetix_package_list" "banned" {
+resource "vulnesis_package_list" "banned" {
   name = "banned"
   entries = [
     {
@@ -105,7 +105,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/PackageList/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_package_list" "banned" {
+resource "vulnesis_package_list" "banned" {
   name = "banned"
   entries = [
     {
@@ -167,5 +167,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing PackageList by its name (metadata.name).
-terraform import vulnetix_package_list.banned banned
+terraform import vulnesis_package_list.banned banned
 ```

@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_messaging_connection Resource - vulnetix"
+page_title: "vulnesis_messaging_connection Resource - vulnesis"
 subcategory: ""
 description: |-
   One destination the messaging centre can send to: a Slack channel, a Microsoft Teams workflow, a Discord or Google Chat incoming webhook, a Jira site, or a signed webhook. MessagingRoute targets, AlertTrigger, ScheduledReport and DetectionRule actions name it by metadata.name. Its credential (a webhook URL, a Jira API token, a Slack bot token) is kept in the tenant's secrets vault as a connector entry, never in the document, an export or a plan. A slack connection is authorized in a browser: apply returns status.phase AwaitingAuthorization and status.authorizationUrl, and the connection sends nothing until a person installs the Vulnetix Slack app from that URL. The type and a Jira site cannot change; declare a new connection under another name instead. Deleting it revokes its vault entry and removes it from every route that targets it. GitHub Issues connections come from the GitHub App installation and cannot be declared here, but a route can still target one by the name export gives it.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_messaging_connection (Resource)
+# vulnesis_messaging_connection (Resource)
 
 One destination the messaging centre can send to: a Slack channel, a Microsoft Teams workflow, a Discord or Google Chat incoming webhook, a Jira site, or a signed webhook. MessagingRoute targets, AlertTrigger, ScheduledReport and DetectionRule actions name it by metadata.name. Its credential (a webhook URL, a Jira API token, a Slack bot token) is kept in the tenant's secrets vault as a connector entry, never in the document, an export or a plan. A slack connection is authorized in a browser: apply returns status.phase AwaitingAuthorization and status.authorizationUrl, and the connection sends nothing until a person installs the Vulnetix Slack app from that URL. The type and a Jira site cannot change; declare a new connection under another name instead. Deleting it revokes its vault entry and removes it from every route that targets it. GitHub Issues connections come from the GitHub App installation and cannot be declared here, but a route can still target one by the name export gives it.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/MessagingConnection/minimal.yaml.
 
-resource "vulnetix_messaging_connection" "security_slack" {
+resource "vulnesis_messaging_connection" "security_slack" {
   name = "security-slack"
   type = "slack"
 }
@@ -53,7 +53,7 @@ variable "siem_webhook_url" {
   ephemeral = true
 }
 
-resource "vulnetix_messaging_connection" "security_slack" {
+resource "vulnesis_messaging_connection" "security_slack" {
   name         = "security-slack"
   display_name = "Security alerts (Slack)"
   paused       = false
@@ -70,7 +70,7 @@ resource "vulnetix_messaging_connection" "security_slack" {
   }
 }
 
-resource "vulnetix_messaging_connection" "platform_teams" {
+resource "vulnesis_messaging_connection" "platform_teams" {
   name           = "platform-teams"
   display_name   = "Platform team (Teams)"
   type           = "teams"
@@ -78,7 +78,7 @@ resource "vulnetix_messaging_connection" "platform_teams" {
   url_wo_version = 1
 }
 
-resource "vulnetix_messaging_connection" "appsec_jira" {
+resource "vulnesis_messaging_connection" "appsec_jira" {
   name         = "appsec-jira"
   display_name = "AppSec Jira"
   jira = {
@@ -92,7 +92,7 @@ resource "vulnetix_messaging_connection" "appsec_jira" {
   type = "jira"
 }
 
-resource "vulnetix_messaging_connection" "siem_webhook" {
+resource "vulnesis_messaging_connection" "siem_webhook" {
   name           = "siem-webhook"
   display_name   = "SIEM intake"
   paused         = true
@@ -111,7 +111,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/MessagingConnection/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_messaging_connection" "security_slack" {
+resource "vulnesis_messaging_connection" "security_slack" {
   name   = "security-slack"
   paused = false
   type   = "slack"
@@ -187,5 +187,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing MessagingConnection by its name (metadata.name).
-terraform import vulnetix_messaging_connection.security_slack security-slack
+terraform import vulnesis_messaging_connection.security_slack security-slack
 ```

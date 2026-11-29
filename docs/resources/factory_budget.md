@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_factory_budget Resource - vulnetix"
+page_title: "vulnesis_factory_budget Resource - vulnesis"
 subcategory: ""
 description: |-
   A Software Factory budget: a limit on the tokens or calls the factory spends, for the whole factory, one GitHub organisation, one repository, one workflow or one step, with alerts and an action at the limit. metadata.name is the budget's name in the console. One budget per scope and provider. The Factory budget (the whole factory, per month, every provider) is set with the budget settings of FactorySettings, not here. Removing the document deletes the budget; its ledger is kept.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_factory_budget (Resource)
+# vulnesis_factory_budget (Resource)
 
 A Software Factory budget: a limit on the tokens or calls the factory spends, for the whole factory, one GitHub organisation, one repository, one workflow or one step, with alerts and an action at the limit. metadata.name is the budget's name in the console. One budget per scope and provider. The Factory budget (the whole factory, per month, every provider) is set with the budget settings of FactorySettings, not here. Removing the document deletes the budget; its ledger is kept.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/FactoryBudget/minimal.yaml.
 
-resource "vulnetix_factory_budget" "org_monthly_tokens" {
+resource "vulnesis_factory_budget" "org_monthly_tokens" {
   name       = "org-monthly-tokens"
   applies_to = "org"
   limit      = 20000000
@@ -41,7 +41,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/FactoryBudget/advanced.yaml.
 
-resource "vulnetix_factory_budget" "patch_train_daily" {
+resource "vulnesis_factory_budget" "patch_train_daily" {
   name            = "patch-train-daily"
   action_at_limit = "pause_run"
   alert_at        = [50, 80, 100]
@@ -56,7 +56,7 @@ resource "vulnetix_factory_budget" "patch_train_daily" {
   }
 }
 
-resource "vulnetix_factory_budget" "patch_step" {
+resource "vulnesis_factory_budget" "patch_step" {
   name            = "patch-step"
   action_at_limit = "downgrade_to_fast"
   applies_to      = "node"
@@ -66,7 +66,7 @@ resource "vulnetix_factory_budget" "patch_step" {
   workflow        = "security-patch-train"
 }
 
-resource "vulnetix_factory_budget" "payments_repo" {
+resource "vulnesis_factory_budget" "payments_repo" {
   name            = "payments-repo"
   action_at_limit = "escalate_human"
   applies_to      = "repo"
@@ -76,7 +76,7 @@ resource "vulnetix_factory_budget" "payments_repo" {
   window          = "month"
 }
 
-resource "vulnetix_factory_budget" "acme_org" {
+resource "vulnesis_factory_budget" "acme_org" {
   name            = "acme-org"
   action_at_limit = "alert_only"
   applies_to      = "org"
@@ -94,7 +94,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/FactoryBudget/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_factory_budget" "org_monthly_tokens" {
+resource "vulnesis_factory_budget" "org_monthly_tokens" {
   name            = "org-monthly-tokens"
   action_at_limit = "alert_only"
   applies_to      = "org"
@@ -149,5 +149,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing FactoryBudget by its name (metadata.name).
-terraform import vulnetix_factory_budget.org_monthly_tokens org-monthly-tokens
+terraform import vulnesis_factory_budget.org_monthly_tokens org-monthly-tokens
 ```

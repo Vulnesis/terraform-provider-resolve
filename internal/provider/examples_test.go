@@ -17,7 +17,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 )
 
-// The generated examples (examples/resources/vulnetix_<kind>) drive a full
+// The generated examples (examples/resources/vulnesis_<kind>) drive a full
 // lifecycle for every served kind, against the fake API in unit tests and
 // against a real tenant in the acceptance tests (acceptance_test.go):
 //
@@ -47,7 +47,7 @@ type example struct {
 
 func loadExample(t *testing.T, k kindSpec, variant string) example {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "..", "examples", "resources", "vulnetix_"+k.TypeName, variant+".tf"))
+	b, err := os.ReadFile(filepath.Join("..", "..", "examples", "resources", "vulnesis_"+k.TypeName, variant+".tf"))
 	if err != nil {
 		t.Fatalf("%s: %v (run go generate ./...)", k.Kind, err)
 	}

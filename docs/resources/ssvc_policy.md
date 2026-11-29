@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_ssvc_policy Resource - vulnetix"
+page_title: "vulnesis_ssvc_policy Resource - vulnesis"
 subcategory: ""
 description: |-
   How the tenant makes its CISA SSVC decision (https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc) for a finding: Track, Track*, Attend or Act. The decision table is the CISA Coordinator table 2.0.3 and is fixed: four decision points (exploitation, automatable, technical impact, mission and well-being) go in. This document configures how Vulnetix's signals become those four values (CEL over the finding variables, and the repository's criticality for mission and well-being), which table cells the organisation reads differently (mapping), which findings it decides by rule instead (overrides), and what each outcome asks of it (outcomes). A field left out takes the default, which is the policy of a tenant with no document. One per tenant.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_ssvc_policy (Resource)
+# vulnesis_ssvc_policy (Resource)
 
 How the tenant makes its CISA SSVC decision (https://www.cisa.gov/stakeholder-specific-vulnerability-categorization-ssvc) for a finding: Track, Track*, Attend or Act. The decision table is the CISA Coordinator table 2.0.3 and is fixed: four decision points (exploitation, automatable, technical impact, mission and well-being) go in. This document configures how Vulnetix's signals become those four values (CEL over the finding variables, and the repository's criticality for mission and well-being), which table cells the organisation reads differently (mapping), which findings it decides by rule instead (overrides), and what each outcome asks of it (outcomes). A field left out takes the default, which is the policy of a tenant with no document. One per tenant.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/SsvcPolicy/minimal.yaml.
 
-resource "vulnetix_ssvc_policy" "default" {
+resource "vulnesis_ssvc_policy" "default" {
 }
 ```
 
@@ -35,7 +35,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/SsvcPolicy/advanced.yaml.
 
-resource "vulnetix_ssvc_policy" "default" {
+resource "vulnesis_ssvc_policy" "default" {
   automatable = "cvss >= 9.0 || epss >= 0.5"
   exploitation = {
     active = "kev || exploitMaturity in ['active', 'weaponized']"
@@ -106,7 +106,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/SsvcPolicy/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_ssvc_policy" "default" {
+resource "vulnesis_ssvc_policy" "default" {
   automatable = "cvss >= 9.0 || epss >= 0.7"
   exploitation = {
     active = "kev || exploitMaturity in ['active', 'weaponized']"
@@ -272,5 +272,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing SsvcPolicy by its name (metadata.name).
-terraform import vulnetix_ssvc_policy.default default
+terraform import vulnesis_ssvc_policy.default default
 ```

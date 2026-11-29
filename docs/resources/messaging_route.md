@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_messaging_route Resource - vulnetix"
+page_title: "vulnesis_messaging_route Resource - vulnesis"
 subcategory: ""
 description: |-
   A messaging workflow: which events go to which messaging connections, filtered how, rendered with which template, and how often. Every event the organisation's producers emit is matched against its routes; a route that takes it renders its template once per target and records each delivery in the console's delivery log. A route whose event types reach a sensitive type (security., vault., or a sensitive Pix event) is marked sensitive: it may then send to a signed webhook only with allowSensitiveWebhook, and to a GitHub repository only when the repository is private. Each change is recorded as a messaging.route.changed event, as a console edit is. Deleting it stops its deliveries; the delivery log is kept.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_messaging_route (Resource)
+# vulnesis_messaging_route (Resource)
 
 A messaging workflow: which events go to which messaging connections, filtered how, rendered with which template, and how often. Every event the organisation's producers emit is matched against its routes; a route that takes it renders its template once per target and records each delivery in the console's delivery log. A route whose event types reach a sensitive type (security.*, vault.*, or a sensitive Pix event) is marked sensitive: it may then send to a signed webhook only with allowSensitiveWebhook, and to a GitHub repository only when the repository is private. Each change is recorded as a messaging.route.changed event, as a console edit is. Deleting it stops its deliveries; the delivery log is kept.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/MessagingRoute/minimal.yaml.
 
-resource "vulnetix_messaging_route" "broken_builds" {
+resource "vulnesis_messaging_route" "broken_builds" {
   name        = "broken-builds"
   event_types = ["scan.build_broken"]
 }
@@ -40,7 +40,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/MessagingRoute/advanced.yaml.
 
-resource "vulnetix_messaging_route" "critical_findings" {
+resource "vulnesis_messaging_route" "critical_findings" {
   name = "critical-findings"
   actor_filter = {
     kinds      = ["service_account"]
@@ -135,7 +135,7 @@ resource "vulnetix_messaging_route" "critical_findings" {
   }
 }
 
-resource "vulnetix_messaging_route" "nightly_digest" {
+resource "vulnesis_messaging_route" "nightly_digest" {
   name = "nightly-digest"
   digest = {
     hour = 8
@@ -157,7 +157,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/MessagingRoute/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_messaging_route" "broken_builds" {
+resource "vulnesis_messaging_route" "broken_builds" {
   name = "broken-builds"
   actor_filter = {
     mode = "any"
@@ -350,5 +350,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing MessagingRoute by its name (metadata.name).
-terraform import vulnetix_messaging_route.broken_builds broken-builds
+terraform import vulnesis_messaging_route.broken_builds broken-builds
 ```

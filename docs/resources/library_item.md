@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_library_item Resource - vulnetix"
+page_title: "vulnesis_library_item Resource - vulnesis"
 subcategory: ""
 description: |-
   One item of the organisation's Belai library that is not an agent or a crew: a skill (an Agent Skills SKILL.md), prompt, command, process, MCP server, repo, budget set, provider set, bash rewrite table, hook bundle or launch configuration. The body is the item exactly as the library stores it, and the item's name is the one the body carries; the library holds one live item of a name per type, and neither the type nor the name can change under a metadata.name. The server checks the body with the library's own validator, the one the console and the Belai CLI use. Every apply that changes it saves a new version; deleting the document hides the item and keeps its versions. An item nobody declared is exported under its name.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_library_item (Resource)
+# vulnesis_library_item (Resource)
 
 One item of the organisation's Belai library that is not an agent or a crew: a skill (an Agent Skills SKILL.md), prompt, command, process, MCP server, repo, budget set, provider set, bash rewrite table, hook bundle or launch configuration. The body is the item exactly as the library stores it, and the item's name is the one the body carries; the library holds one live item of a name per type, and neither the type nor the name can change under a metadata.name. The server checks the body with the library's own validator, the one the console and the Belai CLI use. Every apply that changes it saves a new version; deleting the document hides the item and keeps its versions. An item nobody declared is exported under its name.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/LibraryItem/minimal.yaml.
 
-resource "vulnetix_library_item" "pdf_tools" {
+resource "vulnesis_library_item" "pdf_tools" {
   name = "pdf-tools"
   body = "---\nname: pdf-tools\ndescription: Read, split and merge PDF files.\n---\nUse the pdf tools on the path the user gives.\n"
   type = "skill"
@@ -38,7 +38,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/LibraryItem/advanced.yaml.
 
-resource "vulnetix_library_item" "install_guard" {
+resource "vulnesis_library_item" "install_guard" {
   name = "install-guard"
   body = "{\n  \"name\": \"install-guard\",\n  \"description\": \"Checks package installs before they run\",\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"bash scripts/guard.sh\", \"timeout\": 30}]}\n    ]\n  }\n}\n"
   files = [
@@ -57,7 +57,7 @@ resource "vulnetix_library_item" "install_guard" {
   }
 }
 
-resource "vulnetix_library_item" "triage_prompt" {
+resource "vulnesis_library_item" "triage_prompt" {
   name = "triage-prompt"
   file = "prompts/triage.md"
   type = "prompt"
@@ -73,7 +73,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/LibraryItem/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_library_item" "pdf_tools" {
+resource "vulnesis_library_item" "pdf_tools" {
   name = "pdf-tools"
   body = "---\nname: pdf-tools\ndescription: Read, split and merge PDF files.\n---\nUse the pdf tools on the path the user gives.\n"
   type = "skill"
@@ -132,5 +132,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing LibraryItem by its name (metadata.name).
-terraform import vulnetix_library_item.pdf_tools pdf-tools
+terraform import vulnesis_library_item.pdf_tools pdf-tools
 ```

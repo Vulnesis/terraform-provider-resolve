@@ -8,8 +8,8 @@
 version: 2
 
 # The registries name archives terraform-provider-{type}_..., and the type in
-# the address vulnetix/resolve is "resolve". Resources keep the vulnetix_
-# prefix, which comes from the provider's local name, not from this address.
+# the address vulnesis/resolve is "resolve". Resources are vulnesis_*: the
+# provider's type name (provider.go), which matches the namespace from 3.0.0.
 project_name: terraform-provider-resolve
 
 before:

@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_factory_settings Resource - vulnetix"
+page_title: "vulnesis_factory_settings Resource - vulnesis"
 subcategory: ""
 description: |-
   The Software Factory settings document: the tenant-wide factory settings the console's Settings page edits. One per tenant. Each field is one setting, and its dotted path (autonomy.max) is the key the console, the API and the audit trail name it by. A field left out means the setting's default, so applying a document resets every setting it does not name, and an export lists only the settings that differ from their defaults. Applying saves a new revision of the document through the console's own writer, with one audit entry per changed setting; status.revision is the revision saved. The security scanner settings are the ScannerProfile document, the managed organisations are FactoryManagedOrg documents and the web push defaults (notify.push.defaults) are the NotificationDefaults document, so none of them appears here. Read-only settings (forge.polling.forbidden, firewall_enabled, systemone.min_confidence.adapter) are not part of the document.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_factory_settings (Resource)
+# vulnesis_factory_settings (Resource)
 
 The Software Factory settings document: the tenant-wide factory settings the console's Settings page edits. One per tenant. Each field is one setting, and its dotted path (autonomy.max) is the key the console, the API and the audit trail name it by. A field left out means the setting's default, so applying a document resets every setting it does not name, and an export lists only the settings that differ from their defaults. Applying saves a new revision of the document through the console's own writer, with one audit entry per changed setting; status.revision is the revision saved. The security scanner settings are the ScannerProfile document, the managed organisations are FactoryManagedOrg documents and the web push defaults (notify.push.defaults) are the NotificationDefaults document, so none of them appears here. Read-only settings (forge.polling.forbidden, firewall_enabled, systemone.min_confidence.adapter) are not part of the document.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/FactorySettings/minimal.yaml.
 
-resource "vulnetix_factory_settings" "default" {
+resource "vulnesis_factory_settings" "default" {
 }
 ```
 
@@ -35,7 +35,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/FactorySettings/advanced.yaml.
 
-resource "vulnetix_factory_settings" "default" {
+resource "vulnesis_factory_settings" "default" {
   agents = {
     finalize_at           = 0.8
     max_attempts          = 0
@@ -450,7 +450,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/FactorySettings/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_factory_settings" "default" {
+resource "vulnesis_factory_settings" "default" {
   agents = {
     finalize_at           = 0
     max_attempts          = 0
@@ -1826,5 +1826,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing FactorySettings by its name (metadata.name).
-terraform import vulnetix_factory_settings.default default
+terraform import vulnesis_factory_settings.default default
 ```

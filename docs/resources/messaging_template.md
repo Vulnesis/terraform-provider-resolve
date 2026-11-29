@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_messaging_template Resource - vulnetix"
+page_title: "vulnesis_messaging_template Resource - vulnesis"
 subcategory: ""
 description: |-
   An organisation's own message template, which a MessagingRoute uses instead of the system template for the event type. One template renders for every provider: Slack, Teams, Discord and Google Chat get the title, summary, body, fields, actions and accent; Jira and GitHub Issues get the issue fields; a signed webhook gets the rendered text and, when asked, the event payload. Every text field is a Go text/template run in a sandbox: only the messaging functions are allowed, every value is escaped, and sizes are capped. Plan compiles each field and refuses a template with errors. Every change to content is saved as a new version, noted as applied as code, as a console edit is; earlier versions stay in the template's history. Deleting it is refused while a route outside this apply still uses it.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_messaging_template (Resource)
+# vulnesis_messaging_template (Resource)
 
 An organisation's own message template, which a MessagingRoute uses instead of the system template for the event type. One template renders for every provider: Slack, Teams, Discord and Google Chat get the title, summary, body, fields, actions and accent; Jira and GitHub Issues get the issue fields; a signed webhook gets the rendered text and, when asked, the event payload. Every text field is a Go text/template run in a sandbox: only the messaging functions are allowed, every value is escaped, and sizes are capped. Plan compiles each field and refuses a template with errors. Every change to content is saved as a new version, noted as applied as code, as a console edit is; earlier versions stay in the template's history. Deleting it is refused while a route outside this apply still uses it.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/MessagingTemplate/minimal.yaml.
 
-resource "vulnetix_messaging_template" "plain_title" {
+resource "vulnesis_messaging_template" "plain_title" {
   name = "plain-title"
   content = {
     title = "{{.event.title}}"
@@ -39,7 +39,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/MessagingTemplate/advanced.yaml.
 
-resource "vulnetix_messaging_template" "security_findings" {
+resource "vulnesis_messaging_template" "security_findings" {
   name                 = "security-findings"
   base_system_template = "generic"
   content = {
@@ -94,7 +94,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/MessagingTemplate/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_messaging_template" "plain_title" {
+resource "vulnesis_messaging_template" "plain_title" {
   name = "plain-title"
   content = {
     title = "{{.event.title}}"
@@ -210,5 +210,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing MessagingTemplate by its name (metadata.name).
-terraform import vulnetix_messaging_template.plain_title plain-title
+terraform import vulnesis_messaging_template.plain_title plain-title
 ```

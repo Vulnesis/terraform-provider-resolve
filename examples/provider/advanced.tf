@@ -12,7 +12,7 @@ variable "vulnetix_api_key" {
 # Advanced: every argument, with the ApiKey passed as variables. Set them with
 # TF_VAR_vulnetix_org_id and TF_VAR_vulnetix_api_key, or leave api_key and
 # org_id out and set VULNETIX_API_KEY and VULNETIX_ORG_ID instead.
-provider "vulnetix" {
+provider "vulnesis" {
   # The console API. Defaults to $VULNETIX_ENDPOINT, then
   # https://www.vulnes.is/api/site/v1.
   endpoint = "https://www.vulnes.is/api/site/v1"

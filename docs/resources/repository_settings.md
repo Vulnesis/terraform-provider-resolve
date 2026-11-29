@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_repository_settings Resource - vulnetix"
+page_title: "vulnesis_repository_settings Resource - vulnesis"
 subcategory: ""
 description: |-
   The Software Factory's controls for one repository: the settings panel of the Factory repositories page. The repository must be one the factory can see, through a managed organisation or another signal. metadata.name is the repository lower-cased, with every run of characters other than a to z and 0 to 9 replaced by one hyphen: acme-payments-api for acme/payments-api. A field left out means its default. The asset fields (labels, owner and criticality) describe the repository as an asset of the business: they are stored per repository, shown on the Repositories page, and become the labels, owner and criticality variables of the CEL finding context, so a risk, suppression, jail or gate rule can select on them. They need the saas migration 20261228000000_repository_asset; until it is applied a document that sets one is refused. Deleting the document removes the repository's own settings, so it runs at the tenant's autonomy.default again, removes its monthly token cap and clears its asset fields; the record of the change is kept in the audit trail.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_repository_settings (Resource)
+# vulnesis_repository_settings (Resource)
 
 The Software Factory's controls for one repository: the settings panel of the Factory repositories page. The repository must be one the factory can see, through a managed organisation or another signal. metadata.name is the repository lower-cased, with every run of characters other than a to z and 0 to 9 replaced by one hyphen: acme-payments-api for acme/payments-api. A field left out means its default. The asset fields (labels, owner and criticality) describe the repository as an asset of the business: they are stored per repository, shown on the Repositories page, and become the `labels`, `owner` and `criticality` variables of the CEL finding context, so a risk, suppression, jail or gate rule can select on them. They need the saas migration 20261228000000_repository_asset; until it is applied a document that sets one is refused. Deleting the document removes the repository's own settings, so it runs at the tenant's autonomy.default again, removes its monthly token cap and clears its asset fields; the record of the change is kept in the audit trail.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/RepositorySettings/minimal.yaml.
 
-resource "vulnetix_repository_settings" "acme_payments_api" {
+resource "vulnesis_repository_settings" "acme_payments_api" {
   name       = "acme-payments-api"
   autonomy   = "draft_pr"
   repository = "acme/payments-api"
@@ -38,7 +38,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/RepositorySettings/advanced.yaml.
 
-resource "vulnetix_repository_settings" "acme_payments_api" {
+resource "vulnesis_repository_settings" "acme_payments_api" {
   name = "acme-payments-api"
   asset_labels = {
     data = "pii"
@@ -75,7 +75,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/RepositorySettings/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_repository_settings" "acme_payments_api" {
+resource "vulnesis_repository_settings" "acme_payments_api" {
   name = "acme-payments-api"
   asset_labels = {
   }
@@ -142,5 +142,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing RepositorySettings by its name (metadata.name).
-terraform import vulnetix_repository_settings.acme_payments_api acme-payments-api
+terraform import vulnesis_repository_settings.acme_payments_api acme-payments-api
 ```

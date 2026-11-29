@@ -14,7 +14,7 @@ import (
 func TestStatusPending(t *testing.T) {
 	_, srv := newFakeAPI(t)
 	cfg := providerBlock(srv.URL) + `
-resource "vulnetix_member" "dev" {
+resource "vulnesis_member" "dev" {
   name  = "dev"
   email = "dev@acme.com"
 }
@@ -25,9 +25,9 @@ resource "vulnetix_member" "dev" {
 			{
 				Config: cfg,
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("vulnetix_member.dev", "status.phase", "Pending"),
-					resource.TestCheckResourceAttr("vulnetix_member.dev", "status.extra.invitationExpires", "2026-12-01T00:00:00Z"),
-					resource.TestCheckNoResourceAttr("vulnetix_member.dev", "status.authorization_url"),
+					resource.TestCheckResourceAttr("vulnesis_member.dev", "status.phase", "Pending"),
+					resource.TestCheckResourceAttr("vulnesis_member.dev", "status.extra.invitationExpires", "2026-12-01T00:00:00Z"),
+					resource.TestCheckNoResourceAttr("vulnesis_member.dev", "status.authorization_url"),
 				),
 			},
 			// The refresh before the second plan reads the object again and
@@ -119,7 +119,7 @@ func TestStatusFailedExternal(t *testing.T) {
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{{
 			Config: providerBlock(srv.URL) + `
-resource "vulnetix_saved_search" "bad" {
+resource "vulnesis_saved_search" "bad" {
   name = "refuse-this"
   text = "dns_events"
 }
@@ -161,7 +161,7 @@ func TestMemberIsForbidden(t *testing.T) {
 	for name, block := range map[string]func(url string) string{
 		"apikey": func(url string) string {
 			return `
-provider "vulnetix" {
+provider "vulnesis" {
   endpoint = "` + url + `/v1"
   api_key  = "` + fakeMemberKey + `"
   org_id   = "` + fakeOrg + `"
@@ -170,7 +170,7 @@ provider "vulnetix" {
 		},
 		"bearer": func(url string) string {
 			return `
-provider "vulnetix" {
+provider "vulnesis" {
   endpoint = "` + url + `/v1"
   token    = "` + fakeMemberToken + `"
 }
@@ -183,7 +183,7 @@ provider "vulnetix" {
 				ProtoV6ProviderFactories: testFactories(),
 				Steps: []resource.TestStep{{
 					Config: block(srv.URL) + `
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   severity = "high"
 }
 `,

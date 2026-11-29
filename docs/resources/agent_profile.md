@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_agent_profile Resource - vulnetix"
+page_title: "vulnesis_agent_profile Resource - vulnesis"
 subcategory: ""
 description: |-
   An agent of the organisation's Belai library: the markdown agent definition Belai writes, and the files the agent uses beside it. The profile is identified by the id in the definition's front matter, so the same agent backed up from a host and declared here is one profile, and that id cannot change under a metadata.name. Every apply that changes it saves a new version, as a save in the console does; deleting the document hides the profile and keeps its versions and files. A profile nobody declared is exported under its name.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_agent_profile (Resource)
+# vulnesis_agent_profile (Resource)
 
 An agent of the organisation's Belai library: the markdown agent definition Belai writes, and the files the agent uses beside it. The profile is identified by the id in the definition's front matter, so the same agent backed up from a host and declared here is one profile, and that id cannot change under a metadata.name. Every apply that changes it saves a new version, as a save in the console does; deleting the document hides the profile and keeps its versions and files. A profile nobody declared is exported under its name.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/AgentProfile/minimal.yaml.
 
-resource "vulnetix_agent_profile" "reviewer" {
+resource "vulnesis_agent_profile" "reviewer" {
   name = "reviewer"
   body = "---\nid: 6f1c2b8a-3d4e-4f5a-9b6c-7d8e9f0a1b2c\nname: reviewer\n---\nYou review pull requests for correctness and security.\n"
 }
@@ -37,7 +37,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/AgentProfile/advanced.yaml.
 
-resource "vulnetix_agent_profile" "security_reviewer" {
+resource "vulnesis_agent_profile" "security_reviewer" {
   name = "security-reviewer"
   body = "---\nid: 0b7e4d2c-9a1f-4c3e-8d5b-2f6a7e8c9d01\nname: security-reviewer\ndisplay_name: Security reviewer\npalette: [\"#0f172a\", \"#1e293b\", \"#38bdf8\", \"#f8fafc\"]\n---\nYou review pull requests for injection, authorization and secrets\nhandling, and cite the checklist in checklists/review.md.\n"
   files = [
@@ -55,7 +55,7 @@ resource "vulnetix_agent_profile" "security_reviewer" {
   }
 }
 
-resource "vulnetix_agent_profile" "release_notes" {
+resource "vulnesis_agent_profile" "release_notes" {
   name = "release-notes"
   file = "agents/release-notes.md"
 }
@@ -70,7 +70,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/AgentProfile/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_agent_profile" "reviewer" {
+resource "vulnesis_agent_profile" "reviewer" {
   name = "reviewer"
   body = "---\nid: 6f1c2b8a-3d4e-4f5a-9b6c-7d8e9f0a1b2c\nname: reviewer\n---\nYou review pull requests for correctness and security.\n"
 }
@@ -127,5 +127,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing AgentProfile by its name (metadata.name).
-terraform import vulnetix_agent_profile.reviewer reviewer
+terraform import vulnesis_agent_profile.reviewer reviewer
 ```

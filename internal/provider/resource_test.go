@@ -9,7 +9,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 	"github.com/hashicorp/terraform-plugin-testing/terraform"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
 func spec(t *testing.T, put map[string]any) map[string]any {
@@ -55,7 +55,7 @@ func TestQualityGateLifecycle(t *testing.T) {
 		Steps: []resource.TestStep{
 			{
 				Config: providerBlock(srv.URL) + `
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   severity      = "high"
   block_malware = true
   cooldown_days = 7
@@ -66,12 +66,12 @@ resource "vulnetix_quality_gate" "gate" {
 }
 `,
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("vulnetix_quality_gate.gate", "id", "default"),
-					resource.TestCheckResourceAttr("vulnetix_quality_gate.gate", "name", "default"),
-					resource.TestCheckResourceAttr("vulnetix_quality_gate.gate", "severity", "high"),
-					resource.TestCheckResourceAttr("vulnetix_quality_gate.gate", "eol.block", "true"),
-					resource.TestCheckNoResourceAttr("vulnetix_quality_gate.gate", "version_lag"),
-					resource.TestCheckNoResourceAttr("vulnetix_quality_gate.gate", "eol.severities"),
+					resource.TestCheckResourceAttr("vulnesis_quality_gate.gate", "id", "default"),
+					resource.TestCheckResourceAttr("vulnesis_quality_gate.gate", "name", "default"),
+					resource.TestCheckResourceAttr("vulnesis_quality_gate.gate", "severity", "high"),
+					resource.TestCheckResourceAttr("vulnesis_quality_gate.gate", "eol.block", "true"),
+					resource.TestCheckNoResourceAttr("vulnesis_quality_gate.gate", "version_lag"),
+					resource.TestCheckNoResourceAttr("vulnesis_quality_gate.gate", "eol.severities"),
 					checkPut(t, f, func(body, s map[string]any) error {
 						if body["manager"] != "terraform" {
 							return fmt.Errorf("manager = %v", body["manager"])
@@ -98,7 +98,7 @@ resource "vulnetix_quality_gate" "gate" {
 			},
 			{
 				Config: providerBlock(srv.URL) + `
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   severity = "critical"
   eol = {
     block = true
@@ -107,9 +107,9 @@ resource "vulnetix_quality_gate" "gate" {
 }
 `,
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("vulnetix_quality_gate.gate", "severity", "critical"),
-					resource.TestCheckNoResourceAttr("vulnetix_quality_gate.gate", "block_malware"),
-					resource.TestCheckResourceAttr("vulnetix_quality_gate.gate", "eol.severities.within_30_days", "high"),
+					resource.TestCheckResourceAttr("vulnesis_quality_gate.gate", "severity", "critical"),
+					resource.TestCheckNoResourceAttr("vulnesis_quality_gate.gate", "block_malware"),
+					resource.TestCheckResourceAttr("vulnesis_quality_gate.gate", "eol.severities.within_30_days", "high"),
 					checkPut(t, f, func(_, s map[string]any) error {
 						if _, ok := s["blockMalware"]; ok {
 							return fmt.Errorf("removed argument still sent: %v", s)
@@ -126,7 +126,7 @@ resource "vulnetix_quality_gate" "gate" {
 				// Import reads every field the server holds, including the
 				// ones no configuration set, except a value equal to its
 				// schema default (eol.severities), which reads as unset.
-				ResourceName:  "vulnetix_quality_gate.gate",
+				ResourceName:  "vulnesis_quality_gate.gate",
 				ImportState:   true,
 				ImportStateId: "default",
 				ImportStateCheck: func(states []*terraform.InstanceState) error {
@@ -160,7 +160,7 @@ func TestQualityGateNameIsDefault(t *testing.T) {
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{{
 			Config: providerBlock(srv.URL) + `
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   name     = "other"
   severity = "high"
 }
@@ -168,7 +168,7 @@ resource "vulnetix_quality_gate" "gate" {
 			ExpectError: regexp.MustCompile(`value must be one of`),
 		}, {
 			Config: providerBlock(srv.URL) + `
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   severity = "urgent"
 }
 `,
@@ -180,7 +180,7 @@ resource "vulnetix_quality_gate" "gate" {
 func TestQualityGateDriftAndRemoval(t *testing.T) {
 	f, srv := newFakeAPI(t)
 	cfg := providerBlock(srv.URL) + `
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   severity = "high"
 }
 `
@@ -227,7 +227,7 @@ func TestWidgetShapesAndWriteOnly(t *testing.T) {
 	f, srv := newFakeAPI(t)
 	widget := func(color string, version int, token string) string {
 		return providerBlock(srv.URL) + fmt.Sprintf(`
-resource "vulnetix_widget" "w" {
+resource "vulnesis_widget" "w" {
   name             = "w1"
   color            = %q
   size             = 3
@@ -254,10 +254,10 @@ resource "vulnetix_widget" "w" {
 			{
 				Config: widget("red", 1, "s3cret"),
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("vulnetix_widget.w", "id", "w1"),
-					resource.TestCheckNoResourceAttr("vulnetix_widget.w", "token_wo"),
-					resource.TestCheckResourceAttr("vulnetix_widget.w", "token_wo_version", "1"),
-					resource.TestCheckResourceAttr("vulnetix_widget.w", "rules.0.purl", "pkg:npm/left-pad"),
+					resource.TestCheckResourceAttr("vulnesis_widget.w", "id", "w1"),
+					resource.TestCheckNoResourceAttr("vulnesis_widget.w", "token_wo"),
+					resource.TestCheckResourceAttr("vulnesis_widget.w", "token_wo_version", "1"),
+					resource.TestCheckResourceAttr("vulnesis_widget.w", "rules.0.purl", "pkg:npm/left-pad"),
 					checkPut(t, f, func(_, s map[string]any) error {
 						if s["token"] != "s3cret" {
 							return fmt.Errorf("secret not sent on create: %v", s)
@@ -330,11 +330,11 @@ func TestUnauthorizedIsReported(t *testing.T) {
 				ProtoV6ProviderFactories: testFactories(),
 				Steps: []resource.TestStep{{
 					Config: `
-provider "vulnetix" {
+provider "vulnesis" {
   endpoint = "` + srv.URL + `/v1"
   ` + creds + `
 }
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   severity = "high"
 }
 `,
@@ -355,7 +355,7 @@ func TestCredentialForms(t *testing.T) {
 		"api key": {providerBlock, "ApiKey " + fakeOrg + ":" + fakeAPIKey},
 		"api key with the org prefix": {func(url string) string {
 			return `
-provider "vulnetix" {
+provider "vulnesis" {
   endpoint = "` + url + `/v1"
   api_key  = "` + fakeOrg + ":" + fakeAPIKey + `"
   org_id   = "` + fakeOrg + `"
@@ -370,7 +370,7 @@ provider "vulnetix" {
 				ProtoV6ProviderFactories: testFactories(),
 				Steps: []resource.TestStep{{
 					Config: tc.block(srv.URL) + `
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   severity = "high"
 }
 `,
@@ -397,10 +397,10 @@ func TestCredentialsFromEnvironment(t *testing.T) {
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{{
 			Config: `
-provider "vulnetix" {
+provider "vulnesis" {
   endpoint = "` + srv.URL + `/v1"
 }
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   severity = "high"
 }
 `,
@@ -432,11 +432,11 @@ func TestCredentialConflicts(t *testing.T) {
 				ProtoV6ProviderFactories: testFactories(),
 				Steps: []resource.TestStep{{
 					Config: `
-provider "vulnetix" {
+provider "vulnesis" {
   endpoint = "` + srv.URL + `/v1"
   ` + tc.creds + `
 }
-resource "vulnetix_quality_gate" "gate" {
+resource "vulnesis_quality_gate" "gate" {
   severity = "high"
 }
 `,
@@ -462,7 +462,7 @@ func TestNamePatternOnlyForNewNames(t *testing.T) {
 	}
 	cfg := func(name, extra string) string {
 		return providerBlock(srv.URL) + fmt.Sprintf(`
-resource "vulnetix_widget" "w" {
+resource "vulnesis_widget" "w" {
   name  = %q
   color = "red"
 }
@@ -478,11 +478,11 @@ resource "vulnetix_widget" "w" {
 			{
 				Config: cfg("AWS Instances", `
 import {
-  to = vulnetix_widget.w
+  to = vulnesis_widget.w
   id = "AWS Instances"
 }
 `),
-				Check: resource.TestCheckResourceAttr("vulnetix_widget.w", "id", "AWS Instances"),
+				Check: resource.TestCheckResourceAttr("vulnesis_widget.w", "id", "AWS Instances"),
 			},
 			{
 				Config:   cfg("AWS Instances", ""),

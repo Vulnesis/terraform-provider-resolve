@@ -15,7 +15,7 @@ import (
 
 // Acceptance tests run against a real server and change the tenant's
 // configuration: each creates, updates, imports and destroys the objects in
-// its kind's examples (examples/resources/vulnetix_<kind>), including
+// its kind's examples (examples/resources/vulnesis_<kind>), including
 // singletons such as the QualityGate. Point them at a test tenant only.
 //
 //	TF_ACC=1 VULNETIX_ENDPOINT=https://www.vulnetix.com/api/site/v1 \
@@ -81,7 +81,7 @@ func TestAccGate(t *testing.T) {
 
 func accFactories() map[string]func() (tfprotov6.ProviderServer, error) {
 	return map[string]func() (tfprotov6.ProviderServer, error){
-		"vulnetix": providerserver.NewProtocol6WithError(New("acc")()),
+		"vulnesis": providerserver.NewProtocol6WithError(New("acc")()),
 	}
 }
 
@@ -118,10 +118,10 @@ func TestAccKinds(t *testing.T) {
 		PreCheck:                 func() { accPreCheck(t) },
 		ProtoV6ProviderFactories: accFactories(),
 		Steps: []resource.TestStep{{
-			Config: `data "vulnetix_kinds" "all" {}`,
+			Config: `data "vulnesis_kinds" "all" {}`,
 			Check: resource.ComposeAggregateTestCheckFunc(
-				resource.TestCheckResourceAttr("data.vulnetix_kinds.all", "api_version", "vulnetix.com/v1"),
-				resource.TestCheckTypeSetElemNestedAttrs("data.vulnetix_kinds.all", "kinds.*", map[string]string{"kind": "QualityGate"}),
+				resource.TestCheckResourceAttr("data.vulnesis_kinds.all", "api_version", "vulnetix.com/v1"),
+				resource.TestCheckTypeSetElemNestedAttrs("data.vulnesis_kinds.all", "kinds.*", map[string]string{"kind": "QualityGate"}),
 			),
 		}},
 	})

@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_factory_managed_org Resource - vulnetix"
+page_title: "vulnesis_factory_managed_org Resource - vulnesis"
 subcategory: ""
 description: |-
   An organisation or user account the Software Factory manages: the switch on the Factory organisations page. The account must already be connected, through the Vulnetix GitHub App or a forge connection, and active. Which of its repositories the App can reach is chosen on GitHub when the App is installed; this document does not change that, and status reports it (installationId, repositorySelection, repoCount). metadata.name is the account lower-cased, with every run of characters other than a to z and 0 to 9 replaced by one hyphen: acme-platform for acme-platform, codeberg-org-acme for codeberg.org/acme. Applying also keeps the scope.orgs setting of the factory settings document in step. Deleting the document stops managing the account; the record is kept, so managing it again restores it.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_factory_managed_org (Resource)
+# vulnesis_factory_managed_org (Resource)
 
 An organisation or user account the Software Factory manages: the switch on the Factory organisations page. The account must already be connected, through the Vulnetix GitHub App or a forge connection, and active. Which of its repositories the App can reach is chosen on GitHub when the App is installed; this document does not change that, and status reports it (installationId, repositorySelection, repoCount). metadata.name is the account lower-cased, with every run of characters other than a to z and 0 to 9 replaced by one hyphen: acme-platform for acme-platform, codeberg-org-acme for codeberg.org/acme. Applying also keeps the scope.orgs setting of the factory settings document in step. Deleting the document stops managing the account; the record is kept, so managing it again restores it.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/FactoryManagedOrg/minimal.yaml.
 
-resource "vulnetix_factory_managed_org" "acme_platform" {
+resource "vulnesis_factory_managed_org" "acme_platform" {
   name    = "acme-platform"
   account = "acme-platform"
 }
@@ -37,7 +37,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/FactoryManagedOrg/advanced.yaml.
 
-resource "vulnetix_factory_managed_org" "acme_platform" {
+resource "vulnesis_factory_managed_org" "acme_platform" {
   name    = "acme-platform"
   account = "Acme-Platform"
   labels = {
@@ -48,7 +48,7 @@ resource "vulnetix_factory_managed_org" "acme_platform" {
   }
 }
 
-resource "vulnetix_factory_managed_org" "codeberg_org_acme" {
+resource "vulnesis_factory_managed_org" "codeberg_org_acme" {
   name    = "codeberg-org-acme"
   account = "codeberg.org/acme"
 }
@@ -63,7 +63,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/FactoryManagedOrg/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_factory_managed_org" "acme_platform" {
+resource "vulnesis_factory_managed_org" "acme_platform" {
   name    = "acme-platform"
   account = "acme-platform"
 }
@@ -105,5 +105,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing FactoryManagedOrg by its name (metadata.name).
-terraform import vulnetix_factory_managed_org.acme_platform acme-platform
+terraform import vulnesis_factory_managed_org.acme_platform acme-platform
 ```

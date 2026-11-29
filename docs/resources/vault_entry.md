@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_vault_entry Resource - vulnetix"
+page_title: "vulnesis_vault_entry Resource - vulnesis"
 subcategory: ""
 description: |-
   One secret in the tenant's vault: an AI provider key, an environment variable for Pix sandboxes and Belai hosts, or a provider management key, with the grants that say where it may be used. The value is encrypted with KMS before it is stored, is sent once by the client, and is never exported, shown in a plan or returned by any endpoint. No grant means no access, and inside one entry a deny beats an allow. Two active entries that fill the same slot (a provider for provider keys, a variable name for environment variables) may not cover the same subject: a plan that would create such an overlap is refused. Deleting the document revokes the entry: its value is destroyed and it covers nothing, and the vault keeps a stub with its history. Connector secrets (forge tokens, the Wiz client secret) are not VaultEntry documents: they are created through their integration kinds. Automatic rotation is set up in the console and an apply leaves it as it is.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_vault_entry (Resource)
+# vulnesis_vault_entry (Resource)
 
 One secret in the tenant's vault: an AI provider key, an environment variable for Pix sandboxes and Belai hosts, or a provider management key, with the grants that say where it may be used. The value is encrypted with KMS before it is stored, is sent once by the client, and is never exported, shown in a plan or returned by any endpoint. No grant means no access, and inside one entry a deny beats an allow. Two active entries that fill the same slot (a provider for provider keys, a variable name for environment variables) may not cover the same subject: a plan that would create such an overlap is refused. Deleting the document revokes the entry: its value is destroyed and it covers nothing, and the vault keeps a stub with its history. Connector secrets (forge tokens, the Wiz client secret) are not VaultEntry documents: they are created through their integration kinds. Automatic rotation is set up in the console and an apply leaves it as it is.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/VaultEntry/minimal.yaml.
 
-resource "vulnetix_vault_entry" "npm_token" {
+resource "vulnesis_vault_entry" "npm_token" {
   name       = "npm-token"
   entry_name = "NPM_TOKEN"
   type       = "env"
@@ -57,7 +57,7 @@ variable "openai_admin_value" {
   ephemeral = true
 }
 
-resource "vulnetix_vault_entry" "anthropic_production" {
+resource "vulnesis_vault_entry" "anthropic_production" {
   name       = "anthropic-production"
   entry_name = "Anthropic production"
   expires_at = "2027-06-30T00:00:00Z"
@@ -85,7 +85,7 @@ resource "vulnetix_vault_entry" "anthropic_production" {
   }
 }
 
-resource "vulnetix_vault_entry" "npm_token" {
+resource "vulnesis_vault_entry" "npm_token" {
   name       = "npm-token"
   entry_name = "NPM_TOKEN"
   grants = [
@@ -104,7 +104,7 @@ resource "vulnetix_vault_entry" "npm_token" {
   value_wo_version = 1
 }
 
-resource "vulnetix_vault_entry" "openai_admin" {
+resource "vulnesis_vault_entry" "openai_admin" {
   name             = "openai-admin"
   entry_name       = "OpenAI admin"
   provider_slug    = "openai"
@@ -123,7 +123,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/VaultEntry/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_vault_entry" "npm_token" {
+resource "vulnesis_vault_entry" "npm_token" {
   name       = "npm-token"
   entry_name = "NPM_TOKEN"
   type       = "env"
@@ -188,5 +188,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing VaultEntry by its name (metadata.name).
-terraform import vulnetix_vault_entry.npm_token npm-token
+terraform import vulnesis_vault_entry.npm_token npm-token
 ```

@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_detection_rule Resource - vulnetix"
+page_title: "vulnesis_detection_rule Resource - vulnesis"
 subcategory: ""
 description: |-
   A Guardian alert rule: a detection run on a schedule over the tenant's logs, raising alerts. Name exactly one of body, file, searchRef, countermeasure, sigmahq or ioc. body and file are the tenant's own rule; the others run a rule Guardian already has, which can be tuned (level, threshold, suppressions, timing) but not edited. A rule whose detection does not compile, or names a log source Guardian has no table for, is stored turned off. The plan caps how many rules run at once. Deleting one that an AlertTrigger still uses is refused.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_detection_rule (Resource)
+# vulnesis_detection_rule (Resource)
 
 A Guardian alert rule: a detection run on a schedule over the tenant's logs, raising alerts. Name exactly one of body, file, searchRef, countermeasure, sigmahq or ioc. body and file are the tenant's own rule; the others run a rule Guardian already has, which can be tuned (level, threshold, suppressions, timing) but not edited. A rule whose detection does not compile, or names a log source Guardian has no table for, is stored turned off. The plan caps how many rules run at once. Deleting one that an AlertTrigger still uses is refused.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/DetectionRule/minimal.yaml.
 
-resource "vulnetix_detection_rule" "sigmahq_aws_root_login" {
+resource "vulnesis_detection_rule" "sigmahq_aws_root_login" {
   name    = "sigmahq-aws-root-login"
   sigmahq = "rules/cloud/aws/cloudtrail/aws_root_account_usage.yml"
 }
@@ -40,7 +40,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/DetectionRule/advanced.yaml.
 
-resource "vulnetix_detection_rule" "dynamic_dns" {
+resource "vulnesis_detection_rule" "dynamic_dns" {
   name               = "dynamic-dns"
   body               = "title: Dynamic DNS lookup\nid: 6f3e0c52-0d4b-4c8e-9a51-2a6b9a0e7d10\nlevel: medium\nlogsource:\n  category: dns_query\ndetection:\n  selection:\n    QueryName|endswith:\n      - .duckdns.org\n      - .no-ip.org\n  condition: selection\n"
   display_name       = "Dynamic DNS lookup"
@@ -81,7 +81,7 @@ resource "vulnetix_detection_rule" "dynamic_dns" {
   }
 }
 
-resource "vulnetix_detection_rule" "brute_force_file" {
+resource "vulnesis_detection_rule" "brute_force_file" {
   name         = "brute-force-file"
   display_name = "SSH brute force"
   enabled      = false
@@ -90,14 +90,14 @@ resource "vulnetix_detection_rule" "brute_force_file" {
   level        = "high"
 }
 
-resource "vulnetix_detection_rule" "dns_search_rule" {
+resource "vulnesis_detection_rule" "dns_search_rule" {
   name         = "dns-search-rule"
   interval_sec = 600
   level        = "low"
   search_ref   = "dynamic-dns-lookups"
 }
 
-resource "vulnetix_detection_rule" "log4shell_countermeasure" {
+resource "vulnesis_detection_rule" "log4shell_countermeasure" {
   name              = "log4shell-countermeasure"
   countermeasure    = "3b1f8a62-7d2e-4c41-9a0b-5e6f7c8d9e01"
   interval_sec      = 300
@@ -107,14 +107,14 @@ resource "vulnetix_detection_rule" "log4shell_countermeasure" {
   }
 }
 
-resource "vulnetix_detection_rule" "sigmahq_aws_root_login" {
+resource "vulnesis_detection_rule" "sigmahq_aws_root_login" {
   name         = "sigmahq-aws-root-login"
   level        = "high"
   sigmahq      = "rules/cloud/aws/cloudtrail/aws_root_account_usage.yml"
   suppress_sec = 3600
 }
 
-resource "vulnetix_detection_rule" "indicator_domains" {
+resource "vulnesis_detection_rule" "indicator_domains" {
   name               = "indicator-domains"
   display_name       = "Indicator domain resolved"
   ioc                = "ioc-dns"
@@ -132,7 +132,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/DetectionRule/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_detection_rule" "sigmahq_aws_root_login" {
+resource "vulnesis_detection_rule" "sigmahq_aws_root_login" {
   name               = "sigmahq-aws-root-login"
   enabled            = true
   interval_sec       = 60
@@ -231,5 +231,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing DetectionRule by its name (metadata.name).
-terraform import vulnetix_detection_rule.sigmahq_aws_root_login sigmahq-aws-root-login
+terraform import vulnesis_detection_rule.sigmahq_aws_root_login sigmahq-aws-root-login
 ```

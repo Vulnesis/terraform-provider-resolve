@@ -232,20 +232,20 @@ func TestExampleHCL(t *testing.T) {
 		t.Fatal(err)
 	}
 	read := func(name string) string {
-		b, err := os.ReadFile(filepath.Join(out, "vulnetix_widget", name))
+		b, err := os.ReadFile(filepath.Join(out, "vulnesis_widget", name))
 		if err != nil {
 			t.Fatal(err)
 		}
 		return string(b)
 	}
 	minimal := read("minimal.tf")
-	if !strings.Contains(minimal, `resource "vulnetix_widget" "w1" {`) || !strings.Contains(minimal, `color = "red"`) {
+	if !strings.Contains(minimal, `resource "vulnesis_widget" "w1" {`) || !strings.Contains(minimal, `color = "red"`) {
 		t.Errorf("minimal.tf:\n%s", minimal)
 	}
 	adv := read("advanced.tf")
 	for _, want := range []string{
-		`resource "vulnetix_widget" "r_1st_widget" {`,
-		`resource "vulnetix_widget" "r_1st_widget_2" {`,
+		`resource "vulnesis_widget" "r_1st_widget" {`,
+		`resource "vulnesis_widget" "r_1st_widget_2" {`,
 		`variable "r_1st_widget_token" {`,
 		`variable "r_1st_widget_nested_webhook_secret" {`,
 		`ephemeral = true`,
@@ -265,7 +265,7 @@ func TestExampleHCL(t *testing.T) {
 			t.Errorf("advanced.tf lacks %s:\n%s", want, adv)
 		}
 	}
-	if imp := read("import.sh"); !strings.Contains(imp, "terraform import vulnetix_widget.w1 w1") {
+	if imp := read("import.sh"); !strings.Contains(imp, "terraform import vulnesis_widget.w1 w1") {
 		t.Errorf("import.sh: %s", imp)
 	}
 
@@ -341,7 +341,7 @@ func TestExampleHCLSingletonAlternatives(t *testing.T) {
 	}
 	s := string(hcl)
 	if strings.Count(s, "\nresource ") != 1 || !strings.Contains(s, "# Or, instead") ||
-		!strings.Contains(s, `# resource "vulnetix_widget" "default_2" {`) || !strings.Contains(s, `#   color = "blue"`) {
+		!strings.Contains(s, `# resource "vulnesis_widget" "default_2" {`) || !strings.Contains(s, `#   color = "blue"`) {
 		t.Errorf("advanced.tf:\n%s", s)
 	}
 }
@@ -406,7 +406,7 @@ func TestReferenceDocumentsValid(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
-	matches, err := filepath.Glob(filepath.Join("..", "..", "examples", "resources", "vulnetix_*", "reference.yaml"))
+	matches, err := filepath.Glob(filepath.Join("..", "..", "examples", "resources", "vulnesis_*", "reference.yaml"))
 	if err != nil || len(matches) == 0 {
 		t.Fatalf("no reference.yaml files: %v", err)
 	}

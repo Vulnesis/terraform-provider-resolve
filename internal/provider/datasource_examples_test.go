@@ -9,12 +9,12 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
 // The data source examples are written by hand: unlike the resources, no
 // config-schemas example describes them. So every data source must have one
-// (examples/data-sources/vulnetix_<name>/data-source.tf, which tfplugindocs
+// (examples/data-sources/vulnesis_<name>/data-source.tf, which tfplugindocs
 // renders), and each must plan and apply against the fake API, so an
 // example cannot drift from the schema.
 func TestDataSourceExamples(t *testing.T) {
@@ -33,7 +33,7 @@ func TestDataSourceExamples(t *testing.T) {
 
 	for _, newDS := range New("test")().DataSources(context.Background()) {
 		var md datasource.MetadataResponse
-		newDS().Metadata(context.Background(), datasource.MetadataRequest{ProviderTypeName: "vulnetix"}, &md)
+		newDS().Metadata(context.Background(), datasource.MetadataRequest{ProviderTypeName: "vulnesis"}, &md)
 		t.Run(md.TypeName, func(t *testing.T) {
 			b, err := os.ReadFile(filepath.Join("..", "..", "examples", "data-sources", md.TypeName, "data-source.tf"))
 			if err != nil {

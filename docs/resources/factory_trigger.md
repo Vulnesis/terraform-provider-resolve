@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_factory_trigger Resource - vulnetix"
+page_title: "vulnesis_factory_trigger Resource - vulnesis"
 subcategory: ""
 description: |-
   Something that starts a Software Factory workflow: a GitHub webhook event, a finding, an issue label, a kanban card move, a firewall sighting, or a person pressing Run. A trigger is a trigger node in the workflow's graph whose id is metadata.name (at most 40 characters), so applying one saves and publishes a new version of the workflow, the same as adding the trigger in the workflow builder; the workflow must be published and must not hold an unpublished draft. A trigger node the workflow already has under that id is adopted. A schedule is a FactorySchedule. Conditions are typed fields: the console takes no expression for a trigger. A trigger is on while its workflow is on. Removing the document removes the node and publishes the workflow again.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_factory_trigger (Resource)
+# vulnesis_factory_trigger (Resource)
 
 Something that starts a Software Factory workflow: a GitHub webhook event, a finding, an issue label, a kanban card move, a firewall sighting, or a person pressing Run. A trigger is a trigger node in the workflow's graph whose id is metadata.name (at most 40 characters), so applying one saves and publishes a new version of the workflow, the same as adding the trigger in the workflow builder; the workflow must be published and must not hold an unpublished draft. A trigger node the workflow already has under that id is adopted. A schedule is a FactorySchedule. Conditions are typed fields: the console takes no expression for a trigger. A trigger is on while its workflow is on. Removing the document removes the node and publishes the workflow again.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/FactoryTrigger/minimal.yaml.
 
-resource "vulnetix_factory_trigger" "run_now" {
+resource "vulnesis_factory_trigger" "run_now" {
   name     = "run-now"
   start_at = ["scan"]
   type     = "manual"
@@ -42,7 +42,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/FactoryTrigger/advanced.yaml.
 
-resource "vulnetix_factory_trigger" "pr_opened" {
+resource "vulnesis_factory_trigger" "pr_opened" {
   name = "pr-opened"
   conditions = {
     actions     = ["opened", "synchronize", "reopened"]
@@ -78,7 +78,7 @@ resource "vulnetix_factory_trigger" "pr_opened" {
   }
 }
 
-resource "vulnetix_factory_trigger" "push_default_branch" {
+resource "vulnesis_factory_trigger" "push_default_branch" {
   name = "push-default-branch"
   conditions = {
     base_branch  = ["@default"]
@@ -92,7 +92,7 @@ resource "vulnetix_factory_trigger" "push_default_branch" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "ci_failed" {
+resource "vulnesis_factory_trigger" "ci_failed" {
   name = "ci-failed"
   conditions = {
     conclusion = ["failure", "timed_out"]
@@ -103,7 +103,7 @@ resource "vulnetix_factory_trigger" "ci_failed" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "dependabot_critical" {
+resource "vulnesis_factory_trigger" "dependabot_critical" {
   name = "dependabot-critical"
   conditions = {
     severity = ["critical", "high"]
@@ -114,7 +114,7 @@ resource "vulnetix_factory_trigger" "dependabot_critical" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "production_deploy" {
+resource "vulnesis_factory_trigger" "production_deploy" {
   name = "production-deploy"
   conditions = {
     conclusion  = ["failure"]
@@ -126,7 +126,7 @@ resource "vulnetix_factory_trigger" "production_deploy" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "image_published" {
+resource "vulnesis_factory_trigger" "image_published" {
   name = "image-published"
   conditions = {
     package_type = ["container"]
@@ -137,7 +137,7 @@ resource "vulnetix_factory_trigger" "image_published" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "changes_requested" {
+resource "vulnesis_factory_trigger" "changes_requested" {
   name = "changes-requested"
   conditions = {
     review_state = ["changes_requested"]
@@ -148,7 +148,7 @@ resource "vulnetix_factory_trigger" "changes_requested" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "security_label" {
+resource "vulnesis_factory_trigger" "security_label" {
   name              = "security-label"
   debounce_seconds  = 30
   label             = "belai:security"
@@ -158,7 +158,7 @@ resource "vulnetix_factory_trigger" "security_label" {
   workflow          = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "critical_finding" {
+resource "vulnesis_factory_trigger" "critical_finding" {
   name     = "critical-finding"
   severity = ["critical", "high"]
   start_at = ["scan"]
@@ -166,7 +166,7 @@ resource "vulnetix_factory_trigger" "critical_finding" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "card_to_ready" {
+resource "vulnesis_factory_trigger" "card_to_ready" {
   name      = "card-to-ready"
   from_list = "backlog"
   start_at  = ["scan"]
@@ -175,7 +175,7 @@ resource "vulnetix_factory_trigger" "card_to_ready" {
   workflow  = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "new_package" {
+resource "vulnesis_factory_trigger" "new_package" {
   name              = "new-package"
   decision          = ["block"]
   ecosystems        = ["npm", "pypi"]
@@ -189,7 +189,7 @@ resource "vulnetix_factory_trigger" "new_package" {
   workflow          = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "new_mcp_server" {
+resource "vulnesis_factory_trigger" "new_mcp_server" {
   name     = "new-mcp-server"
   event    = "ai.capability_first_seen"
   kinds    = ["mcp_server", "skill"]
@@ -199,7 +199,7 @@ resource "vulnetix_factory_trigger" "new_mcp_server" {
   workflow = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "sandbox_egress" {
+resource "vulnesis_factory_trigger" "sandbox_egress" {
   name      = "sandbox-egress"
   event     = "egress.host_first_seen"
   sandboxes = ["build-sandbox"]
@@ -209,7 +209,7 @@ resource "vulnetix_factory_trigger" "sandbox_egress" {
   workflow  = "security-patch-train"
 }
 
-resource "vulnetix_factory_trigger" "guardian_dns" {
+resource "vulnesis_factory_trigger" "guardian_dns" {
   name       = "guardian-dns"
   categories = ["dns"]
   event      = "siem.fired"
@@ -232,7 +232,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/FactoryTrigger/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_factory_trigger" "run_now" {
+resource "vulnesis_factory_trigger" "run_now" {
   name     = "run-now"
   start_at = ["scan"]
   type     = "manual"
@@ -344,5 +344,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing FactoryTrigger by its name (metadata.name).
-terraform import vulnetix_factory_trigger.run_now run-now
+terraform import vulnesis_factory_trigger.run_now run-now
 ```

@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_saved_search Resource - vulnetix"
+page_title: "vulnesis_saved_search Resource - vulnesis"
 subcategory: ""
 description: |-
   A Guardian saved search. It is the source of a ScheduledReport, an AlertTrigger, or a DetectionRule with searchRef. The text is compiled when it is saved, so a search that does not compile is refused. The tenant always comes from the caller's token. A tenant keeps at most 500. Deleting one that a ScheduledReport or AlertTrigger still uses is refused.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_saved_search (Resource)
+# vulnesis_saved_search (Resource)
 
 A Guardian saved search. It is the source of a ScheduledReport, an AlertTrigger, or a DetectionRule with searchRef. The text is compiled when it is saved, so a search that does not compile is refused. The tenant always comes from the caller's token. A tenant keeps at most 500. Deleting one that a ScheduledReport or AlertTrigger still uses is refused.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/SavedSearch/minimal.yaml.
 
-resource "vulnetix_saved_search" "dynamic_dns_lookups" {
+resource "vulnesis_saved_search" "dynamic_dns_lookups" {
   name = "dynamic-dns-lookups"
   text = "dns_events\n| where qname endswith ('.duckdns.org', '.no-ip.org', '.ddns.net')\n"
 }
@@ -37,7 +37,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/SavedSearch/advanced.yaml.
 
-resource "vulnetix_saved_search" "dynamic_dns_lookups" {
+resource "vulnesis_saved_search" "dynamic_dns_lookups" {
   name         = "dynamic-dns-lookups"
   display_name = "Dynamic DNS lookups"
   mode         = "dsl"
@@ -51,7 +51,7 @@ resource "vulnetix_saved_search" "dynamic_dns_lookups" {
   }
 }
 
-resource "vulnetix_saved_search" "console_sign_ins" {
+resource "vulnesis_saved_search" "console_sign_ins" {
   name         = "console-sign-ins"
   display_name = "AWS console sign-ins"
   mode         = "sigma"
@@ -69,7 +69,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/SavedSearch/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_saved_search" "dynamic_dns_lookups" {
+resource "vulnesis_saved_search" "dynamic_dns_lookups" {
   name     = "dynamic-dns-lookups"
   mode     = "dsl"
   range_ms = 86400000
@@ -116,5 +116,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing SavedSearch by its name (metadata.name).
-terraform import vulnetix_saved_search.dynamic_dns_lookups dynamic-dns-lookups
+terraform import vulnesis_saved_search.dynamic_dns_lookups dynamic-dns-lookups
 ```

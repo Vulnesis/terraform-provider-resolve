@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_jail_exemption Resource - vulnetix"
+page_title: "vulnesis_jail_exemption Resource - vulnesis"
 subcategory: ""
 description: |-
   A time-boxed waiver of the jail policy that applies to one repository. It applies after aggregation: the verdict still reports the observed value, the threshold, that the rule would have breached, and which exemption suppressed it. Removing the document deactivates the exemption; the record of what was waived, by whom and why is kept.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_jail_exemption (Resource)
+# vulnesis_jail_exemption (Resource)
 
 A time-boxed waiver of the jail policy that applies to one repository. It applies after aggregation: the verdict still reports the observed value, the threshold, that the rule would have breached, and which exemption suppressed it. Removing the document deactivates the exemption; the record of what was waived, by whom and why is kept.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/JailExemption/minimal.yaml.
 
-resource "vulnetix_jail_exemption" "payments_moment_migration" {
+resource "vulnesis_jail_exemption" "payments_moment_migration" {
   name       = "payments-moment-migration"
   reason     = "Migration to date-fns is scheduled for the Q1 release train."
   repository = "acme/payments-api"
@@ -41,7 +41,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/JailExemption/advanced.yaml.
 
-resource "vulnetix_jail_exemption" "payments_moment_migration" {
+resource "vulnesis_jail_exemption" "payments_moment_migration" {
   name       = "payments-moment-migration"
   expires    = "2026-12-31T17:00:00Z"
   reason     = "Migration to date-fns is scheduled for the Q1 release train."
@@ -65,7 +65,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/JailExemption/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_jail_exemption" "payments_moment_migration" {
+resource "vulnesis_jail_exemption" "payments_moment_migration" {
   name       = "payments-moment-migration"
   reason     = "Migration to date-fns is scheduled for the Q1 release train."
   repository = "acme/payments-api"
@@ -111,5 +111,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing JailExemption by its name (metadata.name).
-terraform import vulnetix_jail_exemption.payments_moment_migration payments-moment-migration
+terraform import vulnesis_jail_exemption.payments_moment_migration payments-moment-migration
 ```

@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_git_hub_installation Resource - vulnetix"
+page_title: "vulnesis_git_hub_installation Resource - vulnesis"
 subcategory: ""
 description: |-
   Adopts an installation of the Vulnetix GitHub App on github.com, so that configuration as code can name it and depend on it. The App itself is installed on GitHub, in a browser, by someone who administers the account; this document cannot install it. Apply only links an installation the tenant already has: a plan for an installation id the tenant does not have is refused, with the link to install the App. Which repositories the installation reaches, and its permissions, are chosen on GitHub and reported read-only in the object's status (account, repository selection, repository count). Deleting the document lets go of the installation; it does not uninstall the App, which stays installed and in use until it is removed on GitHub.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_git_hub_installation (Resource)
+# vulnesis_git_hub_installation (Resource)
 
 Adopts an installation of the Vulnetix GitHub App on github.com, so that configuration as code can name it and depend on it. The App itself is installed on GitHub, in a browser, by someone who administers the account; this document cannot install it. Apply only links an installation the tenant already has: a plan for an installation id the tenant does not have is refused, with the link to install the App. Which repositories the installation reaches, and its permissions, are chosen on GitHub and reported read-only in the object's status (account, repository selection, repository count). Deleting the document lets go of the installation; it does not uninstall the App, which stays installed and in use until it is removed on GitHub.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/GitHubInstallation/minimal.yaml.
 
-resource "vulnetix_git_hub_installation" "acme" {
+resource "vulnesis_git_hub_installation" "acme" {
   name            = "acme"
   installation_id = 51234567
 }
@@ -37,7 +37,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/GitHubInstallation/advanced.yaml.
 
-resource "vulnetix_git_hub_installation" "acme" {
+resource "vulnesis_git_hub_installation" "acme" {
   name            = "acme"
   installation_id = 51234567
   labels = {
@@ -58,7 +58,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/GitHubInstallation/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_git_hub_installation" "acme" {
+resource "vulnesis_git_hub_installation" "acme" {
   name            = "acme"
   installation_id = 51234567
 }
@@ -100,5 +100,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing GitHubInstallation by its name (metadata.name).
-terraform import vulnetix_git_hub_installation.acme acme
+terraform import vulnesis_git_hub_installation.acme acme
 ```

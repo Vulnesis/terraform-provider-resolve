@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_forge_connection Resource - vulnetix"
+page_title: "vulnesis_forge_connection Resource - vulnesis"
 subcategory: ""
 description: |-
   How the Software Factory reaches a git forge other than github.com: a bot account's access token on Gitea, Forgejo or GitLab (or GitHub Enterprise Server), or a GitHub App registered on a GitHub Enterprise Server. github.com is reached through the Vulnetix GitHub App instead (GitHubInstallation). Apply asks the forge what it is and checks the credential can list repositories before anything is stored; the credential and the webhook secret are kept in the tenant's vault as a connector secret, never in the document, an export or a plan. The type, host and account identify the connection and cannot change: declare a new connection instead. Deleting the document removes the webhooks the factory created, revokes the stored credential and marks the connection deleted; managed scope and repository settings rows are kept, read-only, as for an uninstalled App.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_forge_connection (Resource)
+# vulnesis_forge_connection (Resource)
 
 How the Software Factory reaches a git forge other than github.com: a bot account's access token on Gitea, Forgejo or GitLab (or GitHub Enterprise Server), or a GitHub App registered on a GitHub Enterprise Server. github.com is reached through the Vulnetix GitHub App instead (GitHubInstallation). Apply asks the forge what it is and checks the credential can list repositories before anything is stored; the credential and the webhook secret are kept in the tenant's vault as a connector secret, never in the document, an export or a plan. The type, host and account identify the connection and cannot change: declare a new connection instead. Deleting the document removes the webhooks the factory created, revokes the stored credential and marks the connection deleted; managed scope and repository settings rows are kept, read-only, as for an uninstalled App.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/ForgeConnection/minimal.yaml.
 
-resource "vulnetix_forge_connection" "codeberg" {
+resource "vulnesis_forge_connection" "codeberg" {
   name = "codeberg"
   host = "codeberg.org"
   type = "forgejo"
@@ -54,7 +54,7 @@ variable "ghes_acme_app_private_key" {
   ephemeral = true
 }
 
-resource "vulnetix_forge_connection" "gitlab_platform" {
+resource "vulnesis_forge_connection" "gitlab_platform" {
   name     = "gitlab-platform"
   account  = "platform"
   api_base = "https://gitlab.example.com/api/v4"
@@ -75,7 +75,7 @@ resource "vulnetix_forge_connection" "gitlab_platform" {
   }
 }
 
-resource "vulnetix_forge_connection" "ghes_acme" {
+resource "vulnesis_forge_connection" "ghes_acme" {
   name    = "ghes-acme"
   account = "acme"
   app = {
@@ -99,7 +99,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/ForgeConnection/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_forge_connection" "codeberg" {
+resource "vulnesis_forge_connection" "codeberg" {
   name = "codeberg"
   host = "codeberg.org"
   type = "forgejo"
@@ -179,5 +179,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing ForgeConnection by its name (metadata.name).
-terraform import vulnetix_forge_connection.codeberg codeberg
+terraform import vulnesis_forge_connection.codeberg codeberg
 ```

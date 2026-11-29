@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_api_spec_source Resource - vulnetix"
+page_title: "vulnesis_api_spec_source Resource - vulnesis"
 subcategory: ""
 description: |-
   Where Vulnetix finds an organisation's OpenAPI and Swagger descriptions. Each source is one place to read specs from: a file in a repository, a URL, a host to probe for well-known paths, or a connected API gateway or catalogue. A tenant may declare many, each named.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_api_spec_source (Resource)
+# vulnesis_api_spec_source (Resource)
 
 Where Vulnetix finds an organisation's OpenAPI and Swagger descriptions. Each source is one place to read specs from: a file in a repository, a URL, a host to probe for well-known paths, or a connected API gateway or catalogue. A tenant may declare many, each named.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/ApiSpecSource/minimal.yaml.
 
-resource "vulnetix_api_spec_source" "payments_openapi" {
+resource "vulnesis_api_spec_source" "payments_openapi" {
   name = "payments-openapi"
   source = {
     url = {
@@ -41,7 +41,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/ApiSpecSource/advanced.yaml.
 
-resource "vulnetix_api_spec_source" "payments_openapi" {
+resource "vulnesis_api_spec_source" "payments_openapi" {
   name     = "payments-openapi"
   owner    = "payments-team"
   schedule = "daily"
@@ -60,7 +60,7 @@ resource "vulnetix_api_spec_source" "payments_openapi" {
   }
 }
 
-resource "vulnetix_api_spec_source" "public_api_spec" {
+resource "vulnesis_api_spec_source" "public_api_spec" {
   name = "public-api-spec"
   probe = {
     mode = "exact"
@@ -73,7 +73,7 @@ resource "vulnetix_api_spec_source" "public_api_spec" {
   }
 }
 
-resource "vulnetix_api_spec_source" "staging_host" {
+resource "vulnesis_api_spec_source" "staging_host" {
   name = "staging-host"
   probe = {
     authorize = true
@@ -87,7 +87,7 @@ resource "vulnetix_api_spec_source" "staging_host" {
   }
 }
 
-resource "vulnetix_api_spec_source" "edge_gateway" {
+resource "vulnesis_api_spec_source" "edge_gateway" {
   name     = "edge-gateway"
   owner    = "platform-team"
   schedule = "6h"
@@ -110,7 +110,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/ApiSpecSource/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_api_spec_source" "payments_openapi" {
+resource "vulnesis_api_spec_source" "payments_openapi" {
   name     = "payments-openapi"
   schedule = "daily"
   source = {
@@ -215,5 +215,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing ApiSpecSource by its name (metadata.name).
-terraform import vulnetix_api_spec_source.payments_openapi payments-openapi
+terraform import vulnesis_api_spec_source.payments_openapi payments-openapi
 ```
