@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_tea_component Resource - vulnetix"
+page_title: "vulnesis_tea_component Resource - vulnesis"
 subcategory: ""
 description: |-
   A component the tenant publishes through the Transparency Exchange API (TEA): a part a product is assembled from, such as a service, a library or an installer. Component releases, and the distributions and artifacts under them, are published by CI pipelines and are not declared here; a product release names the component releases it is built from when CI publishes it. A component given the same name as a TeaProduct is the same subject to consumers, who then see one node carrying both identities. The server assigns the component's UUID and TEI and reports them in status. Who may read it is declared with a TeaAccessPolicy; until one exists the component is private. Removing the document deletes the component while no release has been published under it. Once CI has published a release, the component and its releases stay, and only the config management of the component ends.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_tea_component (Resource)
+# vulnesis_tea_component (Resource)
 
 A component the tenant publishes through the Transparency Exchange API (TEA): a part a product is assembled from, such as a service, a library or an installer. Component releases, and the distributions and artifacts under them, are published by CI pipelines and are not declared here; a product release names the component releases it is built from when CI publishes it. A component given the same name as a TeaProduct is the same subject to consumers, who then see one node carrying both identities. The server assigns the component's UUID and TEI and reports them in status. Who may read it is declared with a TeaAccessPolicy; until one exists the component is private. Removing the document deletes the component while no release has been published under it. Once CI has published a release, the component and its releases stay, and only the config management of the component ends.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/TeaComponent/minimal.yaml.
 
-resource "vulnetix_tea_component" "payments_api" {
+resource "vulnesis_tea_component" "payments_api" {
   name           = "payments-api"
   component_name = "payments-api"
 }
@@ -37,7 +37,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/TeaComponent/advanced.yaml.
 
-resource "vulnetix_tea_component" "payments_api" {
+resource "vulnesis_tea_component" "payments_api" {
   name           = "payments-api"
   component_name = "payments-api"
   identifiers = [
@@ -61,7 +61,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/TeaComponent/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_tea_component" "payments_api" {
+resource "vulnesis_tea_component" "payments_api" {
   name           = "payments-api"
   component_name = "payments-api"
 }
@@ -113,5 +113,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing TeaComponent by its name (metadata.name).
-terraform import vulnetix_tea_component.payments_api payments-api
+terraform import vulnesis_tea_component.payments_api payments-api
 ```

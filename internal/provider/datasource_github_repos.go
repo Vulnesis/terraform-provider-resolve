@@ -9,10 +9,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
-// vulnetix_github_installation_repos reads the repositories the tenant's
+// vulnesis_github_installation_repos reads the repositories the tenant's
 // GitHub App installations reach (GET /integrations/github/installations/repos),
 // from Vulnetix's cache of them, so a plan never calls GitHub.
 
@@ -50,7 +50,7 @@ func (d *githubReposDataSource) Schema(_ context.Context, _ datasource.SchemaReq
 		MarkdownDescription: "The repositories the tenant's active GitHub App installations reach " +
 			"(`GET /integrations/github/installations/repos`), ordered by full name. It reads Vulnetix's cache, which " +
 			"GitHub webhooks keep current, so a plan never calls GitHub. Use `full_names` to scope a " +
-			"`vulnetix_vex_source` or a `vulnetix_jail_policy` to every repository the App can see.",
+			"`vulnesis_vex_source` or a `vulnesis_jail_policy` to every repository the App can see.",
 		Attributes: map[string]schema.Attribute{
 			"installation_id": schema.Int64Attribute{
 				Optional:            true,

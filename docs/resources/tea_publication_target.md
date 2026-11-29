@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_tea_publication_target Resource - vulnetix"
+page_title: "vulnesis_tea_publication_target Resource - vulnesis"
 subcategory: ""
 description: |-
   A remote TEA server the tenant is willing to mirror published objects to, registered once so it can be reviewed, rather than named by URL in each access policy. Mirroring is a copy the receiving server then governs. This server does not mirror yet: the target is registered and kept, plan warns that nothing is copied to it, and the publisher API still refuses publishTo. The server derives the target's TEI domain from rootUrl, and a tenant registers each domain once. Removing the document deregisters the target and discards its credential; copies already sent stay where they are.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_tea_publication_target (Resource)
+# vulnesis_tea_publication_target (Resource)
 
 A remote TEA server the tenant is willing to mirror published objects to, registered once so it can be reviewed, rather than named by URL in each access policy. Mirroring is a copy the receiving server then governs. This server does not mirror yet: the target is registered and kept, plan warns that nothing is copied to it, and the publisher API still refuses publishTo. The server derives the target's TEI domain from rootUrl, and a tenant registers each domain once. Removing the document deregisters the target and discards its credential; copies already sent stay where they are.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/TeaPublicationTarget/minimal.yaml.
 
-resource "vulnetix_tea_publication_target" "globex_tea" {
+resource "vulnesis_tea_publication_target" "globex_tea" {
   name     = "globex-tea"
   root_url = "https://tea.globex.example.com/tea/v1"
 }
@@ -43,7 +43,7 @@ variable "globex_tea_credential" {
   ephemeral = true
 }
 
-resource "vulnetix_tea_publication_target" "globex_tea" {
+resource "vulnesis_tea_publication_target" "globex_tea" {
   name                  = "globex-tea"
   credential_wo         = var.globex_tea_credential
   credential_wo_version = 1
@@ -65,7 +65,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/TeaPublicationTarget/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_tea_publication_target" "globex_tea" {
+resource "vulnesis_tea_publication_target" "globex_tea" {
   name      = "globex-tea"
   root_url  = "https://tea.globex.example.com/tea/v1"
   suspended = false
@@ -114,5 +114,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing TeaPublicationTarget by its name (metadata.name).
-terraform import vulnetix_tea_publication_target.globex_tea globex-tea
+terraform import vulnesis_tea_publication_target.globex_tea globex-tea
 ```

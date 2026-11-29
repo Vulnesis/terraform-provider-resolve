@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_runtime_sensor_policy Resource - vulnetix"
+page_title: "vulnesis_runtime_sensor_policy Resource - vulnesis"
 subcategory: ""
 description: |-
   The configuration runtime sensors enroll with and keep pulling: mode, hold, rule feeds, forwarding and tamper protection, and which people or MDM systems it applies to. It is a sensor provisioning profile. A device takes the enabled profile with the highest priority that matches it, and picks up a change on its next config pull. Sensors configured by hand with an ApiKey do not read profiles; a person changes their mode from the console. A profile with enrolled devices cannot be deleted.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_runtime_sensor_policy (Resource)
+# vulnesis_runtime_sensor_policy (Resource)
 
 The configuration runtime sensors enroll with and keep pulling: mode, hold, rule feeds, forwarding and tamper protection, and which people or MDM systems it applies to. It is a sensor provisioning profile. A device takes the enabled profile with the highest priority that matches it, and picks up a change on its next config pull. Sensors configured by hand with an ApiKey do not read profiles; a person changes their mode from the console. A profile with enrolled devices cannot be deleted.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/RuntimeSensorPolicy/minimal.yaml.
 
-resource "vulnetix_runtime_sensor_policy" "engineering_laptops" {
+resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
   name = "engineering-laptops"
 }
 ```
@@ -39,7 +39,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/RuntimeSensorPolicy/advanced.yaml.
 
-resource "vulnetix_runtime_sensor_policy" "engineering_laptops" {
+resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
   name               = "engineering-laptops"
   allow_major_update = true
   allow_user_stop    = false
@@ -75,7 +75,7 @@ resource "vulnetix_runtime_sensor_policy" "engineering_laptops" {
   }
 }
 
-resource "vulnetix_runtime_sensor_policy" "servers_locked" {
+resource "vulnesis_runtime_sensor_policy" "servers_locked" {
   name            = "servers-locked"
   auto_update     = false
   credential_mode = "org-key"
@@ -102,7 +102,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/RuntimeSensorPolicy/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_runtime_sensor_policy" "engineering_laptops" {
+resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
   name                    = "engineering-laptops"
   allow_major_update      = false
   allow_user_stop         = false
@@ -182,5 +182,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing RuntimeSensorPolicy by its name (metadata.name).
-terraform import vulnetix_runtime_sensor_policy.engineering_laptops engineering-laptops
+terraform import vulnesis_runtime_sensor_policy.engineering_laptops engineering-laptops
 ```

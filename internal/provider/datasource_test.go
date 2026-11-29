@@ -7,7 +7,7 @@ import (
 
 	"github.com/hashicorp/terraform-plugin-testing/helper/resource"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
 func TestKindsDataSource(t *testing.T) {
@@ -15,14 +15,14 @@ func TestKindsDataSource(t *testing.T) {
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{{
-			Config: providerBlock(srv.URL) + `data "vulnetix_kinds" "all" {}`,
+			Config: providerBlock(srv.URL) + `data "vulnesis_kinds" "all" {}`,
 			Check: resource.ComposeAggregateTestCheckFunc(
-				resource.TestCheckResourceAttr("data.vulnetix_kinds.all", "api_version", "vulnetix.com/v1"),
-				resource.TestCheckResourceAttr("data.vulnetix_kinds.all", "schema_version", "v1.0.1"),
-				resource.TestCheckResourceAttr("data.vulnetix_kinds.all", "kinds.#", "1"),
-				resource.TestCheckResourceAttr("data.vulnetix_kinds.all", "kinds.0.kind", "QualityGate"),
-				resource.TestCheckResourceAttr("data.vulnetix_kinds.all", "kinds.0.schema", `{"title":"QualityGate"}`),
-				resource.TestCheckResourceAttr("data.vulnetix_kinds.all", "schema_kinds.0", "QualityGate"),
+				resource.TestCheckResourceAttr("data.vulnesis_kinds.all", "api_version", "vulnetix.com/v1"),
+				resource.TestCheckResourceAttr("data.vulnesis_kinds.all", "schema_version", "v1.0.1"),
+				resource.TestCheckResourceAttr("data.vulnesis_kinds.all", "kinds.#", "1"),
+				resource.TestCheckResourceAttr("data.vulnesis_kinds.all", "kinds.0.kind", "QualityGate"),
+				resource.TestCheckResourceAttr("data.vulnesis_kinds.all", "kinds.0.schema", `{"title":"QualityGate"}`),
+				resource.TestCheckResourceAttr("data.vulnesis_kinds.all", "schema_kinds.0", "QualityGate"),
 			),
 		}},
 	})
@@ -50,32 +50,32 @@ func TestDetectionRuleFeedDataSource(t *testing.T) {
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{
 			{
-				Config:      providerBlock(srv.URL) + `data "vulnetix_detection_rule_feed" "d" {}`,
+				Config:      providerBlock(srv.URL) + `data "vulnesis_detection_rule_feed" "d" {}`,
 				ExpectError: regexp.MustCompile(`Exactly one of these attributes must be configured`),
 			},
 			{
-				Config:      providerBlock(srv.URL) + `data "vulnetix_detection_rule_feed" "d" { name = "dup" }`,
+				Config:      providerBlock(srv.URL) + `data "vulnesis_detection_rule_feed" "d" { name = "dup" }`,
 				ExpectError: regexp.MustCompile(`2 detection rule feeds are named "dup"`),
 			},
 			{
-				Config:      providerBlock(srv.URL) + `data "vulnetix_detection_rule_feed" "d" { uuid = "nope" }`,
+				Config:      providerBlock(srv.URL) + `data "vulnesis_detection_rule_feed" "d" { uuid = "nope" }`,
 				ExpectError: regexp.MustCompile(`feed nope not found`),
 			},
 			{
-				Config: providerBlock(srv.URL) + `data "vulnetix_detection_rule_feed" "waf" { name = "edge waf" }`,
+				Config: providerBlock(srv.URL) + `data "vulnesis_detection_rule_feed" "waf" { name = "edge waf" }`,
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("data.vulnetix_detection_rule_feed.waf", "uuid", "f1"),
-					resource.TestCheckResourceAttr("data.vulnetix_detection_rule_feed.waf", "feed_type", "MODSECURITY"),
-					resource.TestCheckResourceAttr("data.vulnetix_detection_rule_feed.waf", "manifest_url", "https://feeds.example.test/feeds/org/f1/manifest.json"),
-					resource.TestCheckResourceAttr("data.vulnetix_detection_rule_feed.waf", "entries.#", "3"),
-					resource.TestCheckNoResourceAttr("data.vulnetix_detection_rule_feed.waf", "revoked_at"),
+					resource.TestCheckResourceAttr("data.vulnesis_detection_rule_feed.waf", "uuid", "f1"),
+					resource.TestCheckResourceAttr("data.vulnesis_detection_rule_feed.waf", "feed_type", "MODSECURITY"),
+					resource.TestCheckResourceAttr("data.vulnesis_detection_rule_feed.waf", "manifest_url", "https://feeds.example.test/feeds/org/f1/manifest.json"),
+					resource.TestCheckResourceAttr("data.vulnesis_detection_rule_feed.waf", "entries.#", "3"),
+					resource.TestCheckNoResourceAttr("data.vulnesis_detection_rule_feed.waf", "revoked_at"),
 				),
 			},
 			{
-				Config: providerBlock(srv.URL) + `data "vulnetix_detection_rule_feed" "d" { uuid = "f2" }`,
+				Config: providerBlock(srv.URL) + `data "vulnesis_detection_rule_feed" "d" { uuid = "f2" }`,
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("data.vulnetix_detection_rule_feed.d", "status", "DRAFT"),
-					resource.TestCheckNoResourceAttr("data.vulnetix_detection_rule_feed.d", "manifest_url"),
+					resource.TestCheckResourceAttr("data.vulnesis_detection_rule_feed.d", "status", "DRAFT"),
+					resource.TestCheckNoResourceAttr("data.vulnesis_detection_rule_feed.d", "manifest_url"),
 				),
 			},
 		},
@@ -89,19 +89,19 @@ func TestVirtualPatchesDataSource(t *testing.T) {
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{
 			{
-				Config: providerBlock(srv.URL) + `data "vulnetix_virtual_patches" "vp" { feed_uuid = "f1" }`,
+				Config: providerBlock(srv.URL) + `data "vulnesis_virtual_patches" "vp" { feed_uuid = "f1" }`,
 				Check: resource.ComposeAggregateTestCheckFunc(
-					resource.TestCheckResourceAttr("data.vulnetix_virtual_patches.vp", "feed_name", "edge waf"),
-					resource.TestCheckResourceAttr("data.vulnetix_virtual_patches.vp", "patches.#", "1"),
-					resource.TestCheckResourceAttr("data.vulnetix_virtual_patches.vp", "patches.0.matched_cve", "CVE-2024-1"),
+					resource.TestCheckResourceAttr("data.vulnesis_virtual_patches.vp", "feed_name", "edge waf"),
+					resource.TestCheckResourceAttr("data.vulnesis_virtual_patches.vp", "patches.#", "1"),
+					resource.TestCheckResourceAttr("data.vulnesis_virtual_patches.vp", "patches.0.matched_cve", "CVE-2024-1"),
 				),
 			},
 			{
-				Config: providerBlock(srv.URL) + `data "vulnetix_virtual_patches" "vp" {
+				Config: providerBlock(srv.URL) + `data "vulnesis_virtual_patches" "vp" {
   feed_name        = "edge waf"
   include_disabled = true
 }`,
-				Check: resource.TestCheckResourceAttr("data.vulnetix_virtual_patches.vp", "patches.#", "2"),
+				Check: resource.TestCheckResourceAttr("data.vulnesis_virtual_patches.vp", "patches.#", "2"),
 			},
 		},
 	})
@@ -113,7 +113,7 @@ func TestFeedsPlanLocked(t *testing.T) {
 	resource.UnitTest(t, resource.TestCase{
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{{
-			Config:      providerBlock(srv.URL) + `data "vulnetix_detection_rule_feed" "d" { name = "x" }`,
+			Config:      providerBlock(srv.URL) + `data "vulnesis_detection_rule_feed" "d" { name = "x" }`,
 			ExpectError: regexp.MustCompile(`need a Pro plan or higher \(requires pro\)`),
 		}},
 	})
@@ -130,14 +130,14 @@ func TestAiModelsDataSource(t *testing.T) {
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{{
 			Config: providerBlock(srv.URL) + `
-data "vulnetix_ai_models" "all" {}
-data "vulnetix_ai_models" "p2" { provider_uuid = "p2" }
+data "vulnesis_ai_models" "all" {}
+data "vulnesis_ai_models" "p2" { provider_uuid = "p2" }
 `,
 			Check: resource.ComposeAggregateTestCheckFunc(
-				resource.TestCheckResourceAttr("data.vulnetix_ai_models.all", "models.#", "131"),
-				resource.TestCheckResourceAttr("data.vulnetix_ai_models.p2", "models.#", "1"),
-				resource.TestCheckResourceAttr("data.vulnetix_ai_models.p2", "models.0.provider_slug", "other"),
-				resource.TestCheckResourceAttr("data.vulnetix_ai_models.p2", "models.0.is_active", "false"),
+				resource.TestCheckResourceAttr("data.vulnesis_ai_models.all", "models.#", "131"),
+				resource.TestCheckResourceAttr("data.vulnesis_ai_models.p2", "models.#", "1"),
+				resource.TestCheckResourceAttr("data.vulnesis_ai_models.p2", "models.0.provider_slug", "other"),
+				resource.TestCheckResourceAttr("data.vulnesis_ai_models.p2", "models.0.is_active", "false"),
 			),
 		}},
 	})
@@ -158,23 +158,23 @@ func TestVexStatementsDataSource(t *testing.T) {
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{{
 			Config: providerBlock(srv.URL) + `
-data "vulnetix_vex_statements" "default_limit" {}
-data "vulnetix_vex_statements" "few" { limit = 5 }
-data "vulnetix_vex_statements" "inv" { status = "under_investigation" }
-data "vulnetix_vex_statements" "one" { vulnerability_id = "cve-2026-0007" }
+data "vulnesis_vex_statements" "default_limit" {}
+data "vulnesis_vex_statements" "few" { limit = 5 }
+data "vulnesis_vex_statements" "inv" { status = "under_investigation" }
+data "vulnesis_vex_statements" "one" { vulnerability_id = "cve-2026-0007" }
 `,
 			Check: resource.ComposeAggregateTestCheckFunc(
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.default_limit", "statements.#", "1000"),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.few", "statements.#", "5"),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.inv", "statements.#", "1"),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.inv", "statements.0.products", "null"),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.one", "statements.#", "1"),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.one", "statements.0.vulnerability_id", "CVE-2026-0007"),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.one", "statements.0.purls.0", "pkg:npm/lib@1.0.0"),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.one", "statements.0.aliases.0", "GHSA-x"),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.one", "statements.0.products", `[{"@id":"pkg:npm/lib@1.0.0"}]`),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.one", "statements.0.repository", "acme/api"),
-				resource.TestCheckResourceAttr("data.vulnetix_vex_statements.one", "statements.0.timestamp", "1767225600007"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.default_limit", "statements.#", "1000"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.few", "statements.#", "5"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.inv", "statements.#", "1"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.inv", "statements.0.products", "null"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.one", "statements.#", "1"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.one", "statements.0.vulnerability_id", "CVE-2026-0007"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.one", "statements.0.purls.0", "pkg:npm/lib@1.0.0"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.one", "statements.0.aliases.0", "GHSA-x"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.one", "statements.0.products", `[{"@id":"pkg:npm/lib@1.0.0"}]`),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.one", "statements.0.repository", "acme/api"),
+				resource.TestCheckResourceAttr("data.vulnesis_vex_statements.one", "statements.0.timestamp", "1767225600007"),
 			),
 		}},
 	})
@@ -192,19 +192,19 @@ func TestGitHubInstallationReposDataSource(t *testing.T) {
 		ProtoV6ProviderFactories: testFactories(),
 		Steps: []resource.TestStep{{
 			Config: providerBlock(srv.URL) + `
-data "vulnetix_github_installation_repos" "all" {}
-data "vulnetix_github_installation_repos" "archived" { include_archived = true }
-data "vulnetix_github_installation_repos" "other" { installation_id = 2 }
-data "vulnetix_github_installation_repos" "q" { query = "SVC-01" }
+data "vulnesis_github_installation_repos" "all" {}
+data "vulnesis_github_installation_repos" "archived" { include_archived = true }
+data "vulnesis_github_installation_repos" "other" { installation_id = 2 }
+data "vulnesis_github_installation_repos" "q" { query = "SVC-01" }
 `,
 			Check: resource.ComposeAggregateTestCheckFunc(
-				resource.TestCheckResourceAttr("data.vulnetix_github_installation_repos.all", "repos.#", "595"),
-				resource.TestCheckResourceAttr("data.vulnetix_github_installation_repos.archived", "repos.#", "601"),
-				resource.TestCheckResourceAttr("data.vulnetix_github_installation_repos.other", "full_names.#", "1"),
-				resource.TestCheckResourceAttr("data.vulnetix_github_installation_repos.other", "full_names.0", "other/web"),
-				resource.TestCheckResourceAttr("data.vulnetix_github_installation_repos.q", "repos.#", "10"),
-				resource.TestCheckResourceAttr("data.vulnetix_github_installation_repos.q", "repos.0.private", "true"),
-				resource.TestCheckResourceAttr("data.vulnetix_github_installation_repos.q", "repos.0.host", "github.com"),
+				resource.TestCheckResourceAttr("data.vulnesis_github_installation_repos.all", "repos.#", "595"),
+				resource.TestCheckResourceAttr("data.vulnesis_github_installation_repos.archived", "repos.#", "601"),
+				resource.TestCheckResourceAttr("data.vulnesis_github_installation_repos.other", "full_names.#", "1"),
+				resource.TestCheckResourceAttr("data.vulnesis_github_installation_repos.other", "full_names.0", "other/web"),
+				resource.TestCheckResourceAttr("data.vulnesis_github_installation_repos.q", "repos.#", "10"),
+				resource.TestCheckResourceAttr("data.vulnesis_github_installation_repos.q", "repos.0.private", "true"),
+				resource.TestCheckResourceAttr("data.vulnesis_github_installation_repos.q", "repos.0.host", "github.com"),
 			),
 		}},
 	})

@@ -19,7 +19,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/types"
 	"github.com/hashicorp/terraform-plugin-go/tftypes"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
 // Attributes every kind resource has besides its spec.
@@ -336,7 +336,7 @@ func (r *kindResource) Delete(ctx context.Context, req resource.DeleteRequest, r
 	}
 }
 
-// ImportState imports by name: terraform import vulnetix_quality_gate.x default.
+// ImportState imports by name: terraform import vulnesis_quality_gate.x default.
 func (r *kindResource) ImportState(ctx context.Context, req resource.ImportStateRequest, resp *resource.ImportStateResponse) {
 	if req.ID == "" {
 		resp.Diagnostics.AddError("Missing name", "Import a "+r.spec.Kind+" by its name.")

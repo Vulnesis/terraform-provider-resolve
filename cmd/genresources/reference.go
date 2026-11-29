@@ -9,7 +9,7 @@ import (
 	"gopkg.in/yaml.v3"
 )
 
-// The reference example (examples/resources/vulnetix_<kind>/reference.tf)
+// The reference example (examples/resources/vulnesis_<kind>/reference.tf)
 // declares every argument that has a schema default, set to that default,
 // plus the arguments the kind requires, taken from the minimal example. A
 // plan of it against a tenant only sets values the tenant left unset, and
@@ -136,7 +136,7 @@ func writeReference(out, src string, k *kindOut) error {
 	if err != nil {
 		return fmt.Errorf("%s: %w", k.Kind, err)
 	}
-	dir := filepath.Join(out, "vulnetix_"+k.TypeName)
+	dir := filepath.Join(out, "vulnesis_"+k.TypeName)
 	head := fmt.Sprintf("# Every field with a schema default, set to that default, plus the required\n# fields from config-schemas examples/%s/minimal.yaml. reference.tf is the same\n# document as Terraform.\n", k.Kind)
 	if err := os.WriteFile(filepath.Join(dir, "reference.yaml"), append([]byte(head), raw...), 0o644); err != nil {
 		return err

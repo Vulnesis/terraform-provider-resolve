@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_tea_collection Resource - vulnetix"
+page_title: "vulnesis_tea_collection Resource - vulnesis"
 subcategory: ""
 description: |-
   The collection of one published release: the versioned set of artifacts (SBOMs, VEX documents, attestations) TEA serves for it. TEA gives a collection the UUID of its release, so a collection exists only for a release a CI pipeline has already published, and plan fails until it has been. Declaring the collection makes sure it exists and gives a TeaAccessPolicy something to name, such as an embargo on one release. The artifacts are runtime data: CI adds them, and each addition moves the collection's version on, which status reports and which is not a change to this document. A collection this document creates starts at version 1 with the update reason INITIAL_RELEASE; one CI created first is adopted as it is. Removing the document deletes the collection while it has never held an artifact; otherwise the collection stays with its release and only the config management of it ends.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_tea_collection (Resource)
+# vulnesis_tea_collection (Resource)
 
 The collection of one published release: the versioned set of artifacts (SBOMs, VEX documents, attestations) TEA serves for it. TEA gives a collection the UUID of its release, so a collection exists only for a release a CI pipeline has already published, and plan fails until it has been. Declaring the collection makes sure it exists and gives a TeaAccessPolicy something to name, such as an embargo on one release. The artifacts are runtime data: CI adds them, and each addition moves the collection's version on, which status reports and which is not a change to this document. A collection this document creates starts at version 1 with the update reason INITIAL_RELEASE; one CI created first is adopted as it is. Removing the document deletes the collection while it has never held an artifact; otherwise the collection stays with its release and only the config management of it ends.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/TeaCollection/minimal.yaml.
 
-resource "vulnetix_tea_collection" "acme_payments_2_4_0" {
+resource "vulnesis_tea_collection" "acme_payments_2_4_0" {
   name    = "acme-payments-2-4-0"
   product = "acme-payments"
   release = "2.4.0"
@@ -41,7 +41,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/TeaCollection/advanced.yaml.
 
-resource "vulnetix_tea_collection" "acme_payments_2_4_0" {
+resource "vulnesis_tea_collection" "acme_payments_2_4_0" {
   name    = "acme-payments-2-4-0"
   product = "acme-payments"
   release = "2.4.0"
@@ -50,7 +50,7 @@ resource "vulnetix_tea_collection" "acme_payments_2_4_0" {
   }
 }
 
-resource "vulnetix_tea_collection" "payments_api_2_4_0" {
+resource "vulnesis_tea_collection" "payments_api_2_4_0" {
   name      = "payments-api-2-4-0"
   component = "payments-api"
   release   = "2.4.0"
@@ -66,7 +66,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/TeaCollection/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_tea_collection" "acme_payments_2_4_0" {
+resource "vulnesis_tea_collection" "acme_payments_2_4_0" {
   name    = "acme-payments-2-4-0"
   product = "acme-payments"
   release = "2.4.0"
@@ -111,5 +111,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing TeaCollection by its name (metadata.name).
-terraform import vulnetix_tea_collection.acme_payments_2_4_0 acme-payments-2-4-0
+terraform import vulnesis_tea_collection.acme_payments_2_4_0 acme-payments-2-4-0
 ```

@@ -14,7 +14,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/providerserver"
 	"github.com/hashicorp/terraform-plugin-go/tfprotov6"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
 // fakeAPI is an in-memory config API with the engine's behaviour where it
@@ -245,7 +245,7 @@ func (f *fakeAPI) putCount() int {
 // testFactories serves the generated kinds plus the test kinds.
 func testFactories() map[string]func() (tfprotov6.ProviderServer, error) {
 	return map[string]func() (tfprotov6.ProviderServer, error){
-		"vulnetix": providerserver.NewProtocol6WithError(&vulnetixProvider{
+		"vulnesis": providerserver.NewProtocol6WithError(&vulnetixProvider{
 			version: "test",
 			kinds:   allTestKinds(),
 		}),
@@ -255,7 +255,7 @@ func testFactories() map[string]func() (tfprotov6.ProviderServer, error) {
 // providerBlock authenticates with the fake's admin ApiKey.
 func providerBlock(url string) string {
 	return `
-provider "vulnetix" {
+provider "vulnesis" {
   endpoint = "` + url + `/v1"
   api_key  = "` + fakeAPIKey + `"
   org_id   = "` + fakeOrg + `"
@@ -266,7 +266,7 @@ provider "vulnetix" {
 // providerBlockBearer authenticates with the fake's admin bearer token.
 func providerBlockBearer(url string) string {
 	return `
-provider "vulnetix" {
+provider "vulnesis" {
   endpoint = "` + url + `/v1"
   token    = "` + fakeBearer + `"
 }

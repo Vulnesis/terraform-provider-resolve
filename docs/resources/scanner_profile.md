@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_scanner_profile Resource - vulnetix"
+page_title: "vulnesis_scanner_profile Resource - vulnesis"
 subcategory: ""
 description: |-
   Which scanners the Software Factory runs, the SLSA level its builds must reach, and the evidence it keeps. One per tenant. These are the security.scanners, security.scanners.custom, security.slsa_min and security.evidence settings of the factory settings document: applying saves a new revision of that document, with one audit entry per changed setting, and a FactorySettings document never carries them, so the two kinds never write the same setting. A field left out means its default. Deleting the document puts all four settings back to their defaults.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_scanner_profile (Resource)
+# vulnesis_scanner_profile (Resource)
 
 Which scanners the Software Factory runs, the SLSA level its builds must reach, and the evidence it keeps. One per tenant. These are the security.scanners, security.scanners.custom, security.slsa_min and security.evidence settings of the factory settings document: applying saves a new revision of that document, with one audit entry per changed setting, and a FactorySettings document never carries them, so the two kinds never write the same setting. A field left out means its default. Deleting the document puts all four settings back to their defaults.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/ScannerProfile/minimal.yaml.
 
-resource "vulnetix_scanner_profile" "default" {
+resource "vulnesis_scanner_profile" "default" {
 }
 ```
 
@@ -35,7 +35,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/ScannerProfile/advanced.yaml.
 
-resource "vulnetix_scanner_profile" "default" {
+resource "vulnesis_scanner_profile" "default" {
   custom   = ["sca", "malscan", "secrets", "sast"]
   evidence = "sbom_only"
   scanners = "custom"
@@ -58,7 +58,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/ScannerProfile/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_scanner_profile" "default" {
+resource "vulnesis_scanner_profile" "default" {
   custom   = []
   evidence = "cdx_slsa"
   scanners = "minimum"
@@ -102,5 +102,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing ScannerProfile by its name (metadata.name).
-terraform import vulnetix_scanner_profile.default default
+terraform import vulnesis_scanner_profile.default default
 ```

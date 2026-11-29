@@ -10,10 +10,10 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
-// vulnetix_vex_statements reads every VEX statement the tenant holds
+// vulnesis_vex_statements reads every VEX statement the tenant holds
 // (GET /vex/statements), in every status, with its products and purls.
 
 type vexStatementsDataSource struct{ client *client.Client }
@@ -71,7 +71,7 @@ func (d *vexStatementsDataSource) Schema(_ context.Context, _ datasource.SchemaR
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "Every VEX statement the tenant holds, newest first (`GET /vex/statements`), across all its " +
 			"documents and in every status, including `under_investigation` and `affected`. Statements come from triage, " +
-			"from suppressions and from `vulnetix_vex_source` imports.",
+			"from suppressions and from `vulnesis_vex_source` imports.",
 		Attributes: map[string]schema.Attribute{
 			"status": schema.StringAttribute{
 				Optional:            true,

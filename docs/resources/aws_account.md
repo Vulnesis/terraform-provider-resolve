@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_aws_account Resource - vulnetix"
+page_title: "vulnesis_aws_account Resource - vulnesis"
 subcategory: ""
 description: |-
   One AWS account the AwsConnection reaches, keyed on its account id within the tenant (two tenants may connect the same account). It takes the connection's connector kind. Deploying puts the Vulnetix pipeline stack in the account through the connection; the per-account advancedNetworking column is written only from AwsConnection.spec.advancedNetworking today. Deleting the document turns the account off rather than forgetting it, because the deployed stack outlives the row and has to stay findable.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_aws_account (Resource)
+# vulnesis_aws_account (Resource)
 
 One AWS account the AwsConnection reaches, keyed on its account id within the tenant (two tenants may connect the same account). It takes the connection's connector kind. Deploying puts the Vulnetix pipeline stack in the account through the connection; the per-account advancedNetworking column is written only from AwsConnection.spec.advancedNetworking today. Deleting the document turns the account off rather than forgetting it, because the deployed stack outlives the row and has to stay findable.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/AwsAccount/minimal.yaml.
 
-resource "vulnetix_aws_account" "production" {
+resource "vulnesis_aws_account" "production" {
   name       = "production"
   account_id = "123456789012"
 }
@@ -40,7 +40,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/AwsAccount/advanced.yaml.
 
-resource "vulnetix_aws_account" "production" {
+resource "vulnesis_aws_account" "production" {
   name         = "production"
   account_id   = "123456789012"
   account_name = "acme-production"
@@ -65,7 +65,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/AwsAccount/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_aws_account" "production" {
+resource "vulnesis_aws_account" "production" {
   name       = "production"
   account_id = "123456789012"
   deploy     = false
@@ -113,5 +113,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing AwsAccount by its name (metadata.name).
-terraform import vulnetix_aws_account.production production
+terraform import vulnesis_aws_account.production production
 ```

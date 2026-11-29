@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_service_account Resource - vulnetix"
+page_title: "vulnesis_service_account Resource - vulnesis"
 subcategory: ""
 description: |-
   A credential for CI that is not a person. It is named after the organisation, as :<metadata.name>, has no email address and cannot sign in. It holds the member role unless spec.role says developer or owner. A member cannot invite people, mint further credentials or change policy. A developer service account can plan, apply and export every kind, ServiceAccount included, and so is the credential to give Terraform or CI that applies Platform IaC. An owner service account can do everything an owner can. Applying a new ServiceAccount creates it and returns its API key and secret once, in the apply result's status (status.apiKey and status.secret): they are never shown again, by plan, export or the console, so store them as the apply returns them. Applying needs an owner, an admin or a developer. Only an owner can declare an owner; a developer declares member or developer service accounts and cannot change or delete an owner one. Deleting the document deactivates the service account, so its key stops working; it is kept for the audit trail, and its name cannot be used again.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_service_account (Resource)
+# vulnesis_service_account (Resource)
 
 A credential for CI that is not a person. It is named after the organisation, as <organisation>:<metadata.name>, has no email address and cannot sign in. It holds the member role unless spec.role says developer or owner. A member cannot invite people, mint further credentials or change policy. A developer service account can plan, apply and export every kind, ServiceAccount included, and so is the credential to give Terraform or CI that applies Platform IaC. An owner service account can do everything an owner can. Applying a new ServiceAccount creates it and returns its API key and secret once, in the apply result's status (status.apiKey and status.secret): they are never shown again, by plan, export or the console, so store them as the apply returns them. Applying needs an owner, an admin or a developer. Only an owner can declare an owner; a developer declares member or developer service accounts and cannot change or delete an owner one. Deleting the document deactivates the service account, so its key stops working; it is kept for the audit trail, and its name cannot be used again.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/ServiceAccount/minimal.yaml.
 
-resource "vulnetix_service_account" "ci_scanner" {
+resource "vulnesis_service_account" "ci_scanner" {
   name = "ci-scanner"
 }
 ```
@@ -39,7 +39,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/ServiceAccount/advanced.yaml.
 
-resource "vulnetix_service_account" "ci_scanner" {
+resource "vulnesis_service_account" "ci_scanner" {
   name = "ci-scanner"
   role = "member"
   labels = {
@@ -50,12 +50,12 @@ resource "vulnetix_service_account" "ci_scanner" {
   }
 }
 
-resource "vulnetix_service_account" "terraform_apply" {
+resource "vulnesis_service_account" "terraform_apply" {
   name = "terraform-apply"
   role = "developer"
 }
 
-resource "vulnetix_service_account" "release_signer" {
+resource "vulnesis_service_account" "release_signer" {
   name = "release-signer"
 }
 ```
@@ -69,7 +69,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/ServiceAccount/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_service_account" "ci_scanner" {
+resource "vulnesis_service_account" "ci_scanner" {
   name = "ci-scanner"
   role = "member"
 }
@@ -111,5 +111,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing ServiceAccount by its name (metadata.name).
-terraform import vulnetix_service_account.ci_scanner ci-scanner
+terraform import vulnesis_service_account.ci_scanner ci-scanner
 ```

@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_vex_source Resource - vulnetix"
+page_title: "vulnesis_vex_source Resource - vulnesis"
 subcategory: ""
 description: |-
   VEX documents read back as suppression rules. A not_affected statement (CycloneDX not_affected or false_positive) becomes a suppression with the document's justification, timestamp and author; fixed or resolved marks the finding remediated; affected, in_triage and exploitable are recorded as triage context; under_investigation is an annotation. Products are matched to findings by purl. A later statement wins. Suppressions a source creates are owned by it: they go when the statement leaves the document, and cannot be deleted by hand. Name exactly one of tea, s3, git, path or urls.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_vex_source (Resource)
+# vulnesis_vex_source (Resource)
 
 VEX documents read back as suppression rules. A not_affected statement (CycloneDX not_affected or false_positive) becomes a suppression with the document's justification, timestamp and author; fixed or resolved marks the finding remediated; affected, in_triage and exploitable are recorded as triage context; under_investigation is an annotation. Products are matched to findings by purl. A later statement wins. Suppressions a source creates are owned by it: they go when the statement leaves the document, and cannot be deleted by hand. Name exactly one of tea, s3, git, path or urls.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/VexSource/minimal.yaml.
 
-resource "vulnetix_vex_source" "local_vex" {
+resource "vulnesis_vex_source" "local_vex" {
   name = "local-vex"
   path = {
     path = ".vulnetix/vex.openvex.json"
@@ -42,7 +42,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/VexSource/advanced.yaml.
 
-resource "vulnetix_vex_source" "vendor_tea_product" {
+resource "vulnesis_vex_source" "vendor_tea_product" {
   name     = "vendor-tea-product"
   format   = "auto"
   on_error = "keep-last"
@@ -67,7 +67,7 @@ resource "vulnetix_vex_source" "vendor_tea_product" {
   }
 }
 
-resource "vulnetix_vex_source" "vendor_tea_release" {
+resource "vulnesis_vex_source" "vendor_tea_release" {
   name   = "vendor-tea-release"
   format = "cyclonedx"
   refresh = {
@@ -79,7 +79,7 @@ resource "vulnetix_vex_source" "vendor_tea_release" {
   }
 }
 
-resource "vulnetix_vex_source" "vendor_tea_collection" {
+resource "vulnesis_vex_source" "vendor_tea_collection" {
   name = "vendor-tea-collection"
   refresh = {
     webhook = true
@@ -93,7 +93,7 @@ resource "vulnetix_vex_source" "vendor_tea_collection" {
   }
 }
 
-resource "vulnetix_vex_source" "vex_bucket" {
+resource "vulnesis_vex_source" "vex_bucket" {
   name     = "vex-bucket"
   format   = "openvex"
   on_error = "keep-last"
@@ -109,7 +109,7 @@ resource "vulnetix_vex_source" "vex_bucket" {
   }
 }
 
-resource "vulnetix_vex_source" "vex_bucket_object" {
+resource "vulnesis_vex_source" "vex_bucket_object" {
   name   = "vex-bucket-object"
   format = "openvex"
   refresh = {
@@ -123,7 +123,7 @@ resource "vulnetix_vex_source" "vex_bucket_object" {
   }
 }
 
-resource "vulnetix_vex_source" "platform_repo" {
+resource "vulnesis_vex_source" "platform_repo" {
   name = "platform-repo"
   git = {
     credential_ref = "github-advisories-token"
@@ -136,7 +136,7 @@ resource "vulnetix_vex_source" "platform_repo" {
   }
 }
 
-resource "vulnetix_vex_source" "local_vex" {
+resource "vulnesis_vex_source" "local_vex" {
   name   = "local-vex"
   format = "cyclonedx"
   path = {
@@ -144,7 +144,7 @@ resource "vulnetix_vex_source" "local_vex" {
   }
 }
 
-resource "vulnetix_vex_source" "upstream_urls" {
+resource "vulnesis_vex_source" "upstream_urls" {
   name     = "upstream-urls"
   on_error = "clear"
   refresh = {
@@ -170,7 +170,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/VexSource/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_vex_source" "local_vex" {
+resource "vulnesis_vex_source" "local_vex" {
   name     = "local-vex"
   format   = "auto"
   on_error = "keep-last"
@@ -310,5 +310,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing VexSource by its name (metadata.name).
-terraform import vulnetix_vex_source.local_vex local-vex
+terraform import vulnesis_vex_source.local_vex local-vex
 ```

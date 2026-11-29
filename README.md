@@ -2,7 +2,7 @@
 
 [![Ask DeepWiki](https://deepwiki.com/badge.svg)](https://deepwiki.com/Vulnesis/terraform-provider-resolve)
 
-The `vulnetix/resolve` provider for Terraform and OpenTofu. Each resource is one `vulnetix.com/v1` config document, applied through the same server-side engine as `vulnetix config apply` and the console's Download as code. Resources are generated from the kind schemas in [config-schemas](https://github.com/Vulnesis/config-schemas).
+The `vulnesis/resolve` provider for Terraform and OpenTofu. Each resource is one `vulnetix.com/v1` config document, applied through the same server-side engine as `vulnetix config apply` and the console's Download as code. Resources are generated from the kind schemas in [config-schemas](https://github.com/Vulnesis/config-schemas).
 
 Reference docs for every resource and data source are in [docs/](docs/), and are what the Terraform and OpenTofu registries publish.
 
@@ -13,25 +13,25 @@ Terraform 1.11 or later, or OpenTofu 1.11 or later (secrets use write-only argum
 ```hcl
 terraform {
   required_providers {
-    vulnetix = {
-      source = "vulnetix/resolve"
+    vulnesis = {
+      source = "vulnesis/resolve"
     }
   }
 }
 
-provider "vulnetix" {} # ApiKey from VULNETIX_API_KEY and VULNETIX_ORG_ID
+provider "vulnesis" {} # ApiKey from VULNETIX_API_KEY and VULNETIX_ORG_ID
 
-resource "vulnetix_quality_gate" "default" {
+resource "vulnesis_quality_gate" "default" {
   severity      = "high"
   block_malware = true
 }
 ```
 
-Then `terraform init && terraform apply`, or `tofu init && tofu apply`. OpenTofu resolves the same `vulnetix/resolve` source from its own registry.
+Then `terraform init && terraform apply`, or `tofu init && tofu apply`. OpenTofu resolves the same `vulnesis/resolve` source from its own registry.
 
 ## Publishing to the registries
 
-The registry address is `vulnetix/resolve` (namespace `vulnetix`, type `resolve`), while resources keep the `vulnetix_` prefix from the local name `vulnetix` in `required_providers`. Both the Terraform Registry and the OpenTofu registry require the GitHub repository to be named `terraform-provider-{type}`, which is why this repository is `Vulnesis/terraform-provider-resolve`. Before the first release the owner must add the signing key to the `vulnetix` namespace on registry.terraform.io and submit `vulnetix/resolve` to the OpenTofu registry.
+The registry address is `vulnesis/resolve` (namespace `vulnetix`, type `resolve`), while resources keep the `vulnetix_` prefix from the local name `vulnetix` in `required_providers`. Both the Terraform Registry and the OpenTofu registry require the GitHub repository to be named `terraform-provider-{type}`, which is why this repository is `Vulnesis/terraform-provider-resolve`. Before the first release the owner must add the signing key to the `vulnetix` namespace on registry.terraform.io and submit `vulnesis/resolve` to the OpenTofu registry.
 
 `.goreleaser.yml` already produces `terraform-provider-resolve_<version>_<os>_<arch>.zip`, `_manifest.json`, `_SHA256SUMS` and the detached `_SHA256SUMS.sig` that the registries require.
 
@@ -51,7 +51,7 @@ These are the credentials the Vulnesis CLI and API already accept. Configure eit
 The principal must be an owner or admin of the organisation. The recommended automation credential is the ApiKey of a service account created with the admin or owner role. A member, including a service account that was not given a role, gets HTTP 403 on apply. A person's ApiKey or `vulnetix auth login` session works too when that person is an owner or admin.
 
 ```hcl
-provider "vulnetix" {
+provider "vulnesis" {
   org_id  = var.vulnetix_org_id
   api_key = var.vulnetix_api_key # sensitive; or set VULNETIX_API_KEY
 }
@@ -60,7 +60,7 @@ provider "vulnetix" {
 The bearer alternative, for an Authentik access token:
 
 ```hcl
-provider "vulnetix" {
+provider "vulnesis" {
   token = var.vulnetix_token # sensitive; or set VULNETIX_API_TOKEN
 }
 ```
@@ -71,64 +71,64 @@ Every resource has a minimal example (only the required arguments) and an advanc
 
 | Resource | Kind | Examples | Docs |
 |----------|------|----------|------|
-| `vulnetix_agent_profile` | AgentProfile | [minimal](examples/resources/vulnetix_agent_profile/minimal.tf), [advanced](examples/resources/vulnetix_agent_profile/advanced.tf) | [docs](docs/resources/agent_profile.md) |
-| `vulnetix_ai_firewall_policy` | AiFirewallPolicy, one per tenant | [minimal](examples/resources/vulnetix_ai_firewall_policy/minimal.tf), [advanced](examples/resources/vulnetix_ai_firewall_policy/advanced.tf) | [docs](docs/resources/ai_firewall_policy.md) |
-| `vulnetix_ai_governance_list` | AiGovernanceList | [minimal](examples/resources/vulnetix_ai_governance_list/minimal.tf), [advanced](examples/resources/vulnetix_ai_governance_list/advanced.tf) | [docs](docs/resources/ai_governance_list.md) |
-| `vulnetix_ai_provider` | AiProvider | [minimal](examples/resources/vulnetix_ai_provider/minimal.tf), [advanced](examples/resources/vulnetix_ai_provider/advanced.tf) | [docs](docs/resources/ai_provider.md) |
-| `vulnetix_alert_trigger` | AlertTrigger | [minimal](examples/resources/vulnetix_alert_trigger/minimal.tf), [advanced](examples/resources/vulnetix_alert_trigger/advanced.tf) | [docs](docs/resources/alert_trigger.md) |
-| `vulnetix_api_spec_source` | ApiSpecSource | [minimal](examples/resources/vulnetix_api_spec_source/minimal.tf), [advanced](examples/resources/vulnetix_api_spec_source/advanced.tf) | [docs](docs/resources/api_spec_source.md) |
-| `vulnetix_aws_account` | AwsAccount | [minimal](examples/resources/vulnetix_aws_account/minimal.tf), [advanced](examples/resources/vulnetix_aws_account/advanced.tf) | [docs](docs/resources/aws_account.md) |
-| `vulnetix_aws_connection` | AwsConnection, one per tenant | [minimal](examples/resources/vulnetix_aws_connection/minimal.tf), [advanced](examples/resources/vulnetix_aws_connection/advanced.tf) | [docs](docs/resources/aws_connection.md) |
-| `vulnetix_campaign` | Campaign | [minimal](examples/resources/vulnetix_campaign/minimal.tf), [advanced](examples/resources/vulnetix_campaign/advanced.tf) | [docs](docs/resources/campaign.md) |
-| `vulnetix_cloud_sensors` | CloudSensors | [minimal](examples/resources/vulnetix_cloud_sensors/minimal.tf), [advanced](examples/resources/vulnetix_cloud_sensors/advanced.tf) | [docs](docs/resources/cloud_sensors.md) |
-| `vulnetix_compliance_target` | ComplianceTarget | [minimal](examples/resources/vulnetix_compliance_target/minimal.tf), [advanced](examples/resources/vulnetix_compliance_target/advanced.tf) | [docs](docs/resources/compliance_target.md) |
-| `vulnetix_crew` | Crew | [minimal](examples/resources/vulnetix_crew/minimal.tf), [advanced](examples/resources/vulnetix_crew/advanced.tf) | [docs](docs/resources/crew.md) |
-| `vulnetix_detection_rule` | DetectionRule | [minimal](examples/resources/vulnetix_detection_rule/minimal.tf), [advanced](examples/resources/vulnetix_detection_rule/advanced.tf) | [docs](docs/resources/detection_rule.md) |
-| `vulnetix_detection_rule_feed` | DetectionRuleFeed | [minimal](examples/resources/vulnetix_detection_rule_feed/minimal.tf), [advanced](examples/resources/vulnetix_detection_rule_feed/advanced.tf) | [docs](docs/resources/detection_rule_feed.md) |
-| `vulnetix_factory_budget` | FactoryBudget | [minimal](examples/resources/vulnetix_factory_budget/minimal.tf), [advanced](examples/resources/vulnetix_factory_budget/advanced.tf) | [docs](docs/resources/factory_budget.md) |
-| `vulnetix_factory_managed_org` | FactoryManagedOrg | [minimal](examples/resources/vulnetix_factory_managed_org/minimal.tf), [advanced](examples/resources/vulnetix_factory_managed_org/advanced.tf) | [docs](docs/resources/factory_managed_org.md) |
-| `vulnetix_factory_schedule` | FactorySchedule | [minimal](examples/resources/vulnetix_factory_schedule/minimal.tf), [advanced](examples/resources/vulnetix_factory_schedule/advanced.tf) | [docs](docs/resources/factory_schedule.md) |
-| `vulnetix_factory_settings` | FactorySettings, one per tenant | [minimal](examples/resources/vulnetix_factory_settings/minimal.tf), [advanced](examples/resources/vulnetix_factory_settings/advanced.tf) | [docs](docs/resources/factory_settings.md) |
-| `vulnetix_factory_trigger` | FactoryTrigger | [minimal](examples/resources/vulnetix_factory_trigger/minimal.tf), [advanced](examples/resources/vulnetix_factory_trigger/advanced.tf) | [docs](docs/resources/factory_trigger.md) |
-| `vulnetix_factory_workflow` | FactoryWorkflow | [minimal](examples/resources/vulnetix_factory_workflow/minimal.tf), [advanced](examples/resources/vulnetix_factory_workflow/advanced.tf) | [docs](docs/resources/factory_workflow.md) |
-| `vulnetix_forge_connection` | ForgeConnection | [minimal](examples/resources/vulnetix_forge_connection/minimal.tf), [advanced](examples/resources/vulnetix_forge_connection/advanced.tf) | [docs](docs/resources/forge_connection.md) |
-| `vulnetix_git_hub_installation` | GitHubInstallation | [minimal](examples/resources/vulnetix_git_hub_installation/minimal.tf), [advanced](examples/resources/vulnetix_git_hub_installation/advanced.tf) | [docs](docs/resources/git_hub_installation.md) |
-| `vulnetix_jail_exemption` | JailExemption | [minimal](examples/resources/vulnetix_jail_exemption/minimal.tf), [advanced](examples/resources/vulnetix_jail_exemption/advanced.tf) | [docs](docs/resources/jail_exemption.md) |
-| `vulnetix_jail_policy` | JailPolicy | [minimal](examples/resources/vulnetix_jail_policy/minimal.tf), [advanced](examples/resources/vulnetix_jail_policy/advanced.tf) | [docs](docs/resources/jail_policy.md) |
-| `vulnetix_library_item` | LibraryItem | [minimal](examples/resources/vulnetix_library_item/minimal.tf), [advanced](examples/resources/vulnetix_library_item/advanced.tf) | [docs](docs/resources/library_item.md) |
-| `vulnetix_log_source` | LogSource | [minimal](examples/resources/vulnetix_log_source/minimal.tf), [advanced](examples/resources/vulnetix_log_source/advanced.tf) | [docs](docs/resources/log_source.md) |
-| `vulnetix_guardian_subscription` | GuardianSubscription | [minimal](examples/resources/vulnetix_guardian_subscription/minimal.tf), [advanced](examples/resources/vulnetix_guardian_subscription/advanced.tf) | [docs](docs/resources/guardian_subscription.md) |
-| `vulnetix_malware_ioc` | MalwareIoc | [minimal](examples/resources/vulnetix_malware_ioc/minimal.tf), [advanced](examples/resources/vulnetix_malware_ioc/advanced.tf) | [docs](docs/resources/malware_ioc.md) |
-| `vulnetix_member` | Member, owner token | [minimal](examples/resources/vulnetix_member/minimal.tf), [advanced](examples/resources/vulnetix_member/advanced.tf) | [docs](docs/resources/member.md) |
-| `vulnetix_messaging_connection` | MessagingConnection | [minimal](examples/resources/vulnetix_messaging_connection/minimal.tf), [advanced](examples/resources/vulnetix_messaging_connection/advanced.tf) | [docs](docs/resources/messaging_connection.md) |
-| `vulnetix_messaging_route` | MessagingRoute | [minimal](examples/resources/vulnetix_messaging_route/minimal.tf), [advanced](examples/resources/vulnetix_messaging_route/advanced.tf) | [docs](docs/resources/messaging_route.md) |
-| `vulnetix_messaging_template` | MessagingTemplate | [minimal](examples/resources/vulnetix_messaging_template/minimal.tf), [advanced](examples/resources/vulnetix_messaging_template/advanced.tf) | [docs](docs/resources/messaging_template.md) |
-| `vulnetix_notification_defaults` | NotificationDefaults, one per tenant | [minimal](examples/resources/vulnetix_notification_defaults/minimal.tf), [advanced](examples/resources/vulnetix_notification_defaults/advanced.tf) | [docs](docs/resources/notification_defaults.md) |
-| `vulnetix_organization` | Organization, one per tenant, owner token | [minimal](examples/resources/vulnetix_organization/minimal.tf), [advanced](examples/resources/vulnetix_organization/advanced.tf) | [docs](docs/resources/organization.md) |
-| `vulnetix_package_firewall_policy` | PackageFirewallPolicy, one per tenant | [minimal](examples/resources/vulnetix_package_firewall_policy/minimal.tf), [advanced](examples/resources/vulnetix_package_firewall_policy/advanced.tf) | [docs](docs/resources/package_firewall_policy.md) |
-| `vulnetix_package_list` | PackageList | [minimal](examples/resources/vulnetix_package_list/minimal.tf), [advanced](examples/resources/vulnetix_package_list/advanced.tf) | [docs](docs/resources/package_list.md) |
-| `vulnetix_quality_gate` | QualityGate, one per tenant | [minimal](examples/resources/vulnetix_quality_gate/minimal.tf), [advanced](examples/resources/vulnetix_quality_gate/advanced.tf) | [docs](docs/resources/quality_gate.md) |
-| `vulnetix_registry_connection` | RegistryConnection | [minimal](examples/resources/vulnetix_registry_connection/minimal.tf), [advanced](examples/resources/vulnetix_registry_connection/advanced.tf) | [docs](docs/resources/registry_connection.md) |
-| `vulnetix_remediation_policy` | RemediationPolicy, one per tenant | [minimal](examples/resources/vulnetix_remediation_policy/minimal.tf), [advanced](examples/resources/vulnetix_remediation_policy/advanced.tf) | [docs](docs/resources/remediation_policy.md) |
-| `vulnetix_repository_settings` | RepositorySettings | [minimal](examples/resources/vulnetix_repository_settings/minimal.tf), [advanced](examples/resources/vulnetix_repository_settings/advanced.tf) | [docs](docs/resources/repository_settings.md) |
-| `vulnetix_risk_strategy` | RiskStrategy | [minimal](examples/resources/vulnetix_risk_strategy/minimal.tf), [advanced](examples/resources/vulnetix_risk_strategy/advanced.tf) | [docs](docs/resources/risk_strategy.md) |
-| `vulnetix_runtime_sensor_policy` | RuntimeSensorPolicy | [minimal](examples/resources/vulnetix_runtime_sensor_policy/minimal.tf), [advanced](examples/resources/vulnetix_runtime_sensor_policy/advanced.tf) | [docs](docs/resources/runtime_sensor_policy.md) |
-| `vulnetix_sandbox_egress_policy` | SandboxEgressPolicy | [minimal](examples/resources/vulnetix_sandbox_egress_policy/minimal.tf), [advanced](examples/resources/vulnetix_sandbox_egress_policy/advanced.tf) | [docs](docs/resources/sandbox_egress_policy.md) |
-| `vulnetix_sandbox_launch_profile` | SandboxLaunchProfile | [minimal](examples/resources/vulnetix_sandbox_launch_profile/minimal.tf), [advanced](examples/resources/vulnetix_sandbox_launch_profile/advanced.tf) | [docs](docs/resources/sandbox_launch_profile.md) |
-| `vulnetix_saved_search` | SavedSearch | [minimal](examples/resources/vulnetix_saved_search/minimal.tf), [advanced](examples/resources/vulnetix_saved_search/advanced.tf) | [docs](docs/resources/saved_search.md) |
-| `vulnetix_scanner_profile` | ScannerProfile, one per tenant | [minimal](examples/resources/vulnetix_scanner_profile/minimal.tf), [advanced](examples/resources/vulnetix_scanner_profile/advanced.tf) | [docs](docs/resources/scanner_profile.md) |
-| `vulnetix_scheduled_report` | ScheduledReport | [minimal](examples/resources/vulnetix_scheduled_report/minimal.tf), [advanced](examples/resources/vulnetix_scheduled_report/advanced.tf) | [docs](docs/resources/scheduled_report.md) |
-| `vulnetix_service_account` | ServiceAccount, owner token | [minimal](examples/resources/vulnetix_service_account/minimal.tf), [advanced](examples/resources/vulnetix_service_account/advanced.tf) | [docs](docs/resources/service_account.md) |
-| `vulnetix_ssvc_policy` | SsvcPolicy, one per tenant | [minimal](examples/resources/vulnetix_ssvc_policy/minimal.tf), [advanced](examples/resources/vulnetix_ssvc_policy/advanced.tf) | [docs](docs/resources/ssvc_policy.md) |
-| `vulnetix_suppression` | Suppression | [minimal](examples/resources/vulnetix_suppression/minimal.tf), [advanced](examples/resources/vulnetix_suppression/advanced.tf) | [docs](docs/resources/suppression.md) |
-| `vulnetix_tea_access_policy` | TeaAccessPolicy | [minimal](examples/resources/vulnetix_tea_access_policy/minimal.tf), [advanced](examples/resources/vulnetix_tea_access_policy/advanced.tf) | [docs](docs/resources/tea_access_policy.md) |
-| `vulnetix_tea_collection` | TeaCollection | [minimal](examples/resources/vulnetix_tea_collection/minimal.tf), [advanced](examples/resources/vulnetix_tea_collection/advanced.tf) | [docs](docs/resources/tea_collection.md) |
-| `vulnetix_tea_component` | TeaComponent | [minimal](examples/resources/vulnetix_tea_component/minimal.tf), [advanced](examples/resources/vulnetix_tea_component/advanced.tf) | [docs](docs/resources/tea_component.md) |
-| `vulnetix_tea_product` | TeaProduct | [minimal](examples/resources/vulnetix_tea_product/minimal.tf), [advanced](examples/resources/vulnetix_tea_product/advanced.tf) | [docs](docs/resources/tea_product.md) |
-| `vulnetix_tea_publication_target` | TeaPublicationTarget | [minimal](examples/resources/vulnetix_tea_publication_target/minimal.tf), [advanced](examples/resources/vulnetix_tea_publication_target/advanced.tf) | [docs](docs/resources/tea_publication_target.md) |
-| `vulnetix_vault_entry` | VaultEntry, owner token | [minimal](examples/resources/vulnetix_vault_entry/minimal.tf), [advanced](examples/resources/vulnetix_vault_entry/advanced.tf) | [docs](docs/resources/vault_entry.md) |
-| `vulnetix_vex_source` | VexSource | [minimal](examples/resources/vulnetix_vex_source/minimal.tf), [advanced](examples/resources/vulnetix_vex_source/advanced.tf) | [docs](docs/resources/vex_source.md) |
-| `vulnetix_wiz_connection` | WizConnection, one per tenant | [minimal](examples/resources/vulnetix_wiz_connection/minimal.tf), [advanced](examples/resources/vulnetix_wiz_connection/advanced.tf) | [docs](docs/resources/wiz_connection.md) |
+| `vulnesis_agent_profile` | AgentProfile | [minimal](examples/resources/vulnesis_agent_profile/minimal.tf), [advanced](examples/resources/vulnesis_agent_profile/advanced.tf) | [docs](docs/resources/agent_profile.md) |
+| `vulnesis_ai_firewall_policy` | AiFirewallPolicy, one per tenant | [minimal](examples/resources/vulnesis_ai_firewall_policy/minimal.tf), [advanced](examples/resources/vulnesis_ai_firewall_policy/advanced.tf) | [docs](docs/resources/ai_firewall_policy.md) |
+| `vulnesis_ai_governance_list` | AiGovernanceList | [minimal](examples/resources/vulnesis_ai_governance_list/minimal.tf), [advanced](examples/resources/vulnesis_ai_governance_list/advanced.tf) | [docs](docs/resources/ai_governance_list.md) |
+| `vulnesis_ai_provider` | AiProvider | [minimal](examples/resources/vulnesis_ai_provider/minimal.tf), [advanced](examples/resources/vulnesis_ai_provider/advanced.tf) | [docs](docs/resources/ai_provider.md) |
+| `vulnesis_alert_trigger` | AlertTrigger | [minimal](examples/resources/vulnesis_alert_trigger/minimal.tf), [advanced](examples/resources/vulnesis_alert_trigger/advanced.tf) | [docs](docs/resources/alert_trigger.md) |
+| `vulnesis_api_spec_source` | ApiSpecSource | [minimal](examples/resources/vulnesis_api_spec_source/minimal.tf), [advanced](examples/resources/vulnesis_api_spec_source/advanced.tf) | [docs](docs/resources/api_spec_source.md) |
+| `vulnesis_aws_account` | AwsAccount | [minimal](examples/resources/vulnesis_aws_account/minimal.tf), [advanced](examples/resources/vulnesis_aws_account/advanced.tf) | [docs](docs/resources/aws_account.md) |
+| `vulnesis_aws_connection` | AwsConnection, one per tenant | [minimal](examples/resources/vulnesis_aws_connection/minimal.tf), [advanced](examples/resources/vulnesis_aws_connection/advanced.tf) | [docs](docs/resources/aws_connection.md) |
+| `vulnesis_campaign` | Campaign | [minimal](examples/resources/vulnesis_campaign/minimal.tf), [advanced](examples/resources/vulnesis_campaign/advanced.tf) | [docs](docs/resources/campaign.md) |
+| `vulnesis_cloud_sensors` | CloudSensors | [minimal](examples/resources/vulnesis_cloud_sensors/minimal.tf), [advanced](examples/resources/vulnesis_cloud_sensors/advanced.tf) | [docs](docs/resources/cloud_sensors.md) |
+| `vulnesis_compliance_target` | ComplianceTarget | [minimal](examples/resources/vulnesis_compliance_target/minimal.tf), [advanced](examples/resources/vulnesis_compliance_target/advanced.tf) | [docs](docs/resources/compliance_target.md) |
+| `vulnesis_crew` | Crew | [minimal](examples/resources/vulnesis_crew/minimal.tf), [advanced](examples/resources/vulnesis_crew/advanced.tf) | [docs](docs/resources/crew.md) |
+| `vulnesis_detection_rule` | DetectionRule | [minimal](examples/resources/vulnesis_detection_rule/minimal.tf), [advanced](examples/resources/vulnesis_detection_rule/advanced.tf) | [docs](docs/resources/detection_rule.md) |
+| `vulnesis_detection_rule_feed` | DetectionRuleFeed | [minimal](examples/resources/vulnesis_detection_rule_feed/minimal.tf), [advanced](examples/resources/vulnesis_detection_rule_feed/advanced.tf) | [docs](docs/resources/detection_rule_feed.md) |
+| `vulnesis_factory_budget` | FactoryBudget | [minimal](examples/resources/vulnesis_factory_budget/minimal.tf), [advanced](examples/resources/vulnesis_factory_budget/advanced.tf) | [docs](docs/resources/factory_budget.md) |
+| `vulnesis_factory_managed_org` | FactoryManagedOrg | [minimal](examples/resources/vulnesis_factory_managed_org/minimal.tf), [advanced](examples/resources/vulnesis_factory_managed_org/advanced.tf) | [docs](docs/resources/factory_managed_org.md) |
+| `vulnesis_factory_schedule` | FactorySchedule | [minimal](examples/resources/vulnesis_factory_schedule/minimal.tf), [advanced](examples/resources/vulnesis_factory_schedule/advanced.tf) | [docs](docs/resources/factory_schedule.md) |
+| `vulnesis_factory_settings` | FactorySettings, one per tenant | [minimal](examples/resources/vulnesis_factory_settings/minimal.tf), [advanced](examples/resources/vulnesis_factory_settings/advanced.tf) | [docs](docs/resources/factory_settings.md) |
+| `vulnesis_factory_trigger` | FactoryTrigger | [minimal](examples/resources/vulnesis_factory_trigger/minimal.tf), [advanced](examples/resources/vulnesis_factory_trigger/advanced.tf) | [docs](docs/resources/factory_trigger.md) |
+| `vulnesis_factory_workflow` | FactoryWorkflow | [minimal](examples/resources/vulnesis_factory_workflow/minimal.tf), [advanced](examples/resources/vulnesis_factory_workflow/advanced.tf) | [docs](docs/resources/factory_workflow.md) |
+| `vulnesis_forge_connection` | ForgeConnection | [minimal](examples/resources/vulnesis_forge_connection/minimal.tf), [advanced](examples/resources/vulnesis_forge_connection/advanced.tf) | [docs](docs/resources/forge_connection.md) |
+| `vulnesis_git_hub_installation` | GitHubInstallation | [minimal](examples/resources/vulnesis_git_hub_installation/minimal.tf), [advanced](examples/resources/vulnesis_git_hub_installation/advanced.tf) | [docs](docs/resources/git_hub_installation.md) |
+| `vulnesis_jail_exemption` | JailExemption | [minimal](examples/resources/vulnesis_jail_exemption/minimal.tf), [advanced](examples/resources/vulnesis_jail_exemption/advanced.tf) | [docs](docs/resources/jail_exemption.md) |
+| `vulnesis_jail_policy` | JailPolicy | [minimal](examples/resources/vulnesis_jail_policy/minimal.tf), [advanced](examples/resources/vulnesis_jail_policy/advanced.tf) | [docs](docs/resources/jail_policy.md) |
+| `vulnesis_library_item` | LibraryItem | [minimal](examples/resources/vulnesis_library_item/minimal.tf), [advanced](examples/resources/vulnesis_library_item/advanced.tf) | [docs](docs/resources/library_item.md) |
+| `vulnesis_log_source` | LogSource | [minimal](examples/resources/vulnesis_log_source/minimal.tf), [advanced](examples/resources/vulnesis_log_source/advanced.tf) | [docs](docs/resources/log_source.md) |
+| `vulnesis_guardian_subscription` | GuardianSubscription | [minimal](examples/resources/vulnesis_guardian_subscription/minimal.tf), [advanced](examples/resources/vulnesis_guardian_subscription/advanced.tf) | [docs](docs/resources/guardian_subscription.md) |
+| `vulnesis_malware_ioc` | MalwareIoc | [minimal](examples/resources/vulnesis_malware_ioc/minimal.tf), [advanced](examples/resources/vulnesis_malware_ioc/advanced.tf) | [docs](docs/resources/malware_ioc.md) |
+| `vulnesis_member` | Member, owner token | [minimal](examples/resources/vulnesis_member/minimal.tf), [advanced](examples/resources/vulnesis_member/advanced.tf) | [docs](docs/resources/member.md) |
+| `vulnesis_messaging_connection` | MessagingConnection | [minimal](examples/resources/vulnesis_messaging_connection/minimal.tf), [advanced](examples/resources/vulnesis_messaging_connection/advanced.tf) | [docs](docs/resources/messaging_connection.md) |
+| `vulnesis_messaging_route` | MessagingRoute | [minimal](examples/resources/vulnesis_messaging_route/minimal.tf), [advanced](examples/resources/vulnesis_messaging_route/advanced.tf) | [docs](docs/resources/messaging_route.md) |
+| `vulnesis_messaging_template` | MessagingTemplate | [minimal](examples/resources/vulnesis_messaging_template/minimal.tf), [advanced](examples/resources/vulnesis_messaging_template/advanced.tf) | [docs](docs/resources/messaging_template.md) |
+| `vulnesis_notification_defaults` | NotificationDefaults, one per tenant | [minimal](examples/resources/vulnesis_notification_defaults/minimal.tf), [advanced](examples/resources/vulnesis_notification_defaults/advanced.tf) | [docs](docs/resources/notification_defaults.md) |
+| `vulnesis_organization` | Organization, one per tenant, owner token | [minimal](examples/resources/vulnesis_organization/minimal.tf), [advanced](examples/resources/vulnesis_organization/advanced.tf) | [docs](docs/resources/organization.md) |
+| `vulnesis_package_firewall_policy` | PackageFirewallPolicy, one per tenant | [minimal](examples/resources/vulnesis_package_firewall_policy/minimal.tf), [advanced](examples/resources/vulnesis_package_firewall_policy/advanced.tf) | [docs](docs/resources/package_firewall_policy.md) |
+| `vulnesis_package_list` | PackageList | [minimal](examples/resources/vulnesis_package_list/minimal.tf), [advanced](examples/resources/vulnesis_package_list/advanced.tf) | [docs](docs/resources/package_list.md) |
+| `vulnesis_quality_gate` | QualityGate, one per tenant | [minimal](examples/resources/vulnesis_quality_gate/minimal.tf), [advanced](examples/resources/vulnesis_quality_gate/advanced.tf) | [docs](docs/resources/quality_gate.md) |
+| `vulnesis_registry_connection` | RegistryConnection | [minimal](examples/resources/vulnesis_registry_connection/minimal.tf), [advanced](examples/resources/vulnesis_registry_connection/advanced.tf) | [docs](docs/resources/registry_connection.md) |
+| `vulnesis_remediation_policy` | RemediationPolicy, one per tenant | [minimal](examples/resources/vulnesis_remediation_policy/minimal.tf), [advanced](examples/resources/vulnesis_remediation_policy/advanced.tf) | [docs](docs/resources/remediation_policy.md) |
+| `vulnesis_repository_settings` | RepositorySettings | [minimal](examples/resources/vulnesis_repository_settings/minimal.tf), [advanced](examples/resources/vulnesis_repository_settings/advanced.tf) | [docs](docs/resources/repository_settings.md) |
+| `vulnesis_risk_strategy` | RiskStrategy | [minimal](examples/resources/vulnesis_risk_strategy/minimal.tf), [advanced](examples/resources/vulnesis_risk_strategy/advanced.tf) | [docs](docs/resources/risk_strategy.md) |
+| `vulnesis_runtime_sensor_policy` | RuntimeSensorPolicy | [minimal](examples/resources/vulnesis_runtime_sensor_policy/minimal.tf), [advanced](examples/resources/vulnesis_runtime_sensor_policy/advanced.tf) | [docs](docs/resources/runtime_sensor_policy.md) |
+| `vulnesis_sandbox_egress_policy` | SandboxEgressPolicy | [minimal](examples/resources/vulnesis_sandbox_egress_policy/minimal.tf), [advanced](examples/resources/vulnesis_sandbox_egress_policy/advanced.tf) | [docs](docs/resources/sandbox_egress_policy.md) |
+| `vulnesis_sandbox_launch_profile` | SandboxLaunchProfile | [minimal](examples/resources/vulnesis_sandbox_launch_profile/minimal.tf), [advanced](examples/resources/vulnesis_sandbox_launch_profile/advanced.tf) | [docs](docs/resources/sandbox_launch_profile.md) |
+| `vulnesis_saved_search` | SavedSearch | [minimal](examples/resources/vulnesis_saved_search/minimal.tf), [advanced](examples/resources/vulnesis_saved_search/advanced.tf) | [docs](docs/resources/saved_search.md) |
+| `vulnesis_scanner_profile` | ScannerProfile, one per tenant | [minimal](examples/resources/vulnesis_scanner_profile/minimal.tf), [advanced](examples/resources/vulnesis_scanner_profile/advanced.tf) | [docs](docs/resources/scanner_profile.md) |
+| `vulnesis_scheduled_report` | ScheduledReport | [minimal](examples/resources/vulnesis_scheduled_report/minimal.tf), [advanced](examples/resources/vulnesis_scheduled_report/advanced.tf) | [docs](docs/resources/scheduled_report.md) |
+| `vulnesis_service_account` | ServiceAccount, owner token | [minimal](examples/resources/vulnesis_service_account/minimal.tf), [advanced](examples/resources/vulnesis_service_account/advanced.tf) | [docs](docs/resources/service_account.md) |
+| `vulnesis_ssvc_policy` | SsvcPolicy, one per tenant | [minimal](examples/resources/vulnesis_ssvc_policy/minimal.tf), [advanced](examples/resources/vulnesis_ssvc_policy/advanced.tf) | [docs](docs/resources/ssvc_policy.md) |
+| `vulnesis_suppression` | Suppression | [minimal](examples/resources/vulnesis_suppression/minimal.tf), [advanced](examples/resources/vulnesis_suppression/advanced.tf) | [docs](docs/resources/suppression.md) |
+| `vulnesis_tea_access_policy` | TeaAccessPolicy | [minimal](examples/resources/vulnesis_tea_access_policy/minimal.tf), [advanced](examples/resources/vulnesis_tea_access_policy/advanced.tf) | [docs](docs/resources/tea_access_policy.md) |
+| `vulnesis_tea_collection` | TeaCollection | [minimal](examples/resources/vulnesis_tea_collection/minimal.tf), [advanced](examples/resources/vulnesis_tea_collection/advanced.tf) | [docs](docs/resources/tea_collection.md) |
+| `vulnesis_tea_component` | TeaComponent | [minimal](examples/resources/vulnesis_tea_component/minimal.tf), [advanced](examples/resources/vulnesis_tea_component/advanced.tf) | [docs](docs/resources/tea_component.md) |
+| `vulnesis_tea_product` | TeaProduct | [minimal](examples/resources/vulnesis_tea_product/minimal.tf), [advanced](examples/resources/vulnesis_tea_product/advanced.tf) | [docs](docs/resources/tea_product.md) |
+| `vulnesis_tea_publication_target` | TeaPublicationTarget | [minimal](examples/resources/vulnesis_tea_publication_target/minimal.tf), [advanced](examples/resources/vulnesis_tea_publication_target/advanced.tf) | [docs](docs/resources/tea_publication_target.md) |
+| `vulnesis_vault_entry` | VaultEntry, owner token | [minimal](examples/resources/vulnesis_vault_entry/minimal.tf), [advanced](examples/resources/vulnesis_vault_entry/advanced.tf) | [docs](docs/resources/vault_entry.md) |
+| `vulnesis_vex_source` | VexSource | [minimal](examples/resources/vulnesis_vex_source/minimal.tf), [advanced](examples/resources/vulnesis_vex_source/advanced.tf) | [docs](docs/resources/vex_source.md) |
+| `vulnesis_wiz_connection` | WizConnection, one per tenant | [minimal](examples/resources/vulnesis_wiz_connection/minimal.tf), [advanced](examples/resources/vulnesis_wiz_connection/advanced.tf) | [docs](docs/resources/wiz_connection.md) |
 
 Each resource calls `GET`, `PUT` and `DELETE /config/objects/{kind}/{name}`. A PUT sends `{"document": <vulnetix.com/v1 document>, "manager": "<manager>"}`. Every request and response shape is in [internal/client/client.go](internal/client/client.go).
 
@@ -157,20 +157,20 @@ Organization, Member, ServiceAccount and VaultEntry decide who can act for the t
 
 | Data source | API |
 |-------------|-----|
-| `vulnetix_kinds` | `GET /config/kinds`: the kinds the server applies, with their schemas. |
-| `vulnetix_ai_models` | `GET /ai-firewall/models`: the AI firewall model catalogue, filtered by provider or search. |
-| `vulnetix_vex_statements` | `GET /vex/statements`: every VEX statement the tenant holds, in every status, with its products and purls, filtered by status, vulnerability, purl or repository. A token needs the `VexSource` or `Suppression` kind. |
-| `vulnetix_github_installation_repos` | `GET /integrations/github/installations/repos`: the repositories the tenant's GitHub App installations reach, from Vulnesis's cache. A token needs the `github-installations` scope. |
-| `vulnetix_detection_rule_feed` | `GET /detection-rule-feeds`, `GET /detection-rule-feeds/{uuid}`: one feed and its entries (Pro plan). |
-| `vulnetix_virtual_patches` | The same feed routes: the entries whose `rule_table` is `virtual_patch`. |
+| `vulnesis_kinds` | `GET /config/kinds`: the kinds the server applies, with their schemas. |
+| `vulnesis_ai_models` | `GET /ai-firewall/models`: the AI firewall model catalogue, filtered by provider or search. |
+| `vulnesis_vex_statements` | `GET /vex/statements`: every VEX statement the tenant holds, in every status, with its products and purls, filtered by status, vulnerability, purl or repository. A token needs the `VexSource` or `Suppression` kind. |
+| `vulnesis_github_installation_repos` | `GET /integrations/github/installations/repos`: the repositories the tenant's GitHub App installations reach, from Vulnesis's cache. A token needs the `github-installations` scope. |
+| `vulnesis_detection_rule_feed` | `GET /detection-rule-feeds`, `GET /detection-rule-feeds/{uuid}`: one feed and its entries (Pro plan). |
+| `vulnesis_virtual_patches` | The same feed routes: the entries whose `rule_table` is `virtual_patch`. |
 
 ## Import
 
 Import an object by its name (`metadata.name`). One-per-tenant kinds are named `default`:
 
 ```sh
-terraform import vulnetix_quality_gate.default default
-terraform import vulnetix_jail_policy.payments_api payments-api
+terraform import vulnesis_quality_gate.default default
+terraform import vulnesis_jail_policy.payments_api payments-api
 ```
 
 Each resource's `import.sh` beside its examples has the command for its example object.
@@ -195,7 +195,7 @@ variable "vllm_api_key" {
   ephemeral = true
 }
 
-resource "vulnetix_ai_provider" "vllm" {
+resource "vulnesis_ai_provider" "vllm" {
   name               = "acme-vllm"
   auth               = "bearer"
   base_url           = "https://llm.acme.example"

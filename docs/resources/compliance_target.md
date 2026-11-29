@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_compliance_target Resource - vulnetix"
+page_title: "vulnesis_compliance_target Resource - vulnesis"
 subcategory: ""
 description: |-
   A compliance obligation the organisation holds itself to, and how often Vulnetix measures it. For the report frameworks (eu_ai_act, nist_ai_rmf, iso_42001, owasp_top_10, pci_dss, coverage, exposure, eu_cra, iso_27001, owasp_dsomm) each run creates a compliance report for the period, scoped to the repositories named, through the same machinery as a report made by hand, so the OSCAL export, the evidence and the assessor workflow are unchanged. For the three evaluated targets there is no report: each run stores an evaluation. slsa checks the evidence for a SLSA build level; ssdf checks the NIST SP 800-218 practices Vulnetix holds evidence for; crypto-policy evaluates a cryptography policy, written in CEL over the components of the Cryptography Bill of Materials, against the newest CBOM of each repository in scope. The first run is due when the target is created and later runs follow the cadence. Needs the saas migration 20261228040000_compliance_target; until it is applied, plan refuses a document naming it.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_compliance_target (Resource)
+# vulnesis_compliance_target (Resource)
 
 A compliance obligation the organisation holds itself to, and how often Vulnetix measures it. For the report frameworks (eu_ai_act, nist_ai_rmf, iso_42001, owasp_top_10, pci_dss, coverage, exposure, eu_cra, iso_27001, owasp_dsomm) each run creates a compliance report for the period, scoped to the repositories named, through the same machinery as a report made by hand, so the OSCAL export, the evidence and the assessor workflow are unchanged. For the three evaluated targets there is no report: each run stores an evaluation. slsa checks the evidence for a SLSA build level; ssdf checks the NIST SP 800-218 practices Vulnetix holds evidence for; crypto-policy evaluates a cryptography policy, written in CEL over the components of the Cryptography Bill of Materials, against the newest CBOM of each repository in scope. The first run is due when the target is created and later runs follow the cadence. Needs the saas migration 20261228040000_compliance_target; until it is applied, plan refuses a document naming it.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/ComplianceTarget/minimal.yaml.
 
-resource "vulnetix_compliance_target" "quarterly_owasp" {
+resource "vulnesis_compliance_target" "quarterly_owasp" {
   name      = "quarterly-owasp"
   framework = "owasp_top_10"
 }
@@ -37,7 +37,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/ComplianceTarget/advanced.yaml.
 
-resource "vulnetix_compliance_target" "eu_ai_act_payments" {
+resource "vulnesis_compliance_target" "eu_ai_act_payments" {
   name      = "eu-ai-act-payments"
   cadence   = "quarterly"
   enabled   = true
@@ -57,7 +57,7 @@ resource "vulnetix_compliance_target" "eu_ai_act_payments" {
   }
 }
 
-resource "vulnetix_compliance_target" "slsa_build_l2" {
+resource "vulnesis_compliance_target" "slsa_build_l2" {
   name      = "slsa-build-l2"
   cadence   = "monthly"
   framework = "slsa"
@@ -66,7 +66,7 @@ resource "vulnetix_compliance_target" "slsa_build_l2" {
   }
 }
 
-resource "vulnetix_compliance_target" "ssdf_core" {
+resource "vulnesis_compliance_target" "ssdf_core" {
   name      = "ssdf-core"
   cadence   = "quarterly"
   framework = "ssdf"
@@ -76,7 +76,7 @@ resource "vulnetix_compliance_target" "ssdf_core" {
   }
 }
 
-resource "vulnetix_compliance_target" "pqc_readiness" {
+resource "vulnesis_compliance_target" "pqc_readiness" {
   name    = "pqc-readiness"
   cadence = "monthly"
   crypto = {
@@ -97,7 +97,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/ComplianceTarget/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_compliance_target" "quarterly_owasp" {
+resource "vulnesis_compliance_target" "quarterly_owasp" {
   name      = "quarterly-owasp"
   cadence   = "quarterly"
   enabled   = true
@@ -198,5 +198,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing ComplianceTarget by its name (metadata.name).
-terraform import vulnetix_compliance_target.quarterly_owasp quarterly-owasp
+terraform import vulnesis_compliance_target.quarterly_owasp quarterly-owasp
 ```

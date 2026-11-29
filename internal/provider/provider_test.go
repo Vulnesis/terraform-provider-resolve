@@ -12,7 +12,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/resource"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
 // The provider offers exactly the kinds the engine applies: an unserved
@@ -22,16 +22,16 @@ func TestResourcesAreServedKindsOnly(t *testing.T) {
 	got := map[string]bool{}
 	for _, f := range p.Resources(context.Background()) {
 		var resp resource.MetadataResponse
-		f().Metadata(context.Background(), resource.MetadataRequest{ProviderTypeName: "vulnetix"}, &resp)
+		f().Metadata(context.Background(), resource.MetadataRequest{ProviderTypeName: "vulnesis"}, &resp)
 		got[resp.TypeName] = true
 	}
 	for _, k := range generatedKinds {
-		if !got["vulnetix_"+k.TypeName] {
+		if !got["vulnesis_"+k.TypeName] {
 			t.Errorf("served kind %s has no resource", k.Kind)
 		}
 	}
 	for _, k := range generatedKindsUnserved {
-		if got["vulnetix_"+k.TypeName] {
+		if got["vulnesis_"+k.TypeName] {
 			t.Errorf("unserved kind %s is offered as a resource", k.Kind)
 		}
 	}
@@ -45,11 +45,11 @@ func TestResourcesAreServedKindsOnly(t *testing.T) {
 func TestReadmeAndIndexListEverything(t *testing.T) {
 	names := []string{}
 	for _, k := range generatedKinds {
-		names = append(names, "vulnetix_"+k.TypeName)
+		names = append(names, "vulnesis_"+k.TypeName)
 	}
 	for _, f := range New("test")().DataSources(context.Background()) {
 		var resp datasource.MetadataResponse
-		f().Metadata(context.Background(), datasource.MetadataRequest{ProviderTypeName: "vulnetix"}, &resp)
+		f().Metadata(context.Background(), datasource.MetadataRequest{ProviderTypeName: "vulnesis"}, &resp)
 		names = append(names, resp.TypeName)
 	}
 	for _, file := range []string{"../../README.md", "../../templates/index.md.tmpl"} {

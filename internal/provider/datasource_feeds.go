@@ -11,7 +11,7 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/path"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
 // Both data sources here read the detection rule feed routes
@@ -167,7 +167,7 @@ func findFeed(ctx context.Context, c *client.Client, uuid, name string) (*client
 	return f, entries, err
 }
 
-// vulnetix_detection_rule_feed
+// vulnesis_detection_rule_feed
 
 type detectionRuleFeedDataSource struct{ client *client.Client }
 
@@ -223,7 +223,7 @@ func (d *detectionRuleFeedDataSource) Read(ctx context.Context, req datasource.R
 	resp.Diagnostics.Append(resp.State.Set(ctx, &m)...)
 }
 
-// vulnetix_virtual_patches
+// vulnesis_virtual_patches
 
 type virtualPatchesDataSource struct{ client *client.Client }
 

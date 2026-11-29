@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_member Resource - vulnetix"
+page_title: "vulnesis_member Resource - vulnesis"
 subcategory: ""
 description: |-
   A person in the organisation, by email address, with their role. Applying a Member for someone who is not yet in the organisation sends them an invitation, the same one the members page sends; the object then reports phase Pending, with the invitation's expiry, until they sign in and accept it. A role change on a member takes effect at once; on a pending invitation it replaces the invitation. Deleting the document revokes an outstanding invitation, or removes the member: their account is deactivated and kept for the audit trail, and they lose access to the organisation. Applying needs an owner, an admin or a developer; a developer grants up to developer and cannot change or remove an owner. An apply that would leave the organisation without an owner, or remove the person applying, is refused.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_member (Resource)
+# vulnesis_member (Resource)
 
 A person in the organisation, by email address, with their role. Applying a Member for someone who is not yet in the organisation sends them an invitation, the same one the members page sends; the object then reports phase Pending, with the invitation's expiry, until they sign in and accept it. A role change on a member takes effect at once; on a pending invitation it replaces the invitation. Deleting the document revokes an outstanding invitation, or removes the member: their account is deactivated and kept for the audit trail, and they lose access to the organisation. Applying needs an owner, an admin or a developer; a developer grants up to developer and cannot change or remove an owner. An apply that would leave the organisation without an owner, or remove the person applying, is refused.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/Member/minimal.yaml.
 
-resource "vulnetix_member" "alice" {
+resource "vulnesis_member" "alice" {
   name  = "alice"
   email = "alice@acme.com"
 }
@@ -40,7 +40,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/Member/advanced.yaml.
 
-resource "vulnetix_member" "alice" {
+resource "vulnesis_member" "alice" {
   name  = "alice"
   email = "alice@acme.com"
   role  = "owner"
@@ -52,13 +52,13 @@ resource "vulnetix_member" "alice" {
   }
 }
 
-resource "vulnetix_member" "bob" {
+resource "vulnesis_member" "bob" {
   name  = "bob"
   email = "bob@acme.com"
   role  = "member"
 }
 
-resource "vulnetix_member" "carol" {
+resource "vulnesis_member" "carol" {
   name  = "carol"
   email = "carol@acme.com"
   role  = "developer"
@@ -74,7 +74,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/Member/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_member" "alice" {
+resource "vulnesis_member" "alice" {
   name  = "alice"
   email = "alice@acme.com"
   role  = "member"
@@ -118,5 +118,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing Member by its name (metadata.name).
-terraform import vulnetix_member.alice alice
+terraform import vulnesis_member.alice alice
 ```

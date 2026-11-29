@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_detection_rule_feed Resource - vulnetix"
+page_title: "vulnesis_detection_rule_feed Resource - vulnesis"
 subcategory: ""
 description: |-
   A curated feed of virtual patches, countermeasures and catalogue rules, published to a public URL for IDS, IPS, WAF, SIEM and YARA engines and the Vulnetix runtime sensor to fetch. A feed has one output format, because its consumers each read one. The plan sets how many feeds of each format a tenant may have, and a feed holds at most 500 rules. Name entries, a selector, or both. The format cannot be changed on the server, so a changed format is applied as delete and create, which moves the feed's URL.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_detection_rule_feed (Resource)
+# vulnesis_detection_rule_feed (Resource)
 
 A curated feed of virtual patches, countermeasures and catalogue rules, published to a public URL for IDS, IPS, WAF, SIEM and YARA engines and the Vulnetix runtime sensor to fetch. A feed has one output format, because its consumers each read one. The plan sets how many feeds of each format a tenant may have, and a feed holds at most 500 rules. Name entries, a selector, or both. The format cannot be changed on the server, so a changed format is applied as delete and create, which moves the feed's URL.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/DetectionRuleFeed/minimal.yaml.
 
-resource "vulnetix_detection_rule_feed" "edge_waf" {
+resource "vulnesis_detection_rule_feed" "edge_waf" {
   name = "edge-waf"
   entries = [
     {
@@ -44,7 +44,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/DetectionRuleFeed/advanced.yaml.
 
-resource "vulnetix_detection_rule_feed" "edge_suricata" {
+resource "vulnesis_detection_rule_feed" "edge_suricata" {
   name         = "edge-suricata"
   description  = "Block-lane Suricata rules for exploited edge appliance CVEs, fetched by the perimeter IPS."
   display_name = "Edge Suricata virtual patches"
@@ -88,7 +88,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/DetectionRuleFeed/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_detection_rule_feed" "edge_waf" {
+resource "vulnesis_detection_rule_feed" "edge_waf" {
   name = "edge-waf"
   entries = [
     {
@@ -168,5 +168,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing DetectionRuleFeed by its name (metadata.name).
-terraform import vulnetix_detection_rule_feed.edge_waf edge-waf
+terraform import vulnesis_detection_rule_feed.edge_waf edge-waf
 ```

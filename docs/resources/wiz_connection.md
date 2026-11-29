@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_wiz_connection Resource - vulnetix"
+page_title: "vulnesis_wiz_connection Resource - vulnesis"
 subcategory: ""
 description: |-
   The Wiz service account the tenant authorised. One per tenant. Wiz is connected as an addition to AWS: each claim Wiz makes is checked from inside the AWS account, so a plan is refused until AWS is connected, and on a plan without cloud integrations. Apply checks the credential against Wiz before it is stored, including that the service account can read audit data (admin:audit). The client secret is kept in the tenant's vault and is never exported, shown in a plan or returned by any endpoint. A connection is created and deleted, never edited: any change replaces it (the old connection is deleted and its stored secret revoked, then the new one is created and checked). Deleting the document disconnects Wiz and stops the sync; findings already ingested from Wiz, and their triage history, are kept.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_wiz_connection (Resource)
+# vulnesis_wiz_connection (Resource)
 
 The Wiz service account the tenant authorised. One per tenant. Wiz is connected as an addition to AWS: each claim Wiz makes is checked from inside the AWS account, so a plan is refused until AWS is connected, and on a plan without cloud integrations. Apply checks the credential against Wiz before it is stored, including that the service account can read audit data (admin:audit). The client secret is kept in the tenant's vault and is never exported, shown in a plan or returned by any endpoint. A connection is created and deleted, never edited: any change replaces it (the old connection is deleted and its stored secret revoked, then the new one is created and checked). Deleting the document disconnects Wiz and stops the sync; findings already ingested from Wiz, and their triage history, are kept.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/WizConnection/minimal.yaml.
 
-resource "vulnetix_wiz_connection" "default" {
+resource "vulnesis_wiz_connection" "default" {
   client_id         = "4ba3c9f2d7e14a6b8c0d1e2f3a4b5c6d"
   tenant_datacenter = "us17"
 }
@@ -43,7 +43,7 @@ variable "default_client_secret" {
   ephemeral = true
 }
 
-resource "vulnetix_wiz_connection" "default" {
+resource "vulnesis_wiz_connection" "default" {
   client_id                = "4ba3c9f2d7e14a6b8c0d1e2f3a4b5c6d"
   client_secret_wo         = var.default_client_secret
   client_secret_wo_version = 1
@@ -66,7 +66,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/WizConnection/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_wiz_connection" "default" {
+resource "vulnesis_wiz_connection" "default" {
   client_id         = "4ba3c9f2d7e14a6b8c0d1e2f3a4b5c6d"
   tenant_datacenter = "us17"
 }
@@ -113,5 +113,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing WizConnection by its name (metadata.name).
-terraform import vulnetix_wiz_connection.default default
+terraform import vulnesis_wiz_connection.default default
 ```

@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_registry_connection Resource - vulnetix"
+page_title: "vulnesis_registry_connection Resource - vulnesis"
 subcategory: ""
 description: |-
   A private package or container registry that Vulnetix scans may read, and how to authenticate to it: an npm registry, a PyPI index, a Maven repository or an OCI registry. The credential is kept in the tenant's secrets vault (a connector entry), never in the connection; a scanner asks the platform to resolve the connection for a registry host and a package, and the credential is opened and the open recorded in the vault activity log. A connection with a username authenticates with basic authentication and the secret as the password; without one, the secret is a bearer token. Apply checks the credential against the registry before storing it and refuses a login the registry rejects. This is separate from the paid container registry logins on the Integrations page, which the crawler uses. Needs the saas migration 20261228020000_scan_registry_connection; until it is applied, plan refuses a document naming it.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_registry_connection (Resource)
+# vulnesis_registry_connection (Resource)
 
 A private package or container registry that Vulnetix scans may read, and how to authenticate to it: an npm registry, a PyPI index, a Maven repository or an OCI registry. The credential is kept in the tenant's secrets vault (a connector entry), never in the connection; a scanner asks the platform to resolve the connection for a registry host and a package, and the credential is opened and the open recorded in the vault activity log. A connection with a username authenticates with basic authentication and the secret as the password; without one, the secret is a bearer token. Apply checks the credential against the registry before storing it and refuses a login the registry rejects. This is separate from the paid container registry logins on the Integrations page, which the crawler uses. Needs the saas migration 20261228020000_scan_registry_connection; until it is applied, plan refuses a document naming it.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/RegistryConnection/minimal.yaml.
 
-resource "vulnetix_registry_connection" "github_packages" {
+resource "vulnesis_registry_connection" "github_packages" {
   name      = "github-packages"
   ecosystem = "npm"
   url       = "https://npm.pkg.github.com/"
@@ -49,7 +49,7 @@ variable "acme_registry_secret" {
   ephemeral = true
 }
 
-resource "vulnetix_registry_connection" "acme_artifactory_npm" {
+resource "vulnesis_registry_connection" "acme_artifactory_npm" {
   name              = "acme-artifactory-npm"
   ecosystem         = "npm"
   enabled           = true
@@ -66,7 +66,7 @@ resource "vulnetix_registry_connection" "acme_artifactory_npm" {
   }
 }
 
-resource "vulnetix_registry_connection" "acme_registry" {
+resource "vulnesis_registry_connection" "acme_registry" {
   name              = "acme-registry"
   ecosystem         = "oci"
   scope             = ["acme/payments", "acme/platform"]
@@ -85,7 +85,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/RegistryConnection/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_registry_connection" "github_packages" {
+resource "vulnesis_registry_connection" "github_packages" {
   name      = "github-packages"
   ecosystem = "npm"
   enabled   = true
@@ -138,5 +138,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing RegistryConnection by its name (metadata.name).
-terraform import vulnetix_registry_connection.github_packages github-packages
+terraform import vulnesis_registry_connection.github_packages github-packages
 ```

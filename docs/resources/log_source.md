@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_log_source Resource - vulnetix"
+page_title: "vulnesis_log_source Resource - vulnesis"
 subcategory: ""
 description: |-
   A way logs reach Guardian, backed by a Guardian ingest token of the same type. The token is minted on create and shown once, by the apply that creates it; it is never exported or shown in a plan. aws: the token for the vulnetix-siem CloudFormation stack you deploy (IngestToken), which sends VPC flow logs, Route 53 Resolver logs and CloudTrail events by Firehose. cloudflare: Guardian creates Logpush jobs with your Cloudflare API token, which is used for those calls only and never stored. events: the token for POST /v1/ingest/events, used by your own scripts and the Vulnetix runtime sensor. Guardian has no update for a token or a Logpush job, so a changed spec is applied as delete and create: the old token is revoked and a new one minted. Managing sources needs the Guardian manager role.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_log_source (Resource)
+# vulnesis_log_source (Resource)
 
 A way logs reach Guardian, backed by a Guardian ingest token of the same type. The token is minted on create and shown once, by the apply that creates it; it is never exported or shown in a plan. aws: the token for the vulnetix-siem CloudFormation stack you deploy (IngestToken), which sends VPC flow logs, Route 53 Resolver logs and CloudTrail events by Firehose. cloudflare: Guardian creates Logpush jobs with your Cloudflare API token, which is used for those calls only and never stored. events: the token for POST /v1/ingest/events, used by your own scripts and the Vulnetix runtime sensor. Guardian has no update for a token or a Logpush job, so a changed spec is applied as delete and create: the old token is revoked and a new one minted. Managing sources needs the Guardian manager role.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/LogSource/minimal.yaml.
 
-resource "vulnetix_log_source" "sensor_events" {
+resource "vulnesis_log_source" "sensor_events" {
   name = "sensor-events"
   type = "events"
 }
@@ -43,7 +43,7 @@ variable "cloudflare_edge_cloudflare_api_token" {
   ephemeral = true
 }
 
-resource "vulnetix_log_source" "cloudflare_edge" {
+resource "vulnesis_log_source" "cloudflare_edge" {
   name = "cloudflare-edge"
   cloudflare = {
     account_id           = "0123456789abcdef0123456789abcdef"
@@ -62,13 +62,13 @@ resource "vulnetix_log_source" "cloudflare_edge" {
   }
 }
 
-resource "vulnetix_log_source" "aws_prod" {
+resource "vulnesis_log_source" "aws_prod" {
   name  = "aws-prod"
   label = "Production VPCs"
   type  = "aws"
 }
 
-resource "vulnetix_log_source" "sensor_events" {
+resource "vulnesis_log_source" "sensor_events" {
   name  = "sensor-events"
   label = "Runtime sensors"
   type  = "events"
@@ -84,7 +84,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/LogSource/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_log_source" "sensor_events" {
+resource "vulnesis_log_source" "sensor_events" {
   name = "sensor-events"
   type = "events"
 }
@@ -143,5 +143,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing LogSource by its name (metadata.name).
-terraform import vulnetix_log_source.sensor_events sensor-events
+terraform import vulnesis_log_source.sensor_events sensor-events
 ```

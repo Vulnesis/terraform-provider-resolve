@@ -16,7 +16,7 @@ Terraform 1.11 or later, or OpenTofu 1.11 or later: the provider uses write-only
 
 {{ tffile "examples/provider/provider.tf" }}
 
-Run `terraform init` (or `tofu init`). OpenTofu reads the same `vulnetix/resolve` source from its own registry; nothing else changes.
+Run `terraform init` (or `tofu init`). OpenTofu reads the same `vulnesis/resolve` source from its own registry; nothing else changes.
 
 ## Authentication
 
@@ -47,66 +47,66 @@ The provider speaks for Vulnesis (vulnes.is) by default: the default `endpoint` 
 
 | Resource | Kind |
 |----------|------|
-| [`vulnetix_agent_profile`](resources/agent_profile) | AgentProfile |
-| [`vulnetix_ai_firewall_policy`](resources/ai_firewall_policy) | AiFirewallPolicy, one per tenant |
-| [`vulnetix_ai_governance_list`](resources/ai_governance_list) | AiGovernanceList |
-| [`vulnetix_ai_provider`](resources/ai_provider) | AiProvider |
-| [`vulnetix_alert_trigger`](resources/alert_trigger) | AlertTrigger |
-| [`vulnetix_api_spec_source`](resources/api_spec_source) | ApiSpecSource |
-| [`vulnetix_aws_account`](resources/aws_account) | AwsAccount |
-| [`vulnetix_aws_connection`](resources/aws_connection) | AwsConnection, one per tenant |
-| [`vulnetix_campaign`](resources/campaign) | Campaign |
-| [`vulnetix_cloud_sensors`](resources/cloud_sensors) | CloudSensors |
-| [`vulnetix_compliance_target`](resources/compliance_target) | ComplianceTarget |
-| [`vulnetix_crew`](resources/crew) | Crew |
-| [`vulnetix_detection_rule_feed`](resources/detection_rule_feed) | DetectionRuleFeed |
-| [`vulnetix_detection_rule`](resources/detection_rule) | DetectionRule |
-| [`vulnetix_factory_budget`](resources/factory_budget) | FactoryBudget |
-| [`vulnetix_factory_managed_org`](resources/factory_managed_org) | FactoryManagedOrg |
-| [`vulnetix_factory_schedule`](resources/factory_schedule) | FactorySchedule |
-| [`vulnetix_factory_settings`](resources/factory_settings) | FactorySettings, one per tenant |
-| [`vulnetix_factory_trigger`](resources/factory_trigger) | FactoryTrigger |
-| [`vulnetix_factory_workflow`](resources/factory_workflow) | FactoryWorkflow |
-| [`vulnetix_forge_connection`](resources/forge_connection) | ForgeConnection |
-| [`vulnetix_git_hub_installation`](resources/git_hub_installation) | GitHubInstallation |
-| [`vulnetix_jail_exemption`](resources/jail_exemption) | JailExemption |
-| [`vulnetix_jail_policy`](resources/jail_policy) | JailPolicy |
-| [`vulnetix_library_item`](resources/library_item) | LibraryItem |
-| [`vulnetix_log_source`](resources/log_source) | LogSource |
-| [`vulnetix_guardian_subscription`](resources/guardian_subscription) | GuardianSubscription |
-| [`vulnetix_malware_ioc`](resources/malware_ioc) | MalwareIoc |
-| [`vulnetix_member`](resources/member) | Member, owner token |
-| [`vulnetix_messaging_connection`](resources/messaging_connection) | MessagingConnection |
-| [`vulnetix_messaging_route`](resources/messaging_route) | MessagingRoute |
-| [`vulnetix_messaging_template`](resources/messaging_template) | MessagingTemplate |
-| [`vulnetix_notification_defaults`](resources/notification_defaults) | NotificationDefaults, one per tenant |
-| [`vulnetix_organization`](resources/organization) | Organization, one per tenant, owner token |
-| [`vulnetix_package_firewall_policy`](resources/package_firewall_policy) | PackageFirewallPolicy, one per tenant |
-| [`vulnetix_package_list`](resources/package_list) | PackageList |
-| [`vulnetix_quality_gate`](resources/quality_gate) | QualityGate, one per tenant |
-| [`vulnetix_registry_connection`](resources/registry_connection) | RegistryConnection |
-| [`vulnetix_remediation_policy`](resources/remediation_policy) | RemediationPolicy, one per tenant |
-| [`vulnetix_repository_settings`](resources/repository_settings) | RepositorySettings |
-| [`vulnetix_risk_strategy`](resources/risk_strategy) | RiskStrategy |
-| [`vulnetix_runtime_sensor_policy`](resources/runtime_sensor_policy) | RuntimeSensorPolicy |
-| [`vulnetix_sandbox_egress_policy`](resources/sandbox_egress_policy) | SandboxEgressPolicy |
-| [`vulnetix_sandbox_launch_profile`](resources/sandbox_launch_profile) | SandboxLaunchProfile |
-| [`vulnetix_saved_search`](resources/saved_search) | SavedSearch |
-| [`vulnetix_scanner_profile`](resources/scanner_profile) | ScannerProfile, one per tenant |
-| [`vulnetix_scheduled_report`](resources/scheduled_report) | ScheduledReport |
-| [`vulnetix_service_account`](resources/service_account) | ServiceAccount, owner token |
-| [`vulnetix_ssvc_policy`](resources/ssvc_policy) | SsvcPolicy, one per tenant |
-| [`vulnetix_suppression`](resources/suppression) | Suppression |
-| [`vulnetix_tea_access_policy`](resources/tea_access_policy) | TeaAccessPolicy |
-| [`vulnetix_tea_collection`](resources/tea_collection) | TeaCollection |
-| [`vulnetix_tea_component`](resources/tea_component) | TeaComponent |
-| [`vulnetix_tea_product`](resources/tea_product) | TeaProduct |
-| [`vulnetix_tea_publication_target`](resources/tea_publication_target) | TeaPublicationTarget |
-| [`vulnetix_vault_entry`](resources/vault_entry) | VaultEntry, owner token |
-| [`vulnetix_vex_source`](resources/vex_source) | VexSource |
-| [`vulnetix_wiz_connection`](resources/wiz_connection) | WizConnection, one per tenant |
+| [`vulnesis_agent_profile`](resources/agent_profile) | AgentProfile |
+| [`vulnesis_ai_firewall_policy`](resources/ai_firewall_policy) | AiFirewallPolicy, one per tenant |
+| [`vulnesis_ai_governance_list`](resources/ai_governance_list) | AiGovernanceList |
+| [`vulnesis_ai_provider`](resources/ai_provider) | AiProvider |
+| [`vulnesis_alert_trigger`](resources/alert_trigger) | AlertTrigger |
+| [`vulnesis_api_spec_source`](resources/api_spec_source) | ApiSpecSource |
+| [`vulnesis_aws_account`](resources/aws_account) | AwsAccount |
+| [`vulnesis_aws_connection`](resources/aws_connection) | AwsConnection, one per tenant |
+| [`vulnesis_campaign`](resources/campaign) | Campaign |
+| [`vulnesis_cloud_sensors`](resources/cloud_sensors) | CloudSensors |
+| [`vulnesis_compliance_target`](resources/compliance_target) | ComplianceTarget |
+| [`vulnesis_crew`](resources/crew) | Crew |
+| [`vulnesis_detection_rule_feed`](resources/detection_rule_feed) | DetectionRuleFeed |
+| [`vulnesis_detection_rule`](resources/detection_rule) | DetectionRule |
+| [`vulnesis_factory_budget`](resources/factory_budget) | FactoryBudget |
+| [`vulnesis_factory_managed_org`](resources/factory_managed_org) | FactoryManagedOrg |
+| [`vulnesis_factory_schedule`](resources/factory_schedule) | FactorySchedule |
+| [`vulnesis_factory_settings`](resources/factory_settings) | FactorySettings, one per tenant |
+| [`vulnesis_factory_trigger`](resources/factory_trigger) | FactoryTrigger |
+| [`vulnesis_factory_workflow`](resources/factory_workflow) | FactoryWorkflow |
+| [`vulnesis_forge_connection`](resources/forge_connection) | ForgeConnection |
+| [`vulnesis_git_hub_installation`](resources/git_hub_installation) | GitHubInstallation |
+| [`vulnesis_jail_exemption`](resources/jail_exemption) | JailExemption |
+| [`vulnesis_jail_policy`](resources/jail_policy) | JailPolicy |
+| [`vulnesis_library_item`](resources/library_item) | LibraryItem |
+| [`vulnesis_log_source`](resources/log_source) | LogSource |
+| [`vulnesis_guardian_subscription`](resources/guardian_subscription) | GuardianSubscription |
+| [`vulnesis_malware_ioc`](resources/malware_ioc) | MalwareIoc |
+| [`vulnesis_member`](resources/member) | Member, owner token |
+| [`vulnesis_messaging_connection`](resources/messaging_connection) | MessagingConnection |
+| [`vulnesis_messaging_route`](resources/messaging_route) | MessagingRoute |
+| [`vulnesis_messaging_template`](resources/messaging_template) | MessagingTemplate |
+| [`vulnesis_notification_defaults`](resources/notification_defaults) | NotificationDefaults, one per tenant |
+| [`vulnesis_organization`](resources/organization) | Organization, one per tenant, owner token |
+| [`vulnesis_package_firewall_policy`](resources/package_firewall_policy) | PackageFirewallPolicy, one per tenant |
+| [`vulnesis_package_list`](resources/package_list) | PackageList |
+| [`vulnesis_quality_gate`](resources/quality_gate) | QualityGate, one per tenant |
+| [`vulnesis_registry_connection`](resources/registry_connection) | RegistryConnection |
+| [`vulnesis_remediation_policy`](resources/remediation_policy) | RemediationPolicy, one per tenant |
+| [`vulnesis_repository_settings`](resources/repository_settings) | RepositorySettings |
+| [`vulnesis_risk_strategy`](resources/risk_strategy) | RiskStrategy |
+| [`vulnesis_runtime_sensor_policy`](resources/runtime_sensor_policy) | RuntimeSensorPolicy |
+| [`vulnesis_sandbox_egress_policy`](resources/sandbox_egress_policy) | SandboxEgressPolicy |
+| [`vulnesis_sandbox_launch_profile`](resources/sandbox_launch_profile) | SandboxLaunchProfile |
+| [`vulnesis_saved_search`](resources/saved_search) | SavedSearch |
+| [`vulnesis_scanner_profile`](resources/scanner_profile) | ScannerProfile, one per tenant |
+| [`vulnesis_scheduled_report`](resources/scheduled_report) | ScheduledReport |
+| [`vulnesis_service_account`](resources/service_account) | ServiceAccount, owner token |
+| [`vulnesis_ssvc_policy`](resources/ssvc_policy) | SsvcPolicy, one per tenant |
+| [`vulnesis_suppression`](resources/suppression) | Suppression |
+| [`vulnesis_tea_access_policy`](resources/tea_access_policy) | TeaAccessPolicy |
+| [`vulnesis_tea_collection`](resources/tea_collection) | TeaCollection |
+| [`vulnesis_tea_component`](resources/tea_component) | TeaComponent |
+| [`vulnesis_tea_product`](resources/tea_product) | TeaProduct |
+| [`vulnesis_tea_publication_target`](resources/tea_publication_target) | TeaPublicationTarget |
+| [`vulnesis_vault_entry`](resources/vault_entry) | VaultEntry, owner token |
+| [`vulnesis_vex_source`](resources/vex_source) | VexSource |
+| [`vulnesis_wiz_connection`](resources/wiz_connection) | WizConnection, one per tenant |
 
-Data sources: [`vulnetix_kinds`](data-sources/kinds), [`vulnetix_ai_models`](data-sources/ai_models), [`vulnetix_vex_statements`](data-sources/vex_statements), [`vulnetix_github_installation_repos`](data-sources/github_installation_repos),[`vulnetix_detection_rule_feed`](data-sources/detection_rule_feed) and [`vulnetix_virtual_patches`](data-sources/virtual_patches).
+Data sources: [`vulnesis_kinds`](data-sources/kinds), [`vulnesis_ai_models`](data-sources/ai_models), [`vulnesis_vex_statements`](data-sources/vex_statements), [`vulnesis_github_installation_repos`](data-sources/github_installation_repos),[`vulnesis_detection_rule_feed`](data-sources/detection_rule_feed) and [`vulnesis_virtual_patches`](data-sources/virtual_patches).
 
 ## Ownership and drift
 
@@ -123,7 +123,7 @@ A secret property is two arguments: `<name>_wo`, write-only, never in the plan o
 Import any object by its name (`metadata.name`); one-per-tenant kinds are named `default`:
 
 ```shell
-terraform import vulnetix_quality_gate.default default
+terraform import vulnesis_quality_gate.default default
 ```
 
 A name the console allowed that the name pattern does not (capitals or spaces, such as `AWS Instances`) still imports and plans: the pattern is checked only for a new name, on create or on a rename. A set argument whose server copy repeats an element exactly reads as one element. A write-only secret is never required by Terraform (the server still requires it on create), and a list's minimum size is left to the server, so an object the server holds without the secret in the configuration, or with an empty list, imports as it is. A value equal to its schema default (shown on each argument as "Schema default") imports as unset, so a configuration that leaves defaults out plans clean after an import; one that writes a default out plans a one-off no-op update.

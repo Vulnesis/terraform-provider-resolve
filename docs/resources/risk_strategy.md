@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_risk_strategy Resource - vulnetix"
+page_title: "vulnesis_risk_strategy Resource - vulnesis"
 subcategory: ""
 description: |-
   A risk prioritisation strategy: an ordered list of rules that puts every open finding in a priority tier. A finding's tier is the position of the first rule it matches, 0 being the highest priority. A tenant may keep several strategies; one is active, and a tenant with none active uses the system default.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_risk_strategy (Resource)
+# vulnesis_risk_strategy (Resource)
 
 A risk prioritisation strategy: an ordered list of rules that puts every open finding in a priority tier. A finding's tier is the position of the first rule it matches, 0 being the highest priority. A tenant may keep several strategies; one is active, and a tenant with none active uses the system default.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/RiskStrategy/minimal.yaml.
 
-resource "vulnetix_risk_strategy" "catch_all" {
+resource "vulnesis_risk_strategy" "catch_all" {
   name = "catch-all"
   rules = [
     {
@@ -42,7 +42,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/RiskStrategy/advanced.yaml.
 
-resource "vulnetix_risk_strategy" "exploit_first" {
+resource "vulnesis_risk_strategy" "exploit_first" {
   name        = "exploit-first"
   active      = true
   description = "Known exploitation first, then exposure, then score."
@@ -119,7 +119,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/RiskStrategy/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_risk_strategy" "catch_all" {
+resource "vulnesis_risk_strategy" "catch_all" {
   name   = "catch-all"
   active = false
   rules = [
@@ -187,5 +187,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing RiskStrategy by its name (metadata.name).
-terraform import vulnetix_risk_strategy.catch_all catch-all
+terraform import vulnesis_risk_strategy.catch_all catch-all
 ```

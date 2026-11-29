@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_factory_schedule Resource - vulnetix"
+page_title: "vulnesis_factory_schedule Resource - vulnesis"
 subcategory: ""
 description: |-
   A cron schedule that starts a Software Factory workflow: a cron trigger node in the workflow's graph whose id is metadata.name (at most 40 characters). Applying one saves and publishes a new version of the workflow, the same as adding the schedule on the Schedules tab, and creates or updates the timer that fires it; the workflow must be published and must not hold an unpublished draft. A cron trigger node the workflow already has under that id is adopted. Removing the document removes the node and its timer and publishes the workflow again.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_factory_schedule (Resource)
+# vulnesis_factory_schedule (Resource)
 
 A cron schedule that starts a Software Factory workflow: a cron trigger node in the workflow's graph whose id is metadata.name (at most 40 characters). Applying one saves and publishes a new version of the workflow, the same as adding the schedule on the Schedules tab, and creates or updates the timer that fires it; the workflow must be published and must not hold an unpublished draft. A cron trigger node the workflow already has under that id is adopted. Removing the document removes the node and its timer and publishes the workflow again.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/FactorySchedule/minimal.yaml.
 
-resource "vulnetix_factory_schedule" "nightly" {
+resource "vulnesis_factory_schedule" "nightly" {
   name     = "nightly"
   cron     = "0 3 * * *"
   start_at = ["scan"]
@@ -42,7 +42,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/FactorySchedule/advanced.yaml.
 
-resource "vulnetix_factory_schedule" "weekday_sweep" {
+resource "vulnesis_factory_schedule" "weekday_sweep" {
   name     = "weekday-sweep"
   cron     = "0 3 * * 1-5"
   enabled  = true
@@ -68,7 +68,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/FactorySchedule/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_factory_schedule" "nightly" {
+resource "vulnesis_factory_schedule" "nightly" {
   name     = "nightly"
   cron     = "0 3 * * *"
   enabled  = true
@@ -123,5 +123,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing FactorySchedule by its name (metadata.name).
-terraform import vulnetix_factory_schedule.nightly nightly
+terraform import vulnesis_factory_schedule.nightly nightly
 ```

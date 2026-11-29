@@ -21,9 +21,9 @@ import (
 // and advanced.yaml, so the HCL a user copies is the same document the CLI
 // and the console's Download as code use, in the provider's attribute names:
 //
-//	examples/resources/vulnetix_<kind>/minimal.tf
-//	examples/resources/vulnetix_<kind>/advanced.tf
-//	examples/resources/vulnetix_<kind>/import.sh
+//	examples/resources/vulnesis_<kind>/minimal.tf
+//	examples/resources/vulnesis_<kind>/advanced.tf
+//	examples/resources/vulnesis_<kind>/import.sh
 //
 // tfplugindocs (templates/resources.md.tmpl) renders them under Minimal,
 // Advanced and Import.
@@ -73,7 +73,7 @@ func examplesDir(flagDir string) (string, error) {
 
 // writeExamples writes one kind's example directory.
 func writeExamples(out, src string, k *kindOut) error {
-	dir := filepath.Join(out, "vulnetix_"+k.TypeName)
+	dir := filepath.Join(out, "vulnesis_"+k.TypeName)
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return err
 	}
@@ -97,7 +97,7 @@ func writeExamples(out, src string, k *kindOut) error {
 	if err := writeReference(out, src, k); err != nil {
 		return err
 	}
-	imp := fmt.Sprintf("# Import an existing %s by its name (metadata.name).\nterraform import vulnetix_%s.%s %s\n",
+	imp := fmt.Sprintf("# Import an existing %s by its name (metadata.name).\nterraform import vulnesis_%s.%s %s\n",
 		k.Kind, k.TypeName, resourceLabel(firstName), firstName)
 	return os.WriteFile(filepath.Join(dir, "import.sh"), []byte(imp), 0o644)
 }
@@ -111,9 +111,9 @@ func removeStaleExamples(out string) error {
 			ext = ".sh"
 		}
 		if name == "reference" {
-			_ = removeGlob(filepath.Join(out, "vulnetix_*", "reference.yaml"))
+			_ = removeGlob(filepath.Join(out, "vulnesis_*", "reference.yaml"))
 		}
-		matches, err := filepath.Glob(filepath.Join(out, "vulnetix_*", name+ext))
+		matches, err := filepath.Glob(filepath.Join(out, "vulnesis_*", name+ext))
 		if err != nil {
 			return err
 		}
@@ -123,7 +123,7 @@ func removeStaleExamples(out string) error {
 			}
 		}
 	}
-	dirs, _ := filepath.Glob(filepath.Join(out, "vulnetix_*"))
+	dirs, _ := filepath.Glob(filepath.Join(out, "vulnesis_*"))
 	for _, d := range dirs {
 		if entries, err := os.ReadDir(d); err == nil && len(entries) == 0 {
 			_ = os.Remove(d)
@@ -197,7 +197,7 @@ func exampleHCL(k *kindOut, variant string, raw []byte) ([]byte, string, error) 
 		}
 		seen[label] = true
 		w := &hclWriter{vars: dv, prefix: label}
-		fmt.Fprintf(&doc, "resource \"vulnetix_%s\" %q {\n", k.TypeName, label)
+		fmt.Fprintf(&doc, "resource \"vulnesis_%s\" %q {\n", k.TypeName, label)
 		if !k.Singleton || d.Metadata.Name != "default" {
 			fmt.Fprintf(&doc, "name = %s\n", hclString(d.Metadata.Name))
 		}

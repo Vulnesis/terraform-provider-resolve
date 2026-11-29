@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_guardian_subscription Resource - vulnetix"
+page_title: "vulnesis_guardian_subscription Resource - vulnesis"
 subcategory: ""
 description: |-
   The organisation's Guardian pack, billed through Stripe to the organisation's own Stripe customer, which the server looks up (it is never named here). Create subscribes, a changed pack switches the subscription's price with proration, and a changed promotion code replaces the discount. Before any Stripe write the server previews the bill: when the first invoice or a renewal after discounts would exceed maxMonthlyAmountCents, the apply is refused and nothing is charged. Delete releases the subscription from IaC and never cancels it: billing continues until it is cancelled from Manage billing in the console. Needs the Business plan, a Stripe customer, and the Guardian manager role. One per tenant, named default.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_guardian_subscription (Resource)
+# vulnesis_guardian_subscription (Resource)
 
 The organisation's Guardian pack, billed through Stripe to the organisation's own Stripe customer, which the server looks up (it is never named here). Create subscribes, a changed pack switches the subscription's price with proration, and a changed promotion code replaces the discount. Before any Stripe write the server previews the bill: when the first invoice or a renewal after discounts would exceed maxMonthlyAmountCents, the apply is refused and nothing is charged. Delete releases the subscription from IaC and never cancels it: billing continues until it is cancelled from Manage billing in the console. Needs the Business plan, a Stripe customer, and the Guardian manager role. One per tenant, named default.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/GuardianSubscription/minimal.yaml.
 
-resource "vulnetix_guardian_subscription" "default" {
+resource "vulnesis_guardian_subscription" "default" {
   max_monthly_amount_cents = 9900
   pack                     = "guardian_5"
 }
@@ -37,7 +37,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/GuardianSubscription/advanced.yaml.
 
-resource "vulnetix_guardian_subscription" "default" {
+resource "vulnesis_guardian_subscription" "default" {
   max_monthly_amount_cents = 20000
   pack                     = "guardian_25"
   promotion_code           = "LAUNCH-2026"
@@ -56,7 +56,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/GuardianSubscription/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_guardian_subscription" "default" {
+resource "vulnesis_guardian_subscription" "default" {
   max_monthly_amount_cents = 9900
   pack                     = "guardian_5"
 }
@@ -100,5 +100,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing GuardianSubscription by its name (metadata.name).
-terraform import vulnetix_guardian_subscription.default default
+terraform import vulnesis_guardian_subscription.default default
 ```

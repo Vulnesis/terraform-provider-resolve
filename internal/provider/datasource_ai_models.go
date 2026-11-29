@@ -7,13 +7,13 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/datasource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
-// vulnetix_ai_models reads the AI firewall model catalogue
+// vulnesis_ai_models reads the AI firewall model catalogue
 // (GET /ai-firewall/models): the built-in providers' models and the
 // tenant's custom providers'. Use it to pin models in a
-// vulnetix_ai_firewall_policy by slug.
+// vulnesis_ai_firewall_policy by slug.
 
 type aiModelsDataSource struct{ client *client.Client }
 
@@ -42,8 +42,8 @@ func (d *aiModelsDataSource) Metadata(_ context.Context, req datasource.Metadata
 func (d *aiModelsDataSource) Schema(_ context.Context, _ datasource.SchemaRequest, resp *datasource.SchemaResponse) {
 	resp.Schema = schema.Schema{
 		MarkdownDescription: "The AI models the AI firewall knows (`GET /ai-firewall/models`): every built-in provider's " +
-			"models and those of the tenant's custom providers (`vulnetix_ai_provider`). Use a model's " +
-			"`provider_slug` and `slug` to pin it in `vulnetix_ai_firewall_policy`.",
+			"models and those of the tenant's custom providers (`vulnesis_ai_provider`). Use a model's " +
+			"`provider_slug` and `slug` to pin it in `vulnesis_ai_firewall_policy`.",
 		Attributes: map[string]schema.Attribute{
 			"provider_uuid": schema.StringAttribute{Optional: true, MarkdownDescription: "Only this provider's models, by the provider's uuid."},
 			"search":        schema.StringAttribute{Optional: true, MarkdownDescription: "Only models whose slug or name contains this, ignoring case."},

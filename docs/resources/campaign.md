@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_campaign Resource - vulnetix"
+page_title: "vulnesis_campaign Resource - vulnesis"
 subcategory: ""
 description: |-
   A remediation campaign: a named, time-boxed push to drive a chosen set of vulnerabilities, dependencies or repositories to a defined done state. The scope chooses the cohort, the done criteria decide when each member of it is closed, and the campaign records which members were admitted, when, and what later scan closed each one. What a campaign has achieved is runtime state, reported in status and never declared: its cohort, progress, freeze time and whether it has completed. The cohort is evaluated after apply, the first time the campaign is opened or refreshed. The repositories the scope and the criteria name must resolve when the document is applied, as they must when the console saves a campaign. Removing the document archives the campaign rather than deleting it, so the record of what was committed to, and whether it happened, is kept; an archived campaign is no longer part of the tenant's config, and applying the document again starts a new campaign.
@@ -7,7 +7,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_campaign (Resource)
+# vulnesis_campaign (Resource)
 
 A remediation campaign: a named, time-boxed push to drive a chosen set of vulnerabilities, dependencies or repositories to a defined done state. The scope chooses the cohort, the done criteria decide when each member of it is closed, and the campaign records which members were admitted, when, and what later scan closed each one. What a campaign has achieved is runtime state, reported in status and never declared: its cohort, progress, freeze time and whether it has completed. The cohort is evaluated after apply, the first time the campaign is opened or refreshed. The repositories the scope and the criteria name must resolve when the document is applied, as they must when the console saves a campaign. Removing the document archives the campaign rather than deleting it, so the record of what was committed to, and whether it happened, is kept; an archived campaign is no longer part of the tenant's config, and applying the document again starts a new campaign.
 
@@ -24,7 +24,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/Campaign/minimal.yaml.
 
-resource "vulnetix_campaign" "log4shell" {
+resource "vulnesis_campaign" "log4shell" {
   name         = "log4shell"
   display_name = "Log4Shell clean-up"
   done = {
@@ -45,7 +45,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/Campaign/advanced.yaml.
 
-resource "vulnetix_campaign" "kev_burndown_q1" {
+resource "vulnesis_campaign" "kev_burndown_q1" {
   name = "kev-burndown-q1"
   contributors = [
     {
@@ -183,7 +183,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/Campaign/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_campaign" "log4shell" {
+resource "vulnesis_campaign" "log4shell" {
   name         = "log4shell"
   display_name = "Log4Shell clean-up"
   done = {
@@ -442,5 +442,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing Campaign by its name (metadata.name).
-terraform import vulnetix_campaign.log4shell log4shell
+terraform import vulnesis_campaign.log4shell log4shell
 ```

@@ -14,8 +14,8 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
 	"github.com/hashicorp/terraform-plugin-framework/types"
 
-	"github.com/vulnetix/terraform-provider-resolve/internal/brand"
-	"github.com/vulnetix/terraform-provider-resolve/internal/client"
+	"github.com/vulnesis/terraform-provider-resolve/internal/brand"
+	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
 // Environment variables the provider reads when an argument is not set.
@@ -42,6 +42,9 @@ type vulnetixProvider struct {
 	// kinds are the resources served. Tests add kinds generated from test
 	// schemas; a release serves generatedKinds.
 	kinds []kindSpec
+	// typeName overrides the provider type name; tests serve the pre-3.0.0
+	// name (vulnetix) beside this one to exercise moved blocks. Empty: vulnesis.
+	typeName string
 }
 
 // New returns the provider factory for a build version.
@@ -61,7 +64,10 @@ type providerModel struct {
 }
 
 func (p *vulnetixProvider) Metadata(_ context.Context, _ provider.MetadataRequest, resp *provider.MetadataResponse) {
-	resp.TypeName = "vulnetix"
+	resp.TypeName = "vulnesis"
+	if p.typeName != "" {
+		resp.TypeName = p.typeName
+	}
 	resp.Version = p.version
 }
 

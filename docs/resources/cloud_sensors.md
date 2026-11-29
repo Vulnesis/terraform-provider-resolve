@@ -1,5 +1,5 @@
 ---
-page_title: "vulnetix_cloud_sensors Resource - vulnetix"
+page_title: "vulnesis_cloud_sensors Resource - vulnesis"
 subcategory: ""
 description: |-
   Which AWS-native sources and Vulnetix passes are read, for one account or for every account. The sources listed are turned on; every other source is turned off for that scope. Once a source is on, everything it reports is ingested: granularity stops at the source. Turning one off stops reading it and keeps the findings already ingested, with their triage history. Each source's consent record is a named inline policy on the execution role, attached by redeploying the stack, so set deploy to attach it in the same apply. Turning a source on needs a connected AWS account. Not stored yet for one account: CloudNativeSource.accountId exists and is keyed, but no route writes an account id and the stack deploy reads the sources for the whole tenant, so only account "*" applies today. A document naming an account validates, and applying it needs that write path and a per-account read in the deploy.
@@ -8,7 +8,7 @@ description: |-
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
-# vulnetix_cloud_sensors (Resource)
+# vulnesis_cloud_sensors (Resource)
 
 Which AWS-native sources and Vulnetix passes are read, for one account or for every account. The sources listed are turned on; every other source is turned off for that scope. Once a source is on, everything it reports is ingested: granularity stops at the source. Turning one off stops reading it and keeps the findings already ingested, with their triage history. Each source's consent record is a named inline policy on the execution role, attached by redeploying the stack, so set deploy to attach it in the same apply. Turning a source on needs a connected AWS account. Not stored yet for one account: CloudNativeSource.accountId exists and is keyed, but no route writes an account id and the stack deploy reads the sources for the whole tenant, so only account "*" applies today. A document naming an account validates, and applying it needs that write path and a per-account read in the deploy.
 
@@ -27,7 +27,7 @@ The arguments the kind requires, and nothing else.
 ```terraform
 # Only the arguments the kind requires. From config-schemas examples/CloudSensors/minimal.yaml.
 
-resource "vulnetix_cloud_sensors" "estate" {
+resource "vulnesis_cloud_sensors" "estate" {
   name    = "estate"
   sources = ["inspector", "security-hub"]
 }
@@ -40,7 +40,7 @@ Every argument the kind supports. A secret is a write-only `*_wo` argument fed f
 ```terraform
 # Every argument the kind supports. From config-schemas examples/CloudSensors/advanced.yaml.
 
-resource "vulnetix_cloud_sensors" "estate" {
+resource "vulnesis_cloud_sensors" "estate" {
   name    = "estate"
   account = "*"
   deploy  = true
@@ -63,7 +63,7 @@ Every argument that has a schema default, set to that default, plus the required
 # arguments from config-schemas examples/CloudSensors/minimal.yaml. A plan only sets values
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
-resource "vulnetix_cloud_sensors" "estate" {
+resource "vulnesis_cloud_sensors" "estate" {
   name    = "estate"
   account = "*"
   deploy  = false
@@ -109,5 +109,5 @@ Import an existing object by its name (`metadata.name`). The first read after an
 
 ```shell
 # Import an existing CloudSensors by its name (metadata.name).
-terraform import vulnetix_cloud_sensors.estate estate
+terraform import vulnesis_cloud_sensors.estate estate
 ```
