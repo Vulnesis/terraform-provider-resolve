@@ -22,7 +22,10 @@ concurrency:
 
 jobs:
   release:
-    runs-on: [self-hosted, Linux, X64, vulnesis-cf]
+    # The large pool: goreleaser builds 14 targets in parallel up to the CPU count,
+    # and on the small runner the build alone took over 26 minutes (v2.0.0 was
+    # cancelled at the old 30-minute limit).
+    runs-on: [self-hosted, vulnesis-cf-large]
     # The x64 pool is Amazon Linux 2023 with no apt or sudo, and its image has
     # no gpg or gpgconf, which crazy-max/ghaction-import-gpg needs. Docker is
     # there, so run the job in a Debian image that carries GnuPG (gpg, gpgconf,
@@ -31,7 +34,7 @@ jobs:
     # runs on either.
     container:
       image: buildpack-deps:bookworm@sha256:db73e309a26ddb362c11c0ee35b3d957c3a8fd2ef6a9d6c2cc76438fae2c0988
-    timeout-minutes: 30
+    timeout-minutes: 75
     steps:
       # Big Go builds overflow the runner's small /tmp; build in the job's temp.
       - name: Use the job temp dir for Go
