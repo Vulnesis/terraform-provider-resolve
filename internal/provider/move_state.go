@@ -10,7 +10,7 @@ import (
 )
 
 // The provider was published as vulnetix/resolve with vulnetix_* resource
-// types until 3.0.0; it is now vulnesis/resolve with vulnesis_* types. A
+// types (1.x); it is now vulnesis/resolve with vulnesis_* types, from 0.0.1. A
 // `moved` block from a vulnetix_<kind> resource to the vulnesis_<kind> of the
 // same kind carries the state over (Terraform 1.8+, OpenTofu 1.9+), so a
 // config is renamed without destroying and recreating anything.

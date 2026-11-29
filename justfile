@@ -9,7 +9,7 @@
 #   just gpg-key      create the signing key (once) and store it in Bitwarden
 #   just secrets      set GPG_PRIVATE_KEY and PASSPHRASE Actions secrets from Bitwarden
 #   just public-key   print the armoured public key to paste into the registries
-#   just release 1.0.0  tag v1.0.0 and push it, which runs the Release workflow
+#   just release 0.0.1  tag v0.0.1 and push it, which runs the Release workflow
 
 repo := "Vulnesis/terraform-provider-resolve"
 key_uid := "Vulnetix Terraform Provider <chris@vulnetix.com>"

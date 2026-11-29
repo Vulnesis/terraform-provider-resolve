@@ -1,13 +1,13 @@
 ---
-page_title: "Upgrading to vulnesis/resolve (3.0.0)"
+page_title: "Upgrading from vulnetix/resolve to vulnesis/resolve"
 subcategory: ""
 description: |-
   Move a configuration from vulnetix/resolve and vulnetix_* resources to vulnesis/resolve and vulnesis_*, without recreating anything.
 ---
 
-# Upgrading to vulnesis/resolve (3.0.0)
+# Upgrading from vulnetix/resolve to vulnesis/resolve
 
-From 3.0.0 the provider is published as `vulnesis/resolve`, on the Terraform Registry and the OpenTofu Registry. Every resource and data source is renamed from `vulnetix_*` to `vulnesis_*`. Nothing else changes: the arguments, the server objects and the credentials are the same.
+The provider is published as `vulnesis/resolve`, on the Terraform Registry and the OpenTofu Registry, starting again at 0.0.1. `vulnetix/resolve` (1.x) is retired: its releases are withdrawn, so it installs only from a cached lock. Every resource and data source is renamed from `vulnetix_*` to `vulnesis_*`. Nothing else changes: the arguments, the server objects and the credentials are the same.
 
 The provider accepts the old state: a `moved` block from `vulnetix_<kind>` to `vulnesis_<kind>` moves it without a create or a delete. That needs Terraform 1.8 or later, or OpenTofu 1.9 or later.
 
@@ -20,7 +20,7 @@ The provider accepts the old state: a `moved` block from `vulnetix_<kind>` to `v
      required_providers {
        vulnesis = {
          source  = "vulnesis/resolve"
-         version = "~> 3.0"
+         version = "~> 0.0"
        }
      }
    }
