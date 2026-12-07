@@ -2,14 +2,14 @@
 page_title: "vulnesis_quality_gate Resource - vulnesis"
 subcategory: ""
 description: |-
-  The tenant's quality gate: the checks every vulnetix scan in CI must pass. When a check is set here it overrides the matching scan flag; a check left out leaves the flag in charge. One per tenant.
+  The tenant's quality gate: the checks every vulnesis scan in CI must pass. When a check is set here it overrides the matching scan flag; a check left out leaves the flag in charge. One per tenant.
   Manages the QualityGate config kind through /config/objects/QualityGate/{name}. Applies are recorded with the provider's manager, so a GitOps vulnetix config apply --prune leaves this object alone.
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
 # vulnesis_quality_gate (Resource)
 
-The tenant's quality gate: the checks every vulnetix scan in CI must pass. When a check is set here it overrides the matching scan flag; a check left out leaves the flag in charge. One per tenant.
+The tenant's quality gate: the checks every vulnesis scan in CI must pass. When a check is set here it overrides the matching scan flag; a check left out leaves the flag in charge. One per tenant.
 
 Manages the `QualityGate` config kind through `/config/objects/QualityGate/{name}`. Applies are recorded with the provider's `manager`, so a GitOps `vulnetix config apply --prune` leaves this object alone.
 
@@ -98,7 +98,7 @@ resource "vulnesis_quality_gate" "default" {
 - `exploits` (String) Fail on a vulnerability with an exploit at or beyond this maturity. Overrides --exploits. One of `poc`, `active`, `weaponized`.
 - `labels` (Map of String) Free key/value labels (`metadata.labels`). Stored with the object, never interpreted by the server.
 - `name` (String) The object's name. QualityGate is one per tenant, so it is always `default`.
-- `sca_autofix` (Attributes) How vulnetix fix and scan --sca-autofix choose a target version. (see [below for nested schema](#nestedatt--sca_autofix))
+- `sca_autofix` (Attributes) How vulnesis fix and scan --sca-autofix choose a target version. (see [below for nested schema](#nestedatt--sca_autofix))
 - `severity` (String) Fail on any affected vulnerability at or above this severity. Overrides --severity. One of `low`, `medium`, `high`, `critical`.
 - `version_lag` (Number) Fail on a dependency whose installed version is among this many most recently published versions of its package: 1 fails on the newest release, 3 on any of the three newest. It holds back releases too fresh to trust, and is not a check for being out of date. 0 turns it off. Overrides --version-lag.
 

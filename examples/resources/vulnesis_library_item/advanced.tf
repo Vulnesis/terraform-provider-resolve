@@ -5,7 +5,7 @@ resource "vulnesis_library_item" "install_guard" {
   body = "{\n  \"name\": \"install-guard\",\n  \"description\": \"Checks package installs before they run\",\n  \"hooks\": {\n    \"PreToolUse\": [\n      {\"matcher\": \"Bash\", \"hooks\": [{\"type\": \"command\", \"command\": \"bash scripts/guard.sh\", \"timeout\": 30}]}\n    ]\n  }\n}\n"
   files = [
     {
-      body = "#!/usr/bin/env bash\nexec vulnetix agent hook\n"
+      body = "#!/usr/bin/env bash\nexec vulnesis agent hook\n"
       path = "scripts/guard.sh"
     },
     {
