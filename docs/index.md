@@ -24,7 +24,7 @@ terraform {
 }
 
 # Minimal. The ApiKey of an admin or owner service account is read from
-# VULNETIX_API_KEY and VULNETIX_ORG_ID, so nothing secret is in the
+# VULNESIS_API_KEY and VULNESIS_ORG_ID, so nothing secret is in the
 # configuration. Pass both from your CI secret store.
 provider "vulnesis" {}
 ```
@@ -35,8 +35,8 @@ Run `terraform init` (or `tofu init`). OpenTofu reads the same `vulnesis/resolve
 
 The provider uses the credentials the Vulnetix CLI and API already accept; there is no separate Terraform token. Configure exactly one of:
 
-- **An ApiKey** (recommended): `api_key` with `org_id`, or `VULNETIX_API_KEY` with `VULNETIX_ORG_ID`. Sent as `Authorization: ApiKey <org_id>:<api_key>`. A key that already starts with `<org_id>:` is not prefixed twice.
-- **A bearer token**: `token`, or `VULNETIX_API_TOKEN`. An Authentik OAuth2 access token (for example from a client-credentials grant) or a Vulnetix session JWT, sent as `Authorization: Bearer <token>`. It names its own organisation, so there is no `org_id`.
+- **An ApiKey** (recommended): `api_key` with `org_id`, or `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`. Sent as `Authorization: ApiKey <org_id>:<api_key>`. A key that already starts with `<org_id>:` is not prefixed twice.
+- **A bearer token**: `token`, or `VULNESIS_API_TOKEN`. An Authentik OAuth2 access token (for example from a client-credentials grant) or a Vulnetix session JWT, sent as `Authorization: Bearer <token>`. It names its own organisation, so there is no `org_id`.
 
 Setting both an ApiKey and a bearer token is an error. With neither, the provider warns and every request is refused.
 
@@ -58,9 +58,9 @@ variable "vulnetix_api_key" {
 
 # Advanced: every argument, with the ApiKey passed as variables. Set them with
 # TF_VAR_vulnetix_org_id and TF_VAR_vulnetix_api_key, or leave api_key and
-# org_id out and set VULNETIX_API_KEY and VULNETIX_ORG_ID instead.
+# org_id out and set VULNESIS_API_KEY and VULNESIS_ORG_ID instead.
 provider "vulnesis" {
-  # The console API. Defaults to $VULNETIX_ENDPOINT, then
+  # The console API. Defaults to $VULNESIS_ENDPOINT, then
   # https://www.vulnes.is/api/site/v1.
   endpoint = "https://www.vulnes.is/api/site/v1"
 
@@ -74,7 +74,7 @@ provider "vulnesis" {
   manager = "terraform"
 
   # The brand: "vulnesis" (the default) or "vulnetix", which moves the default
-  # endpoint onto vulnetix.com. Defaults to $VULNETIX_BRAND, then "vulnesis".
+  # endpoint onto vulnetix.com. Defaults to $VULNESIS_BRAND, then "vulnesis".
   brand = "vulnesis"
 }
 ```
@@ -91,18 +91,20 @@ variable "vulnetix_token" {
 # Bearer alternative to the ApiKey: an Authentik access token, for example
 # from a client-credentials grant, sent as "Authorization: Bearer <token>".
 # It names its own organisation, so there is no org_id. Set either token or
-# api_key with org_id, never both. Leave it out and set VULNETIX_API_TOKEN to
+# api_key with org_id, never both. Leave it out and set VULNESIS_API_TOKEN to
 # keep it out of the configuration.
 provider "vulnesis" {
   token = var.vulnetix_token
 }
 ```
 
-`VULNETIX_ENDPOINT` points the provider at another API base URL, such as a staging tenant's.
+`VULNESIS_ENDPOINT` points the provider at another API base URL, such as a staging tenant's.
 
 ## Brand
 
-The provider speaks for Vulnesis (vulnes.is) by default: the default `endpoint` is `https://www.vulnes.is/api/site/v1`. Set `brand = "vulnetix"`, or `VULNETIX_BRAND=vulnetix` (alias `VULNESIS_BRAND`), to speak for Vulnetix (vulnetix.com) instead: the default `endpoint` becomes `https://www.vulnetix.com/api/site/v1`. Under Vulnesis a vulnetix.com host maps onto vulnes.is with its subdomain labels joined by hyphens (`www.vulnetix.com` is `www.vulnes.is`, `api.vdb.vulnetix.com` is `api-vdb.vulnes.is`). An explicit `endpoint` or `VULNETIX_ENDPOINT` always wins, and the environment variable names stay `VULNETIX_*`.
+The provider speaks for Vulnesis (vulnes.is) by default: the default `endpoint` is `https://www.vulnes.is/api/site/v1`. Set `brand = "vulnetix"`, or `VULNESIS_BRAND=vulnetix`, to speak for Vulnetix (vulnetix.com) instead: the default `endpoint` becomes `https://www.vulnetix.com/api/site/v1`. Under Vulnesis a vulnetix.com host maps onto vulnes.is with its subdomain labels joined by hyphens (`www.vulnetix.com` is `www.vulnes.is`, `api.vdb.vulnetix.com` is `api-vdb.vulnes.is`). An explicit `endpoint` or `VULNESIS_ENDPOINT` always wins.
+
+The provider reads only `VULNESIS_*` environment variables. Variables that start `VULNETIX_` are ignored without a message.
 
 ## Resources
 
@@ -194,9 +196,9 @@ A name the console allowed that the name pattern does not (capitals or spaces, s
 
 ### Optional
 
-- `api_key` (String, Sensitive) The organisation ApiKey, sent as `Authorization: ApiKey <org_id>:<api_key>`. Use it with `org_id`. Defaults to `$VULNETIX_API_KEY`. Set either `api_key` and `org_id`, or `token`, not both. The principal must be an owner or admin of the organisation: a service account created with the admin or owner role is the recommended automation credential, and its ApiKey the recommended way to authenticate. A member is refused with HTTP 403 on apply.
-- `brand` (String) The brand the provider speaks for: `vulnesis` (vulnes.is, the default) or `vulnetix` (vulnetix.com). It only changes the default `endpoint`: under `vulnesis` a vulnetix.com host maps onto vulnes.is (`www.vulnetix.com` is `www.vulnes.is`, `api.vdb.vulnetix.com` is `api-vdb.vulnes.is`); an explicit `endpoint` or `$VULNETIX_ENDPOINT` always wins. Defaults to `$VULNETIX_BRAND` (or its alias `$VULNESIS_BRAND`), then `vulnesis`; an unrecognised environment value is `vulnesis`.
-- `endpoint` (String) The Vulnetix API base URL. Defaults to `$VULNETIX_ENDPOINT`, then `https://www.vulnes.is/api/site/v1` (`https://www.vulnetix.com/api/site/v1` when `brand` is `vulnetix`).
+- `api_key` (String, Sensitive) The organisation ApiKey, sent as `Authorization: ApiKey <org_id>:<api_key>`. Use it with `org_id`. Defaults to `$VULNESIS_API_KEY`. Set either `api_key` and `org_id`, or `token`, not both. The principal must be an owner or admin of the organisation: a service account created with the admin or owner role is the recommended automation credential, and its ApiKey the recommended way to authenticate. A member is refused with HTTP 403 on apply.
+- `brand` (String) The brand the provider speaks for: `vulnesis` (vulnes.is, the default) or `vulnetix` (vulnetix.com). It only changes the default `endpoint`: under `vulnesis` a vulnetix.com host maps onto vulnes.is (`www.vulnetix.com` is `www.vulnes.is`, `api.vdb.vulnetix.com` is `api-vdb.vulnes.is`); an explicit `endpoint` or `$VULNESIS_ENDPOINT` always wins. Defaults to `$VULNESIS_BRAND`, then `vulnesis`; an unrecognised environment value is `vulnesis`.
+- `endpoint` (String) The Vulnetix API base URL. Defaults to `$VULNESIS_ENDPOINT`, then `https://www.vulnes.is/api/site/v1` (`https://www.vulnetix.com/api/site/v1` when `brand` is `vulnetix`).
 - `manager` (String) The manager recorded as the owner of every object this provider applies. A GitOps apply with `--prune` only deletes objects it manages itself. Defaults to `terraform`.
-- `org_id` (String) The organisation UUID the `api_key` belongs to. Defaults to `$VULNETIX_ORG_ID`. Required with `api_key`; not needed with `token`, which already names its organisation.
-- `token` (String, Sensitive) A bearer token, sent as `Authorization: Bearer <token>`: an Authentik OAuth2 access token (for example from a client-credentials grant) or a Vulnetix session JWT. Defaults to `$VULNETIX_API_TOKEN`. Set either `token`, or `api_key` and `org_id`, not both. The principal must be an owner or admin of the organisation: a service account created with the admin or owner role is the recommended automation credential, and its ApiKey the recommended way to authenticate. A member is refused with HTTP 403 on apply.
+- `org_id` (String) The organisation UUID the `api_key` belongs to. Defaults to `$VULNESIS_ORG_ID`. Required with `api_key`; not needed with `token`, which already names its organisation.
+- `token` (String, Sensitive) A bearer token, sent as `Authorization: Bearer <token>`: an Authentik OAuth2 access token (for example from a client-credentials grant) or a Vulnetix session JWT. Defaults to `$VULNESIS_API_TOKEN`. Set either `token`, or `api_key` and `org_id`, not both. The principal must be an owner or admin of the organisation: a service account created with the admin or owner role is the recommended automation credential, and its ApiKey the recommended way to authenticate. A member is refused with HTTP 403 on apply.

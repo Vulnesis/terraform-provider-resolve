@@ -3,8 +3,7 @@
 // Vulnetix CLI's pkg/brand.
 //
 // The brand is chosen by the provider's brand argument or, when that is not
-// set, by the VULNETIX_BRAND environment variable (VULNESIS_BRAND is an
-// alias): "vulnetix" or "vulnesis", in any case. Anything else in the
+// set, by the VULNESIS_BRAND environment variable: "vulnetix" or "vulnesis", in any case. Anything else in the
 // environment, or nothing, is Vulnesis: the vulnetix.com hosts are retired,
 // so a configuration speaks for Vulnetix only when the user opts in. Unlike
 // the CLI there is no process-wide brand: each provider configuration
@@ -38,11 +37,8 @@ const (
 	Vulnesis
 )
 
-// EnvVar selects the brand; AliasEnvVar is read when EnvVar is unset or empty.
-const (
-	EnvVar      = "VULNETIX_BRAND"
-	AliasEnvVar = "VULNESIS_BRAND"
-)
+// EnvVar selects the brand.
+const EnvVar = "VULNESIS_BRAND"
 
 const (
 	vulnetixDomain = "vulnetix.com"
@@ -65,11 +61,7 @@ func Parse(s string) (b Brand, ok bool) {
 // FromEnv is the brand the environment selects, read now. It is what a
 // provider configuration without a brand argument speaks for.
 func FromEnv() Brand {
-	v := os.Getenv(EnvVar)
-	if strings.TrimSpace(v) == "" {
-		v = os.Getenv(AliasEnvVar)
-	}
-	b, _ := Parse(v)
+	b, _ := Parse(os.Getenv(EnvVar))
 	return b
 }
 
@@ -81,7 +73,7 @@ func (b Brand) Name() string {
 	return "Vulnetix"
 }
 
-// String is the lower-case name VULNETIX_BRAND takes.
+// String is the lower-case name VULNESIS_BRAND takes.
 func (b Brand) String() string {
 	return strings.ToLower(b.Name())
 }

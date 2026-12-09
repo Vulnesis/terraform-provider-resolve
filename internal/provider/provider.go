@@ -20,13 +20,11 @@ import (
 
 // Environment variables the provider reads when an argument is not set.
 const (
-	EnvAPIKey   = "VULNETIX_API_KEY"
-	EnvOrgID    = "VULNETIX_ORG_ID"
-	EnvToken    = "VULNETIX_API_TOKEN"
-	EnvEndpoint = "VULNETIX_ENDPOINT"
-	// EnvBrand selects the brand; EnvBrandAlias is read when it is unset.
-	EnvBrand      = brand.EnvVar
-	EnvBrandAlias = brand.AliasEnvVar
+	EnvAPIKey   = "VULNESIS_API_KEY"
+	EnvOrgID    = "VULNESIS_ORG_ID"
+	EnvToken    = "VULNESIS_API_TOKEN"
+	EnvEndpoint = "VULNESIS_ENDPOINT"
+	EnvBrand    = brand.EnvVar
 )
 
 // roleNote is appended to every credential argument: what the principal must
@@ -87,7 +85,7 @@ func (p *vulnetixProvider) Schema(_ context.Context, _ provider.SchemaRequest, r
 				MarkdownDescription: "The brand the provider speaks for: `vulnesis` (vulnes.is, the default) or `vulnetix` (vulnetix.com). " +
 					"It only changes the default `endpoint`: under `vulnesis` a vulnetix.com host maps onto vulnes.is " +
 					"(`www.vulnetix.com` is `www.vulnes.is`, `api.vdb.vulnetix.com` is `api-vdb.vulnes.is`); an explicit `endpoint` or `$" + EnvEndpoint + "` always wins. " +
-					"Defaults to `$" + EnvBrand + "` (or its alias `$" + EnvBrandAlias + "`), then `vulnesis`; an unrecognised environment value is `vulnesis`.",
+					"Defaults to `$" + EnvBrand + "`, then `vulnesis`; an unrecognised environment value is `vulnesis`.",
 				Optional:   true,
 				Validators: []validator.String{stringvalidator.OneOfCaseInsensitive("vulnetix", "vulnesis")},
 			},
@@ -170,7 +168,7 @@ func checkCredentials(apiKey, orgID, token string) diag.Diagnostics {
 }
 
 // resolveBrand is the brand argument when it is set, else the brand the
-// environment selects (Vulnesis unless VULNETIX_BRAND or VULNESIS_BRAND says
+// environment selects (Vulnesis unless VULNESIS_BRAND says
 // vulnetix). The schema validator has already refused any other argument.
 func resolveBrand(v types.String) brand.Brand {
 	if b, ok := brand.Parse(firstSet(v, "")); ok {

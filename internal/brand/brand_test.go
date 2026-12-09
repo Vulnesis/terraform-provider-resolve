@@ -170,24 +170,23 @@ func TestNameStringDomain(t *testing.T) {
 func TestFromEnv(t *testing.T) {
 	const def = "https://www.vulnetix.com/api/site/v1"
 	cases := []struct {
-		name         string
-		brand, alias string
-		want         Brand
-		wantURL      string
+		name           string
+		brand, retired string
+		want           Brand
+		wantURL        string
 	}{
 		{"unset is vulnesis", "", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
 		{"explicit vulnetix", "vulnetix", "", Vulnetix, def},
 		{"vulnesis", "vulnesis", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
 		{"case-insensitive", "VulNeSiS", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
 		{"garbage is vulnesis", "acme-corp", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
-		{"alias", "", "vulnesis", Vulnesis, "https://www.vulnes.is/api/site/v1"},
-		{"primary wins over alias", "vulnetix", "vulnesis", Vulnetix, def},
-		{"blank primary falls to alias", "  ", "VULNESIS", Vulnesis, "https://www.vulnes.is/api/site/v1"},
+		{"blank is vulnesis", "  ", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
+		{"the retired name is ignored", "", "vulnetix", Vulnesis, "https://www.vulnes.is/api/site/v1"},
 	}
 	for _, c := range cases {
 		t.Run(c.name, func(t *testing.T) {
 			t.Setenv(EnvVar, c.brand)
-			t.Setenv(AliasEnvVar, c.alias)
+			t.Setenv("VULNETIX_BRAND", c.retired)
 			b := FromEnv()
 			if b != c.want {
 				t.Fatalf("FromEnv() = %v, want %v", b, c.want)
