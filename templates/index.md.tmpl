@@ -22,8 +22,8 @@ Run `terraform init` (or `tofu init`). OpenTofu reads the same `vulnesis/resolve
 
 The provider uses the credentials the Vulnetix CLI and API already accept; there is no separate Terraform token. Configure exactly one of:
 
-- **An ApiKey** (recommended): `api_key` with `org_id`, or `VULNETIX_API_KEY` with `VULNETIX_ORG_ID`. Sent as `Authorization: ApiKey <org_id>:<api_key>`. A key that already starts with `<org_id>:` is not prefixed twice.
-- **A bearer token**: `token`, or `VULNETIX_API_TOKEN`. An Authentik OAuth2 access token (for example from a client-credentials grant) or a Vulnetix session JWT, sent as `Authorization: Bearer <token>`. It names its own organisation, so there is no `org_id`.
+- **An ApiKey** (recommended): `api_key` with `org_id`, or `VULNESIS_API_KEY` with `VULNESIS_ORG_ID`. Sent as `Authorization: ApiKey <org_id>:<api_key>`. A key that already starts with `<org_id>:` is not prefixed twice.
+- **A bearer token**: `token`, or `VULNESIS_API_TOKEN`. An Authentik OAuth2 access token (for example from a client-credentials grant) or a Vulnetix session JWT, sent as `Authorization: Bearer <token>`. It names its own organisation, so there is no `org_id`.
 
 Setting both an ApiKey and a bearer token is an error. With neither, the provider warns and every request is refused.
 
@@ -37,11 +37,13 @@ A bearer token instead of the ApiKey:
 
 {{ tffile "examples/provider/bearer.tf" }}
 
-`VULNETIX_ENDPOINT` points the provider at another API base URL, such as a staging tenant's.
+`VULNESIS_ENDPOINT` points the provider at another API base URL, such as a staging tenant's.
 
 ## Brand
 
-The provider speaks for Vulnesis (vulnes.is) by default: the default `endpoint` is `https://www.vulnes.is/api/site/v1`. Set `brand = "vulnetix"`, or `VULNETIX_BRAND=vulnetix` (alias `VULNESIS_BRAND`), to speak for Vulnetix (vulnetix.com) instead: the default `endpoint` becomes `https://www.vulnetix.com/api/site/v1`. Under Vulnesis a vulnetix.com host maps onto vulnes.is with its subdomain labels joined by hyphens (`www.vulnetix.com` is `www.vulnes.is`, `api.vdb.vulnetix.com` is `api-vdb.vulnes.is`). An explicit `endpoint` or `VULNETIX_ENDPOINT` always wins, and the environment variable names stay `VULNETIX_*`.
+The provider speaks for Vulnesis (vulnes.is) by default: the default `endpoint` is `https://www.vulnes.is/api/site/v1`. Set `brand = "vulnetix"`, or `VULNESIS_BRAND=vulnetix`, to speak for Vulnetix (vulnetix.com) instead: the default `endpoint` becomes `https://www.vulnetix.com/api/site/v1`. Under Vulnesis a vulnetix.com host maps onto vulnes.is with its subdomain labels joined by hyphens (`www.vulnetix.com` is `www.vulnes.is`, `api.vdb.vulnetix.com` is `api-vdb.vulnes.is`). An explicit `endpoint` or `VULNESIS_ENDPOINT` always wins.
+
+The provider reads only `VULNESIS_*` environment variables. Variables that start `VULNETIX_` are ignored without a message.
 
 ## Resources
 

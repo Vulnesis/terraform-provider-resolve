@@ -92,20 +92,20 @@ func TestCheckCredentials(t *testing.T) {
 
 // The brand only moves the default endpoint: Vulnesis (the default) maps
 // client.DefaultEndpoint onto vulnes.is, Vulnetix keeps it, and an explicit
-// endpoint (argument or VULNETIX_ENDPOINT) always wins.
+// endpoint (argument or VULNESIS_ENDPOINT) always wins.
 func TestBrandEndpoint(t *testing.T) {
 	for name, tc := range map[string]struct {
-		arg             types.String
-		envBrand, alias string
-		configured      string
-		want            string
+		arg               types.String
+		envBrand, retired string
+		configured        string
+		want              string
 	}{
 		"default":                       {arg: types.StringNull(), want: "https://www.vulnes.is/api/site/v1"},
 		"argument vulnetix":             {arg: types.StringValue("vulnetix"), want: client.DefaultEndpoint},
 		"argument vulnesis":             {arg: types.StringValue("vulnesis"), want: "https://www.vulnes.is/api/site/v1"},
 		"argument any case":             {arg: types.StringValue("Vulnesis"), want: "https://www.vulnes.is/api/site/v1"},
 		"env vulnesis":                  {arg: types.StringNull(), envBrand: "vulnesis", want: "https://www.vulnes.is/api/site/v1"},
-		"env alias":                     {arg: types.StringNull(), alias: "vulnesis", want: "https://www.vulnes.is/api/site/v1"},
+		"retired env is ignored":        {arg: types.StringNull(), retired: "vulnetix", want: "https://www.vulnes.is/api/site/v1"},
 		"env vulnetix":                  {arg: types.StringNull(), envBrand: "vulnetix", want: client.DefaultEndpoint},
 		"env garbage":                   {arg: types.StringNull(), envBrand: "acme", want: "https://www.vulnes.is/api/site/v1"},
 		"argument wins over env":        {arg: types.StringValue("vulnetix"), envBrand: "vulnesis", want: client.DefaultEndpoint},
@@ -115,7 +115,7 @@ func TestBrandEndpoint(t *testing.T) {
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Setenv(EnvBrand, tc.envBrand)
-			t.Setenv(EnvBrandAlias, tc.alias)
+			t.Setenv("VULNETIX_BRAND", tc.retired)
 			if got := defaultEndpoint(tc.configured, resolveBrand(tc.arg)); got != tc.want {
 				t.Errorf("endpoint %q, want %q", got, tc.want)
 			}
