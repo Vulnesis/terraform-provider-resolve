@@ -155,15 +155,15 @@ func (f *fakeAPI) object(w http.ResponseWriter, r *http.Request, key string) {
 			Manager  string          `json:"manager"`
 		}
 		raw := map[string]any{}
-		dec := json.NewDecoder(r.Body) // nosec GOSEC-G709 -- encoding/json in a test fake
+		dec := json.NewDecoder(r.Body)
 		dec.UseNumber()
-		if err := dec.Decode(&raw); err != nil { // nosec GOSEC-G709 -- encoding/json in a test fake
+		if err := dec.Decode(&raw); err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid JSON body"})
 			return
 		}
 		b, err := json.Marshal(raw)
 		if err == nil {
-			err = json.Unmarshal(b, &body) // nosec GOSEC-G709 -- encoding/json in a test fake
+			err = json.Unmarshal(b, &body)
 		}
 		if err != nil {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid document: " + err.Error()})
@@ -201,7 +201,7 @@ func (f *fakeAPI) object(w http.ResponseWriter, r *http.Request, key string) {
 		f.phases[key] = fmt.Sprint(status["phase"])
 		writeJSON(w, http.StatusOK, map[string]any{"document": redacted(cur), "action": "update", "status": status})
 	case http.MethodDelete:
-		f.deletes = append(f.deletes, key+"?manager="+r.URL.Query().Get("manager")) // nosec GOSEC-G701 -- no database here: .Query() is net/url parsing in a test fake
+		f.deletes = append(f.deletes, key+"?manager="+r.URL.Query().Get("manager"))
 		if _, ok := f.objects[key]; !ok {
 			writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
 			return
@@ -284,7 +284,7 @@ provider "vulnesis" {
 
 // aiModels pages like AiFirewallModelsList: page, per_page, provider, search.
 func (f *fakeAPI) aiModels(w http.ResponseWriter, r *http.Request) {
-	q := r.URL.Query() // nosec GOSEC-G701 -- no database here: .Query() is net/url parsing in a test fake
+	q := r.URL.Query()
 	var match []client.AiModel
 	for _, m := range f.models {
 		if p := q.Get("provider"); p != "" && m.ProviderUUID != p {
@@ -315,9 +315,9 @@ func redacted(d client.Document) client.Document {
 		panic(err)
 	}
 	var out client.Document
-	dec := json.NewDecoder(strings.NewReader(string(b))) // nosec GOSEC-G709 -- encoding/json in a test fake
+	dec := json.NewDecoder(strings.NewReader(string(b)))
 	dec.UseNumber()
-	if err := dec.Decode(&out); err != nil { // nosec GOSEC-G709 -- encoding/json in a test fake
+	if err := dec.Decode(&out); err != nil {
 		panic(err)
 	}
 	for _, k := range allTestKinds() {
@@ -399,7 +399,7 @@ func page[T any](q url.Values, items []T) ([]T, map[string]int) {
 
 // vexStatements filters like VexStatementsList: status, vulnerabilityId.
 func (f *fakeAPI) vexStatements(w http.ResponseWriter, r *http.Request) {
-	q := r.URL.Query() // nosec GOSEC-G701 -- no database here: .Query() is net/url parsing in a test fake
+	q := r.URL.Query()
 	var match []map[string]any
 	for _, s := range f.vex {
 		if v := q.Get("status"); v != "" && s["status"] != v {
@@ -416,7 +416,7 @@ func (f *fakeAPI) vexStatements(w http.ResponseWriter, r *http.Request) {
 
 // githubRepos filters like GitHubInstallationReposList: installationId, q.
 func (f *fakeAPI) githubRepos(w http.ResponseWriter, r *http.Request) {
-	q := r.URL.Query() // nosec GOSEC-G701 -- no database here: .Query() is net/url parsing in a test fake
+	q := r.URL.Query()
 	var match []client.GitHubRepo
 	for _, g := range f.repos {
 		if v := q.Get("installationId"); v != "" && fmt.Sprint(g.InstallationID) != v {

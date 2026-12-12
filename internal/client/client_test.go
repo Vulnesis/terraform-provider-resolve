@@ -1,6 +1,7 @@
 package client
 
 import (
+	"context"
 	"encoding/json"
 	"errors"
 	"io"
@@ -39,7 +40,7 @@ func TestAuthorizationIsSent(t *testing.T) {
 	var got string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		got = r.Header.Get("Authorization")
-		io.WriteString(w, `{}`) // nosec GOSEC-G705 -- test server writes fixed JSON to a Go client, not HTML
+		io.WriteString(w, `{}`)
 	}))
 	defer srv.Close()
 	for want, o := range map[string]Options{
@@ -48,7 +49,7 @@ func TestAuthorizationIsSent(t *testing.T) {
 		"":                 {},
 	} {
 		o.Endpoint = srv.URL
-		if _, err := New(o).request(t.Context(), http.MethodGet, "/config/kinds", nil, nil, "application/json"); err != nil {
+		if _, err := New(o).request(context.Background(), http.MethodGet, "/config/kinds", nil, nil, "application/json"); err != nil {
 			t.Fatal(err)
 		}
 		if got != want {
@@ -79,16 +80,16 @@ func TestObjectRoundTrip(t *testing.T) {
 		switch r.Method {
 		case http.MethodGet:
 			doc := `{"apiVersion":"vulnetix.com/v1","kind":"QualityGate","metadata":{"name":"default"},"spec":{"cooldownDays":9007199254740993}}`
-			io.WriteString(w, `{"document":`+doc+`,"status":{"phase":"Applied","manager":"gitops:acme/config","objectUuid":"u1"}}`) // nosec GOSEC-G705 -- test server writes fixed JSON to a Go client, not HTML
+			io.WriteString(w, `{"document":`+doc+`,"status":{"phase":"Applied","manager":"gitops:acme/config","objectUuid":"u1"}}`)
 		case http.MethodPut:
-			io.WriteString(w, `{"document":{"apiVersion":"vulnetix.com/v1","kind":"QualityGate","metadata":{"name":"default"},"spec":{}}}`) // nosec GOSEC-G705 -- test server writes fixed JSON to a Go client, not HTML
+			io.WriteString(w, `{"document":{"apiVersion":"vulnetix.com/v1","kind":"QualityGate","metadata":{"name":"default"},"spec":{}}}`)
 		case http.MethodDelete:
 			w.WriteHeader(http.StatusNotFound)
 		}
 	}))
 	defer srv.Close()
 	c := New(Options{Endpoint: srv.URL, APIKey: "k", OrgID: "o", Manager: "terraform"})
-	ctx := t.Context()
+	ctx := context.Background()
 
 	o, err := c.GetObject(ctx, "QualityGate", "default")
 	if err != nil {
@@ -107,7 +108,7 @@ func TestObjectRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	var body map[string]any
-	if err := json.Unmarshal([]byte(gotBody), &body); err != nil { // nosec GOSEC-G709 -- encoding/json in a test fake
+	if err := json.Unmarshal([]byte(gotBody), &body); err != nil {
 		t.Fatalf("PUT body %s: %v", gotBody, err)
 	}
 	doc := body["document"].(map[string]any)
@@ -127,30 +128,30 @@ func TestErrors(t *testing.T) {
 	status, body := 0, ""
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		w.WriteHeader(status)
-		io.WriteString(w, body) // nosec GOSEC-G705 -- test server writes fixed JSON to a Go client, not HTML
+		io.WriteString(w, body)
 	}))
 	defer srv.Close()
 	c := New(Options{Endpoint: srv.URL})
 
 	status, body = http.StatusNotFound, `{"error":"not found"}`
-	if _, err := c.GetObject(t.Context(), "QualityGate", "default"); !errors.Is(err, ErrNotFound) {
+	if _, err := c.GetObject(context.Background(), "QualityGate", "default"); !errors.Is(err, ErrNotFound) {
 		t.Fatalf("404: %v", err)
 	}
 
 	status, body = http.StatusUnprocessableEntity, `{"error":"plan_blocked","message":"owned by gitops:acme/config","problems":[{"index":0,"kind":"QualityGate","name":"default","message":"spec.severity: bad"}]}`
-	_, err := c.PutObject(t.Context(), Document{Kind: "QualityGate", Metadata: Metadata{Name: "default"}})
+	_, err := c.PutObject(context.Background(), Document{Kind: "QualityGate", Metadata: Metadata{Name: "default"}})
 	var ae *APIError
 	if !errors.As(err, &ae) || ae.Status != 422 || !strings.Contains(ae.Message, "plan_blocked: owned by gitops:acme/config") || !strings.Contains(ae.Message, "QualityGate/default spec.severity: bad") {
 		t.Fatalf("422: %v", err)
 	}
 
 	status, body = http.StatusBadGateway, "upstream down"
-	if _, err := c.ListKinds(t.Context()); err == nil || !strings.Contains(err.Error(), "HTTP 502: upstream down") {
+	if _, err := c.ListKinds(context.Background()); err == nil || !strings.Contains(err.Error(), "HTTP 502: upstream down") {
 		t.Fatalf("502: %v", err)
 	}
 
 	status, body = http.StatusOK, `{"planLocked":true,"requiredPlan":"pro","feeds":[]}`
-	if _, err := c.ListFeeds(t.Context()); !errors.Is(err, ErrPlanLocked) {
+	if _, err := c.ListFeeds(context.Background()); !errors.Is(err, ErrPlanLocked) {
 		t.Fatalf("plan locked: %v", err)
 	}
 }

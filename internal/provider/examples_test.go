@@ -56,8 +56,8 @@ func loadExample(t *testing.T, k kindSpec, variant string) example {
 	for i, m := range blocks {
 		e.addrs = append(e.addrs, e.hcl[m[2]:m[3]]+"."+e.hcl[m[4]:m[5]])
 		end := len(e.hcl)
-		if rest := blocks[i+1:]; len(rest) > 0 {
-			end = rest[0][0]
+		if i+1 < len(blocks) {
+			end = blocks[i+1][0]
 		}
 		name := "default"
 		if n := reName.FindStringSubmatch(e.hcl[m[0]:end]); n != nil {

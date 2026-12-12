@@ -62,10 +62,7 @@ func (g *generator) specDefaults(raw *node, present map[string]any) (map[string]
 			continue
 		}
 		if isObject(r) && len(r.Properties) > 0 {
-			var subPresent map[string]any
-			if m, ok := present[name].(map[string]any); ok {
-				subPresent = m
-			}
+			subPresent, _ := present[name].(map[string]any)
 			sub, err := g.specDefaults(p, subPresent)
 			if err != nil {
 				return nil, err
@@ -116,10 +113,7 @@ func referenceYAML(k *kindOut, minimal []byte) ([]byte, error) {
 	if err := yaml.NewDecoder(bytes.NewReader(minimal)).Decode(&doc); err != nil {
 		return nil, fmt.Errorf("minimal example: %w", err)
 	}
-	var spec map[string]any
-	if m, ok := doc["spec"].(map[string]any); ok {
-		spec = m
-	}
+	spec, _ := doc["spec"].(map[string]any)
 	doc["spec"] = overlayDefaults(spec, k.Defaults)
 	if md, ok := doc["metadata"].(map[string]any); ok {
 		delete(md, "labels")

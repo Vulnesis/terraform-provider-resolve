@@ -57,8 +57,8 @@ func accPreCheck(t *testing.T) {
 func TestAccGate(t *testing.T) {
 	env := func(kv ...string) func(string) string {
 		m := map[string]string{}
-		for ; len(kv) >= 2; kv = kv[2:] {
-			m[kv[0]] = kv[1]
+		for i := 0; i < len(kv); i += 2 {
+			m[kv[i]] = kv[i+1]
 		}
 		return func(k string) string { return m[k] }
 	}

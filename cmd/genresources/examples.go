@@ -501,9 +501,9 @@ func mappingValue(n *yaml.Node, key string) *yaml.Node {
 	if n.Kind != yaml.MappingNode {
 		return nil
 	}
-	for kv := n.Content; len(kv) >= 2; kv = kv[2:] {
-		if kv[0].Value == key {
-			return kv[1]
+	for i := 0; i+1 < len(n.Content); i += 2 {
+		if n.Content[i].Value == key {
+			return n.Content[i+1]
 		}
 	}
 	return nil
@@ -518,12 +518,12 @@ func nodeValue(n *yaml.Node) (any, error) {
 		return nodeValue(n.Alias)
 	case yaml.MappingNode:
 		m := map[string]any{}
-		for kv := n.Content; len(kv) >= 2; kv = kv[2:] {
-			v, err := nodeValue(kv[1])
+		for i := 0; i+1 < len(n.Content); i += 2 {
+			v, err := nodeValue(n.Content[i+1])
 			if err != nil {
 				return nil, err
 			}
-			m[kv[0].Value] = v
+			m[n.Content[i].Value] = v
 		}
 		return m, nil
 	case yaml.SequenceNode:

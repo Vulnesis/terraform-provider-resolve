@@ -61,10 +61,7 @@ func Parse(s string) (b Brand, ok bool) {
 // FromEnv is the brand the environment selects, read now. It is what a
 // provider configuration without a brand argument speaks for.
 func FromEnv() Brand {
-	b, ok := Parse(os.Getenv(EnvVar))
-	if !ok {
-		return Vulnesis
-	}
+	b, _ := Parse(os.Getenv(EnvVar))
 	return b
 }
 

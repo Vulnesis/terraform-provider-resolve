@@ -5,9 +5,15 @@ package provider
 import (
 	"regexp"
 
+	"github.com/hashicorp/terraform-plugin-framework-jsontypes/jsontypes"
+	"github.com/hashicorp/terraform-plugin-framework-validators/float64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/int64validator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/listvalidator"
+	"github.com/hashicorp/terraform-plugin-framework-validators/setvalidator"
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/resource/schema"
 	"github.com/hashicorp/terraform-plugin-framework/schema/validator"
+	"github.com/hashicorp/terraform-plugin-framework/types"
 )
 
 // factoryManagedOrgKind is the FactoryManagedOrg config kind.
@@ -33,3 +39,15 @@ var factoryManagedOrgKind = kindSpec{
 		{Attr: "account", JSON: "account", Kind: fieldString},
 	},
 }
+
+var (
+	_ = regexp.MustCompile
+	_ = jsontypes.NormalizedType{}
+	_ = float64validator.AtLeast
+	_ = int64validator.AtLeast
+	_ = listvalidator.SizeAtLeast
+	_ = setvalidator.SizeAtLeast
+	_ = stringvalidator.OneOf
+	_ validator.String
+	_ = types.StringType
+)

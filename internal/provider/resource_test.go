@@ -14,12 +14,9 @@ import (
 
 func spec(t *testing.T, put map[string]any) map[string]any {
 	t.Helper()
-	doc, ok := put["document"].(map[string]any)
-	if !ok {
-		t.Fatalf("PUT body has no document: %v", put)
-	}
-	s, ok := doc["spec"].(map[string]any)
-	if !ok || s == nil {
+	doc, _ := put["document"].(map[string]any)
+	s, _ := doc["spec"].(map[string]any)
+	if s == nil {
 		t.Fatalf("PUT body has no document.spec: %v", put)
 	}
 	return s

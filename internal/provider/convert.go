@@ -4,7 +4,6 @@ import (
 	"bytes"
 	"encoding/json"
 	"fmt"
-	"math"
 	"math/big"
 	"strconv"
 	"strings"
@@ -210,10 +209,7 @@ func scalarToJSON(v tftypes.Value, k fieldKind) (any, error) {
 		if err := v.As(&n); err != nil {
 			return nil, err
 		}
-		f, acc := n.Float64()
-		if acc != big.Exact && math.IsInf(f, 0) {
-			return nil, fmt.Errorf("%s is out of range for a float", n.String())
-		}
+		f, _ := n.Float64()
 		return f, nil
 	}
 	return nil, fmt.Errorf("field kind %d is not a scalar", k)
