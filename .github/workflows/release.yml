@@ -76,7 +76,7 @@ jobs:
           echo allow-preset-passphrase > "$HOME/.gnupg/gpg-agent.conf"
       - name: Import the signing key
         id: gpg
-        uses: crazy-max/ghaction-import-gpg@v7.0.0
+        uses: crazy-max/ghaction-import-gpg@v7.1.0
         with:
           gpg_private_key: ${{ secrets.GPG_PRIVATE_KEY }}
           passphrase: ${{ secrets.PASSPHRASE }}
