@@ -51,10 +51,10 @@ type fakeAPI struct {
 // The credentials the fake accepts.
 const (
 	fakeOrg         = "org-test"
-	fakeAPIKey      = "key-test"
+	fakeAPIKey      = "key-test" // nosec GOSEC-G101 -- fake credential in a test fixture
 	fakeMemberKey   = "key-member"
 	fakeBearer      = "bearer-test"
-	fakeMemberToken = "bearer-member"
+	fakeMemberToken = "bearer-member" // nosec GOSEC-G101 -- fake credential in a test fixture
 )
 
 // roleOf is the role behind an Authorization header, or "" when it is not a
@@ -155,14 +155,20 @@ func (f *fakeAPI) object(w http.ResponseWriter, r *http.Request, key string) {
 			Manager  string          `json:"manager"`
 		}
 		raw := map[string]any{}
-		dec := json.NewDecoder(r.Body)
+		dec := json.NewDecoder(r.Body) // nosec GOSEC-G709 -- encoding/json in a test fake
 		dec.UseNumber()
-		if err := dec.Decode(&raw); err != nil {
+		if err := dec.Decode(&raw); err != nil { // nosec GOSEC-G709 -- encoding/json in a test fake
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid JSON body"})
 			return
 		}
-		b, _ := json.Marshal(raw)
-		_ = json.Unmarshal(b, &body)
+		b, err := json.Marshal(raw)
+		if err == nil {
+			err = json.Unmarshal(b, &body) // nosec GOSEC-G709 -- encoding/json in a test fake
+		}
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid document: " + err.Error()})
+			return
+		}
 		f.puts = append(f.puts, raw)
 		if body.Document.Kind+"/"+body.Document.Metadata.Name != key {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "document does not match the path"})
@@ -195,7 +201,7 @@ func (f *fakeAPI) object(w http.ResponseWriter, r *http.Request, key string) {
 		f.phases[key] = fmt.Sprint(status["phase"])
 		writeJSON(w, http.StatusOK, map[string]any{"document": redacted(cur), "action": "update", "status": status})
 	case http.MethodDelete:
-		f.deletes = append(f.deletes, key+"?manager="+r.URL.Query().Get("manager"))
+		f.deletes = append(f.deletes, key+"?manager="+r.URL.Query().Get("manager")) // nosec GOSEC-G701 -- no database here: .Query() is net/url parsing in a test fake
 		if _, ok := f.objects[key]; !ok {
 			writeJSON(w, http.StatusNotFound, map[string]string{"error": "not found"})
 			return
@@ -224,7 +230,10 @@ func mergeSpec(dst, src map[string]any) {
 func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(v)
+	if err := json.NewEncoder(w).Encode(v); err != nil {
+		// The client went away mid-response; abort it as net/http intends.
+		panic(http.ErrAbortHandler)
+	}
 }
 
 func (f *fakeAPI) lastPut() map[string]any {
@@ -257,7 +266,7 @@ func providerBlock(url string) string {
 	return `
 provider "vulnesis" {
   endpoint = "` + url + `/v1"
-  api_key  = "` + fakeAPIKey + `"
+  api_key  = "` + fakeAPIKey + `" // nosec GOSEC-G101 -- fake credential in a test fixture
   org_id   = "` + fakeOrg + `"
 }
 `
@@ -268,14 +277,14 @@ func providerBlockBearer(url string) string {
 	return `
 provider "vulnesis" {
   endpoint = "` + url + `/v1"
-  token    = "` + fakeBearer + `"
+  token    = "` + fakeBearer + `" // nosec GOSEC-G101 -- fake credential in a test fixture
 }
 `
 }
 
 // aiModels pages like AiFirewallModelsList: page, per_page, provider, search.
 func (f *fakeAPI) aiModels(w http.ResponseWriter, r *http.Request) {
-	q := r.URL.Query()
+	q := r.URL.Query() // nosec GOSEC-G701 -- no database here: .Query() is net/url parsing in a test fake
 	var match []client.AiModel
 	for _, m := range f.models {
 		if p := q.Get("provider"); p != "" && m.ProviderUUID != p {
@@ -301,11 +310,16 @@ func atoiOr(s string, def int) int {
 // redacted is a document as the engine answers it (config redactSpec): every
 // secret replaced by a valueFrom placeholder, so a secret is never read back.
 func redacted(d client.Document) client.Document {
-	b, _ := json.Marshal(d)
+	b, err := json.Marshal(d)
+	if err != nil {
+		panic(err)
+	}
 	var out client.Document
-	dec := json.NewDecoder(strings.NewReader(string(b)))
+	dec := json.NewDecoder(strings.NewReader(string(b))) // nosec GOSEC-G709 -- encoding/json in a test fake
 	dec.UseNumber()
-	_ = dec.Decode(&out)
+	if err := dec.Decode(&out); err != nil { // nosec GOSEC-G709 -- encoding/json in a test fake
+		panic(err)
+	}
 	for _, k := range allTestKinds() {
 		if k.Kind == d.Kind {
 			redactFields(out.Spec, k.Fields, "VULNESIS_"+strings.ToUpper(k.TypeName))
@@ -385,7 +399,7 @@ func page[T any](q url.Values, items []T) ([]T, map[string]int) {
 
 // vexStatements filters like VexStatementsList: status, vulnerabilityId.
 func (f *fakeAPI) vexStatements(w http.ResponseWriter, r *http.Request) {
-	q := r.URL.Query()
+	q := r.URL.Query() // nosec GOSEC-G701 -- no database here: .Query() is net/url parsing in a test fake
 	var match []map[string]any
 	for _, s := range f.vex {
 		if v := q.Get("status"); v != "" && s["status"] != v {
@@ -402,7 +416,7 @@ func (f *fakeAPI) vexStatements(w http.ResponseWriter, r *http.Request) {
 
 // githubRepos filters like GitHubInstallationReposList: installationId, q.
 func (f *fakeAPI) githubRepos(w http.ResponseWriter, r *http.Request) {
-	q := r.URL.Query()
+	q := r.URL.Query() // nosec GOSEC-G701 -- no database here: .Query() is net/url parsing in a test fake
 	var match []client.GitHubRepo
 	for _, g := range f.repos {
 		if v := q.Get("installationId"); v != "" && fmt.Sprint(g.InstallationID) != v {

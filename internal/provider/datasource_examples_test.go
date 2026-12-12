@@ -35,7 +35,7 @@ func TestDataSourceExamples(t *testing.T) {
 		var md datasource.MetadataResponse
 		newDS().Metadata(context.Background(), datasource.MetadataRequest{ProviderTypeName: "vulnesis"}, &md)
 		t.Run(md.TypeName, func(t *testing.T) {
-			b, err := os.ReadFile(filepath.Join("..", "..", "examples", "data-sources", md.TypeName, "data-source.tf"))
+			b, err := os.ReadFile(filepath.Join("..", "..", "examples", "data-sources", md.TypeName, "data-source.tf")) // nosec GOSEC-G304 -- test reads a checked-in fixture or a file it generated
 			if err != nil {
 				t.Fatalf("no example for %s: %v", md.TypeName, err)
 			}

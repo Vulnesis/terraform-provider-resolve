@@ -6,8 +6,10 @@ import (
 	"errors"
 	"fmt"
 	"io"
+	"io/fs"
 	"os"
 	"os/exec"
+	"path"
 	"path/filepath"
 	"sort"
 	"strconv"
@@ -37,7 +39,7 @@ const (
 	shapeList       = "list"
 	shapeListObject = "listObject"
 	shapeJSON       = "json"
-	shapeSecret     = "secret"
+	shapeSecret     = "secret" // nosec GOSEC-G101 -- shape name, not a credential
 )
 
 // hfield is one attribute as the example writer sees it.
@@ -60,7 +62,7 @@ func examplesDir(flagDir string) (string, error) {
 	if flagDir != "" {
 		return flagDir, nil
 	}
-	out, err := exec.Command("go", "list", "-m", "-f", "{{.Dir}}", schemasModule).Output()
+	out, err := exec.Command("go", "list", "-m", "-f", "{{.Dir}}", schemasModule).Output() // nosec GOSEC-G204 -- fixed argv: go list with a constant module path
 	if err != nil {
 		return "", fmt.Errorf("locate %s: %w", schemasModule, err)
 	}
@@ -79,7 +81,8 @@ func writeExamples(out, src string, k *kindOut) error {
 	}
 	var firstName string
 	for _, v := range exampleVariants {
-		raw, err := os.ReadFile(filepath.Join(src, k.Kind, v+".yaml"))
+		// fs.ReadFile on os.DirFS refuses a path that leaves src.
+		raw, err := fs.ReadFile(os.DirFS(src), path.Join(k.Kind, v+".yaml"))
 		if err != nil {
 			return fmt.Errorf("%s: %s example: %w", k.Kind, v, err)
 		}
@@ -111,7 +114,9 @@ func removeStaleExamples(out string) error {
 			ext = ".sh"
 		}
 		if name == "reference" {
-			_ = removeGlob(filepath.Join(out, "vulnesis_*", "reference.yaml"))
+			if err := removeGlob(filepath.Join(out, "vulnesis_*", "reference.yaml")); err != nil {
+				return err
+			}
 		}
 		matches, err := filepath.Glob(filepath.Join(out, "vulnesis_*", name+ext))
 		if err != nil {
@@ -123,10 +128,15 @@ func removeStaleExamples(out string) error {
 			}
 		}
 	}
-	dirs, _ := filepath.Glob(filepath.Join(out, "vulnesis_*"))
+	dirs, err := filepath.Glob(filepath.Join(out, "vulnesis_*"))
+	if err != nil {
+		return err
+	}
 	for _, d := range dirs {
 		if entries, err := os.ReadDir(d); err == nil && len(entries) == 0 {
-			_ = os.Remove(d)
+			if err := os.Remove(d); err != nil {
+				return err
+			}
 		}
 	}
 	return nil
@@ -433,7 +443,10 @@ func (w *hclWriter) free(b *bytes.Buffer, v any) {
 		b.WriteString("null")
 	default:
 		if err := scalarHCL(b, x, ""); err != nil {
-			j, _ := json.Marshal(x)
+			j, err := json.Marshal(x)
+			if err != nil {
+				j = []byte(fmt.Sprint(x))
+			}
 			b.WriteString(hclString(string(j)))
 		}
 	}
@@ -488,9 +501,9 @@ func mappingValue(n *yaml.Node, key string) *yaml.Node {
 	if n.Kind != yaml.MappingNode {
 		return nil
 	}
-	for i := 0; i+1 < len(n.Content); i += 2 {
-		if n.Content[i].Value == key {
-			return n.Content[i+1]
+	for kv := n.Content; len(kv) >= 2; kv = kv[2:] {
+		if kv[0].Value == key {
+			return kv[1]
 		}
 	}
 	return nil
@@ -505,12 +518,12 @@ func nodeValue(n *yaml.Node) (any, error) {
 		return nodeValue(n.Alias)
 	case yaml.MappingNode:
 		m := map[string]any{}
-		for i := 0; i+1 < len(n.Content); i += 2 {
-			v, err := nodeValue(n.Content[i+1])
+		for kv := n.Content; len(kv) >= 2; kv = kv[2:] {
+			v, err := nodeValue(kv[1])
 			if err != nil {
 				return nil, err
 			}
-			m[n.Content[i].Value] = v
+			m[kv[0].Value] = v
 		}
 		return m, nil
 	case yaml.SequenceNode:
@@ -549,7 +562,9 @@ func typed(v any, elem string) any {
 	switch x := v.(type) {
 	case int, int64, uint64, float64, bool:
 		var b bytes.Buffer
-		_ = scalarHCL(&b, x, "")
+		if err := scalarHCL(&b, x, ""); err != nil {
+			return v
+		}
 		return b.String()
 	}
 	return v

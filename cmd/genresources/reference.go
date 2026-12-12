@@ -3,7 +3,9 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 
 	"gopkg.in/yaml.v3"
@@ -60,7 +62,10 @@ func (g *generator) specDefaults(raw *node, present map[string]any) (map[string]
 			continue
 		}
 		if isObject(r) && len(r.Properties) > 0 {
-			subPresent, _ := present[name].(map[string]any)
+			var subPresent map[string]any
+			if m, ok := present[name].(map[string]any); ok {
+				subPresent = m
+			}
 			sub, err := g.specDefaults(p, subPresent)
 			if err != nil {
 				return nil, err
@@ -111,7 +116,10 @@ func referenceYAML(k *kindOut, minimal []byte) ([]byte, error) {
 	if err := yaml.NewDecoder(bytes.NewReader(minimal)).Decode(&doc); err != nil {
 		return nil, fmt.Errorf("minimal example: %w", err)
 	}
-	spec, _ := doc["spec"].(map[string]any)
+	var spec map[string]any
+	if m, ok := doc["spec"].(map[string]any); ok {
+		spec = m
+	}
 	doc["spec"] = overlayDefaults(spec, k.Defaults)
 	if md, ok := doc["metadata"].(map[string]any); ok {
 		delete(md, "labels")
@@ -128,7 +136,8 @@ func referenceYAML(k *kindOut, minimal []byte) ([]byte, error) {
 
 // writeReference writes one kind's reference.tf.
 func writeReference(out, src string, k *kindOut) error {
-	minimal, err := os.ReadFile(filepath.Join(src, k.Kind, "minimal.yaml"))
+	// fs.ReadFile on os.DirFS refuses a path that leaves src.
+	minimal, err := fs.ReadFile(os.DirFS(src), path.Join(k.Kind, "minimal.yaml"))
 	if err != nil {
 		return fmt.Errorf("%s: minimal example: %w", k.Kind, err)
 	}

@@ -14,9 +14,12 @@ import (
 
 func spec(t *testing.T, put map[string]any) map[string]any {
 	t.Helper()
-	doc, _ := put["document"].(map[string]any)
-	s, _ := doc["spec"].(map[string]any)
-	if s == nil {
+	doc, ok := put["document"].(map[string]any)
+	if !ok {
+		t.Fatalf("PUT body has no document: %v", put)
+	}
+	s, ok := doc["spec"].(map[string]any)
+	if !ok || s == nil {
 		t.Fatalf("PUT body has no document.spec: %v", put)
 	}
 	return s
@@ -318,11 +321,11 @@ resource "vulnesis_widget" "w" {
 
 func TestUnauthorizedIsReported(t *testing.T) {
 	for name, creds := range map[string]string{
-		"wrong api key": `api_key  = "wrong"
+		"wrong api key": `api_key  = "wrong" // nosec GOSEC-G101 -- fake credential in a test fixture
   org_id   = "` + fakeOrg + `"`,
-		"wrong org": `api_key  = "` + fakeAPIKey + `"
+		"wrong org": `api_key  = "` + fakeAPIKey + `" // nosec GOSEC-G101 -- fake credential in a test fixture
   org_id   = "other-org"`,
-		"wrong bearer": `token    = "wrong"`,
+		"wrong bearer": `token    = "wrong"`, // nosec GOSEC-G101 -- fake credential in a test fixture
 	} {
 		t.Run(name, func(t *testing.T) {
 			_, srv := newFakeAPI(t)
@@ -357,7 +360,7 @@ func TestCredentialForms(t *testing.T) {
 			return `
 provider "vulnesis" {
   endpoint = "` + url + `/v1"
-  api_key  = "` + fakeOrg + ":" + fakeAPIKey + `"
+  api_key  = "` + fakeOrg + ":" + fakeAPIKey + `" // nosec GOSEC-G101 -- fake credential in a test fixture
   org_id   = "` + fakeOrg + `"
 }
 `

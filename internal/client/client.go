@@ -299,7 +299,7 @@ func errorMessage(raw []byte) (code, msg string) {
 			Blocking []Condition `json:"blocking"`
 		} `json:"plan"`
 	}
-	if json.Unmarshal(raw, &e) != nil || e.Error == "" {
+	if json.Unmarshal(raw, &e) != nil || e.Error == "" { // nosec GOSEC-G709 -- encoding/json into typed values; the body is capped at 16 MiB
 		return "", strings.TrimSpace(string(raw))
 	}
 	msg = e.Error
@@ -329,9 +329,9 @@ func objectPath(kind, name string) string {
 }
 
 func unmarshalNumber(b []byte, v any) error {
-	dec := json.NewDecoder(bytes.NewReader(b))
+	dec := json.NewDecoder(bytes.NewReader(b)) // nosec GOSEC-G709 -- encoding/json into typed values; the body is capped at 16 MiB
 	dec.UseNumber()
-	return dec.Decode(v)
+	return dec.Decode(v) // nosec GOSEC-G709 -- encoding/json into typed values; the body is capped at 16 MiB
 }
 
 // GetObject reads one object. It returns ErrNotFound when the tenant has none.

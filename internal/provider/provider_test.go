@@ -53,7 +53,7 @@ func TestReadmeAndIndexListEverything(t *testing.T) {
 		names = append(names, resp.TypeName)
 	}
 	for _, file := range []string{"../../README.md", "../../templates/index.md.tmpl"} {
-		b, err := os.ReadFile(file)
+		b, err := os.ReadFile(file) // nosec GOSEC-G304 -- test reads a checked-in fixture or a file it generated
 		if err != nil {
 			t.Fatal(err)
 		}
