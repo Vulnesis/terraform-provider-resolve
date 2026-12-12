@@ -1,0 +1,39 @@
+# Licence policy for terraform-provider-resolve.
+#
+# The provider is published under MPL-2.0 and its source is public. It links
+# HashiCorp's plugin framework and SDK modules, which are MPL-2.0 as well, as
+# every Terraform provider does. MPL-2.0 is file-level (weak) copyleft: its
+# obligations are met by keeping the source of covered files available, which
+# this repository already does, so weak copyleft raises no finding here.
+#
+# Strong copyleft (GPL, AGPL, SSPL) would put the provider's own licence in
+# question and stays high. AGPL and SSPL are listed explicitly because their
+# obligation triggers on network use, which the embedded licence database does
+# not separate from distribution.
+#
+# Development, test and optional dependencies are not shipped in the provider
+# binary, so they are out of scope.
+#
+# Unresolved licences warn. Each one found so far was resolved by hand from the
+# LICENSE file in the module and recorded, with its SPDX id, as a
+# risk_accepted rule in .vulnesis/memory.yaml.
+apiVersion: vulnetix.com/v1
+kind: LicensePolicy
+categories:
+  strong-copyleft:
+    - AGPL-3.0-only
+    - AGPL-3.0-or-later
+    - SSPL-1.0
+severity:
+  permissive: none
+  public-domain: none
+  weak-copyleft: none
+  strong-copyleft: high
+  proprietary: high
+  unknown: medium
+unknown: warn
+scopes:
+  dev: ignore
+  development: ignore
+  optional: ignore
+  test: ignore
