@@ -1,0 +1,154 @@
+version: "1"
+suppressions:
+    - uuid: 2962f08b-d37a-4fe4-84d3-e8d55d14bb8b
+      rule_id: LICENSE:unknown-license:golang:go.abhg.dev/goldmark/frontmatter@0.2.0
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is BSD-3-Clause (permissive)'
+      created_at: 1797114891
+      is_active: true
+      origin: cli
+    - uuid: 5d28e141-9f24-459a-8f56-ebd17840eff5
+      rule_id: LICENSE:unknown-license:golang:google.golang.org/appengine@1.6.8
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114903
+      is_active: true
+      origin: cli
+    - uuid: 296e576c-92d3-4672-be3f-8d1aedbce8ca
+      rule_id: LICENSE:unknown-license:golang:google.golang.org/genproto/googleapis/rpc@0.0.0-20260526163538-3dc84a4a5aaa
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114903
+      is_active: true
+      origin: cli
+    - uuid: a8c9ff0a-98b3-486f-b3ad-1bb3a5bc2211
+      rule_id: LICENSE:unknown-license:golang:google.golang.org/genproto/googleapis/api@0.0.0-20260526163538-3dc84a4a5aaa
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114905
+      is_active: true
+      origin: cli
+    - uuid: 7e10ff7b-4253-4a2f-8c02-c18311b727a0
+      rule_id: LICENSE:unknown-license:golang:cel.dev/expr@0.25.2
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114905
+      is_active: true
+      origin: cli
+    - uuid: e83524c0-474d-4b6d-b708-1c02b774477e
+      rule_id: LICENSE:unknown-license:golang:go.opentelemetry.io/auto/sdk@1.2.1
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114906
+      is_active: true
+      origin: cli
+    - uuid: 0c8c6937-daa3-44ff-9e3c-b0aaf012fc3e
+      rule_id: LICENSE:unknown-license:golang:go.opentelemetry.io/otel@1.47.0
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114920
+      is_active: true
+      origin: cli
+    - uuid: 5daca2ee-87a6-4e5a-ac6d-13c67a23cbf0
+      rule_id: LICENSE:unknown-license:golang:go.opentelemetry.io/otel/metric@1.47.0
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114921
+      is_active: true
+      origin: cli
+    - uuid: 0dbe90a4-662c-4554-9dc9-20f6fa2ef231
+      rule_id: LICENSE:unknown-license:golang:go.opentelemetry.io/otel/sdk@1.47.0
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114922
+      is_active: true
+      origin: cli
+    - uuid: 6830b025-aca0-4b4a-afc0-29e42069544a
+      rule_id: LICENSE:unknown-license:golang:go.opentelemetry.io/otel/sdk/metric@1.47.0
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114923
+      is_active: true
+      origin: cli
+    - uuid: 331c4b15-9d9d-4030-8444-cb85e4614780
+      rule_id: LICENSE:unknown-license:golang:go.opentelemetry.io/otel/trace@1.47.0
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797114923
+      is_active: true
+      origin: cli
+    - uuid: dd019607-4665-44f2-a004-3349b0b1f99a
+      rule_id: LICENSE:unknown-license:golang:go.yaml.in/yaml/v3@3.0.5
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is MIT AND Apache-2.0 (permissive)'
+      created_at: 1797114924
+      is_active: true
+      origin: cli
+    - uuid: f832c35b-c622-46d5-b6cb-280f6eb639de
+      rule_id: LICENSE:unknown-license:golang:gonum.org/v1/gonum@0.17.0
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is BSD-3-Clause (permissive)'
+      created_at: 1797114925
+      is_active: true
+      origin: cli
+    - uuid: fc4ffb95-5e08-42ce-a94f-8bba846f9f07
+      rule_id: LICENSE:unknown-license:golang:gopkg.in/check.v1@1.0.0-20201130134442-10cb98267c6c
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is BSD-2-Clause (permissive)'
+      created_at: 1797114925
+      is_active: true
+      origin: cli
+    - uuid: 05dba53c-b3dd-4518-a017-0472d4d6a00c
+      rule_id: LICENSE:unknown-license:golang:gopkg.in/warnings.v0@0.1.2
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is BSD-2-Clause (permissive)'
+      created_at: 1797114926
+      is_active: true
+      origin: cli
+    - uuid: 9011b93d-c34d-4416-b486-e3a7d7f80cb0
+      rule_id: LICENSE:unknown-license:golang:dario.cat/mergo@1.0.0
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is BSD-3-Clause (permissive)'
+      created_at: 1797114927
+      is_active: true
+      origin: cli
+    - uuid: 4a0e1e00-17a3-4f71-9e1c-295c4029b885
+      rule_id: LICENSE:copyleft-in-production:golang:github.com/cyphar/filepath-securejoin@0.6.1
+      category: license
+      type: risk_accepted
+      reason: 'Misdetected as GPL-3.0-only: the module is BSD-3-Clause AND MPL-2.0 (LICENSE.BSD, LICENSE.MPL-2.0), weak copyleft at most, the same terms as the provider itself'
+      created_at: 1797114927
+      is_active: true
+      origin: cli
+    - uuid: c5a84f0f-0507-4c37-8b53-f2ca0bda0857
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/iac@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action; it is not linked into or distributed with the provider
+      created_at: 1797114928
+      is_active: true
+      origin: cli
+    - uuid: 569d51d4-ce3b-4dee-9169-6d8416b24fad
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sast/shell@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action; it is not linked into or distributed with the provider
+      created_at: 1797114928
+      is_active: true
+      origin: cli
