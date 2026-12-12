@@ -47,7 +47,7 @@ type example struct {
 
 func loadExample(t *testing.T, k kindSpec, variant string) example {
 	t.Helper()
-	b, err := os.ReadFile(filepath.Join("..", "..", "examples", "resources", "vulnesis_"+k.TypeName, variant+".tf"))
+	b, err := os.ReadFile(filepath.Join("..", "..", "examples", "resources", "vulnesis_"+k.TypeName, variant+".tf")) // nosec GOSEC-G304 -- test reads a checked-in fixture or a file it generated
 	if err != nil {
 		t.Fatalf("%s: %v (run go generate ./...)", k.Kind, err)
 	}

@@ -51,10 +51,10 @@ type fakeAPI struct {
 // The credentials the fake accepts.
 const (
 	fakeOrg         = "org-test"
-	fakeAPIKey      = "key-test"
+	fakeAPIKey      = "key-test" // nosec GOSEC-G101 -- fake credential in a test fixture
 	fakeMemberKey   = "key-member"
 	fakeBearer      = "bearer-test"
-	fakeMemberToken = "bearer-member"
+	fakeMemberToken = "bearer-member" // nosec GOSEC-G101 -- fake credential in a test fixture
 )
 
 // roleOf is the role behind an Authorization header, or "" when it is not a
@@ -161,8 +161,14 @@ func (f *fakeAPI) object(w http.ResponseWriter, r *http.Request, key string) {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid JSON body"})
 			return
 		}
-		b, _ := json.Marshal(raw)
-		_ = json.Unmarshal(b, &body)
+		b, err := json.Marshal(raw)
+		if err == nil {
+			err = json.Unmarshal(b, &body)
+		}
+		if err != nil {
+			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "invalid document: " + err.Error()})
+			return
+		}
 		f.puts = append(f.puts, raw)
 		if body.Document.Kind+"/"+body.Document.Metadata.Name != key {
 			writeJSON(w, http.StatusBadRequest, map[string]string{"error": "document does not match the path"})
@@ -224,7 +230,10 @@ func mergeSpec(dst, src map[string]any) {
 func writeJSON(w http.ResponseWriter, status int, v any) {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(status)
-	_ = json.NewEncoder(w).Encode(v)
+	if err := json.NewEncoder(w).Encode(v); err != nil {
+		// The client went away mid-response; abort it as net/http intends.
+		panic(http.ErrAbortHandler)
+	}
 }
 
 func (f *fakeAPI) lastPut() map[string]any {
@@ -257,7 +266,7 @@ func providerBlock(url string) string {
 	return `
 provider "vulnesis" {
   endpoint = "` + url + `/v1"
-  api_key  = "` + fakeAPIKey + `"
+  api_key  = "` + fakeAPIKey + `" // nosec GOSEC-G101 -- fake credential in a test fixture
   org_id   = "` + fakeOrg + `"
 }
 `
@@ -268,7 +277,7 @@ func providerBlockBearer(url string) string {
 	return `
 provider "vulnesis" {
   endpoint = "` + url + `/v1"
-  token    = "` + fakeBearer + `"
+  token    = "` + fakeBearer + `" // nosec GOSEC-G101 -- fake credential in a test fixture
 }
 `
 }
@@ -301,11 +310,16 @@ func atoiOr(s string, def int) int {
 // redacted is a document as the engine answers it (config redactSpec): every
 // secret replaced by a valueFrom placeholder, so a secret is never read back.
 func redacted(d client.Document) client.Document {
-	b, _ := json.Marshal(d)
+	b, err := json.Marshal(d)
+	if err != nil {
+		panic(err)
+	}
 	var out client.Document
 	dec := json.NewDecoder(strings.NewReader(string(b)))
 	dec.UseNumber()
-	_ = dec.Decode(&out)
+	if err := dec.Decode(&out); err != nil {
+		panic(err)
+	}
 	for _, k := range allTestKinds() {
 		if k.Kind == d.Kind {
 			redactFields(out.Spec, k.Fields, "VULNESIS_"+strings.ToUpper(k.TypeName))

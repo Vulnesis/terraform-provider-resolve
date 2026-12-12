@@ -3,7 +3,9 @@ package main
 import (
 	"bytes"
 	"fmt"
+	"io/fs"
 	"os"
+	"path"
 	"path/filepath"
 
 	"gopkg.in/yaml.v3"
@@ -128,7 +130,8 @@ func referenceYAML(k *kindOut, minimal []byte) ([]byte, error) {
 
 // writeReference writes one kind's reference.tf.
 func writeReference(out, src string, k *kindOut) error {
-	minimal, err := os.ReadFile(filepath.Join(src, k.Kind, "minimal.yaml"))
+	// fs.ReadFile on os.DirFS refuses a path that leaves src.
+	minimal, err := fs.ReadFile(os.DirFS(src), path.Join(k.Kind, "minimal.yaml"))
 	if err != nil {
 		return fmt.Errorf("%s: minimal example: %w", k.Kind, err)
 	}

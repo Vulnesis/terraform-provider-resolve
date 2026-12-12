@@ -598,7 +598,10 @@ func describe(n *node) string {
 		d = strings.TrimSpace(d + " One of " + strings.Join(vals, ", ") + ".")
 	}
 	if n.Default != nil {
-		b, _ := json.Marshal(n.Default)
+		b, err := json.Marshal(n.Default)
+		if err != nil {
+			b = []byte(fmt.Sprint(n.Default))
+		}
 		d = strings.TrimSpace(d + " Schema default: `" + strings.Trim(string(b), `"`) + "`.")
 	}
 	return d

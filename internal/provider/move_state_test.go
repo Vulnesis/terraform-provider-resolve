@@ -67,7 +67,7 @@ func TestMovedFromVulnetixType(t *testing.T) {
 	t.Cleanup(func() { legacyProviders = legacyProviders[:len(legacyProviders)-1] })
 	auth := `
   endpoint = "` + srv.URL + `/v1"
-  api_key  = "` + fakeAPIKey + `"
+  api_key  = "` + fakeAPIKey + `" // nosec GOSEC-G101 -- fake credential in a test fixture
   org_id   = "` + fakeOrg + `"
 `
 	body := `{

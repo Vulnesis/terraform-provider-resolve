@@ -154,10 +154,16 @@ func TestGeneratedFilesUpToDate(t *testing.T) {
 		if err := run(append(tc.args, "-out", dir)); err != nil {
 			t.Fatal(err)
 		}
-		fresh, _ := filepath.Glob(filepath.Join(dir, "*.go"))
+		fresh, err := filepath.Glob(filepath.Join(dir, "*.go"))
+		if err != nil {
+			t.Fatal(err)
+		}
 		for _, f := range fresh {
-			want, _ := os.ReadFile(f)
-			got, err := os.ReadFile(filepath.Join("..", "..", "internal", "provider", filepath.Base(f)))
+			want, err := os.ReadFile(f) // nosec GOSEC-G304 -- test reads a checked-in fixture or a file it generated
+			if err != nil {
+				t.Fatal(err)
+			}
+			got, err := os.ReadFile(filepath.Join("..", "..", "internal", "provider", filepath.Base(f))) // nosec GOSEC-G304 -- test reads a checked-in fixture or a file it generated
 			if err != nil {
 				t.Errorf("%s is not checked in: run go generate ./...", filepath.Base(f))
 				continue
@@ -232,7 +238,7 @@ func TestExampleHCL(t *testing.T) {
 		t.Fatal(err)
 	}
 	read := func(name string) string {
-		b, err := os.ReadFile(filepath.Join(out, "vulnesis_widget", name))
+		b, err := os.ReadFile(filepath.Join(out, "vulnesis_widget", name)) // nosec GOSEC-G304 -- test reads a checked-in fixture or a file it generated
 		if err != nil {
 			t.Fatal(err)
 		}
@@ -274,7 +280,9 @@ func TestExampleHCL(t *testing.T) {
 		t.Fatal(err)
 	}
 	for _, v := range exampleVariants {
-		_ = os.WriteFile(filepath.Join(bad, "Widget", v+".yaml"), []byte("kind: Widget\nmetadata: {name: x}\nspec: {nope: 1}\n"), 0o644)
+		if err := os.WriteFile(filepath.Join(bad, "Widget", v+".yaml"), []byte("kind: Widget\nmetadata: {name: x}\nspec: {nope: 1}\n"), 0o644); err != nil {
+			t.Fatal(err)
+		}
 	}
 	if err := writeExamples(t.TempDir(), bad, o); err == nil || !strings.Contains(err.Error(), "spec.nope: no such argument") {
 		t.Errorf("unknown key: %v", err)
@@ -292,9 +300,15 @@ func TestGeneratedExamplesUpToDate(t *testing.T) {
 	list := func(root string) map[string]bool {
 		out := map[string]bool{}
 		for _, pat := range []string{"*/minimal.tf", "*/advanced.tf", "*/reference.tf", "*/reference.yaml", "*/import.sh"} {
-			m, _ := filepath.Glob(filepath.Join(root, pat))
+			m, err := filepath.Glob(filepath.Join(root, pat))
+			if err != nil {
+				t.Fatal(err)
+			}
 			for _, f := range m {
-				rel, _ := filepath.Rel(root, f)
+				rel, err := filepath.Rel(root, f)
+				if err != nil {
+					t.Fatal(err)
+				}
 				out[rel] = true
 			}
 		}
@@ -305,8 +319,11 @@ func TestGeneratedExamplesUpToDate(t *testing.T) {
 		t.Fatal("the generator wrote no examples")
 	}
 	for f := range fresh {
-		want, _ := os.ReadFile(filepath.Join(ex, f))
-		got, err := os.ReadFile(filepath.Join(checked, f))
+		want, err := os.ReadFile(filepath.Join(ex, f)) // nosec GOSEC-G304 -- test reads a checked-in fixture or a file it generated
+		if err != nil {
+			t.Fatal(err)
+		}
+		got, err := os.ReadFile(filepath.Join(checked, f)) // nosec GOSEC-G304 -- test reads a checked-in fixture or a file it generated
 		if err != nil {
 			t.Errorf("examples/resources/%s is not checked in: run go generate ./...", f)
 			continue
@@ -411,7 +428,7 @@ func TestReferenceDocumentsValid(t *testing.T) {
 		t.Fatalf("no reference.yaml files: %v", err)
 	}
 	for _, m := range matches {
-		f, err := os.Open(m)
+		f, err := os.Open(m) // nosec GOSEC-G304 -- test reads a checked-in fixture or a file it generated
 		if err != nil {
 			t.Fatal(err)
 		}

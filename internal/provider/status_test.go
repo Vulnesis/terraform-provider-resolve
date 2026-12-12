@@ -163,7 +163,7 @@ func TestMemberIsForbidden(t *testing.T) {
 			return `
 provider "vulnesis" {
   endpoint = "` + url + `/v1"
-  api_key  = "` + fakeMemberKey + `"
+  api_key  = "` + fakeMemberKey + `" // nosec GOSEC-G101 -- fake credential in a test fixture
   org_id   = "` + fakeOrg + `"
 }
 `
@@ -172,7 +172,7 @@ provider "vulnesis" {
 			return `
 provider "vulnesis" {
   endpoint = "` + url + `/v1"
-  token    = "` + fakeMemberToken + `"
+  token    = "` + fakeMemberToken + `" // nosec GOSEC-G101 -- fake credential in a test fixture
 }
 `
 		},

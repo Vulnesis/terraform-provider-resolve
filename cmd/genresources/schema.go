@@ -75,7 +75,9 @@ func (n *node) types() []string {
 		return []string{one}
 	}
 	var many []string
-	_ = json.Unmarshal(n.Type, &many)
+	if err := json.Unmarshal(n.Type, &many); err != nil {
+		return nil
+	}
 	return many
 }
 

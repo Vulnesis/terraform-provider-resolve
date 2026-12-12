@@ -16,13 +16,13 @@ func TestAuthorizationHeader(t *testing.T) {
 		opts Options
 		want string
 	}{
-		"authentik access token": {Options{Token: "eyJhbGciOi.access.token"}, "Bearer eyJhbGciOi.access.token"},
-		"session jwt":            {Options{Token: "eyJhbGciOi.jwt"}, "Bearer eyJhbGciOi.jwt"},
-		"api key":                {Options{APIKey: "abc123", OrgID: "org-1"}, "ApiKey org-1:abc123"},
+		"authentik access token": {Options{Token: "eyJhbGciOi.access.token"}, "Bearer eyJhbGciOi.access.token"}, // nosec GOSEC-G101 -- fake credential in a test fixture
+		"session jwt":            {Options{Token: "eyJhbGciOi.jwt"}, "Bearer eyJhbGciOi.jwt"},                   // nosec GOSEC-G101 -- fake credential in a test fixture
+		"api key":                {Options{APIKey: "abc123", OrgID: "org-1"}, "ApiKey org-1:abc123"},            // nosec GOSEC-G101 -- fake credential in a test fixture
 		// The CLI normalises a key that already carries the org prefix.
-		"api key with org prefix":  {Options{APIKey: "org-1:abc123", OrgID: "org-1"}, "ApiKey org-1:abc123"},
-		"api key with another org": {Options{APIKey: "org-2:abc123", OrgID: "org-1"}, "ApiKey org-1:org-2:abc123"},
-		"api key without org":      {Options{APIKey: "abc123"}, ""},
+		"api key with org prefix":  {Options{APIKey: "org-1:abc123", OrgID: "org-1"}, "ApiKey org-1:abc123"},       // nosec GOSEC-G101 -- fake credential in a test fixture
+		"api key with another org": {Options{APIKey: "org-2:abc123", OrgID: "org-1"}, "ApiKey org-1:org-2:abc123"}, // nosec GOSEC-G101 -- fake credential in a test fixture
+		"api key without org":      {Options{APIKey: "abc123"}, ""},                                                // nosec GOSEC-G101 -- fake credential in a test fixture
 		"org without api key":      {Options{OrgID: "org-1"}, ""},
 		"token wins over api key":  {Options{Token: "t", APIKey: "k", OrgID: "o"}, "Bearer t"},
 		"nothing":                  {Options{}, ""},
@@ -44,8 +44,8 @@ func TestAuthorizationIsSent(t *testing.T) {
 	}))
 	defer srv.Close()
 	for want, o := range map[string]Options{
-		"ApiKey org-1:abc": {APIKey: "abc", OrgID: "org-1"},
-		"Bearer tok":       {Token: "tok"},
+		"ApiKey org-1:abc": {APIKey: "abc", OrgID: "org-1"}, // nosec GOSEC-G101 -- fake credential in a test fixture
+		"Bearer tok":       {Token: "tok"},                  // nosec GOSEC-G101 -- fake credential in a test fixture
 		"":                 {},
 	} {
 		o.Endpoint = srv.URL
@@ -72,7 +72,10 @@ func TestObjectRoundTrip(t *testing.T) {
 	var gotPath, gotBody, gotQuery string
 	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		gotPath, gotQuery = r.URL.EscapedPath(), r.URL.RawQuery
-		b, _ := io.ReadAll(r.Body)
+		b, err := io.ReadAll(r.Body)
+		if err != nil {
+			t.Errorf("read request body: %v", err)
+		}
 		gotBody = string(b)
 		switch r.Method {
 		case http.MethodGet:
@@ -105,7 +108,9 @@ func TestObjectRoundTrip(t *testing.T) {
 		t.Fatal(err)
 	}
 	var body map[string]any
-	_ = json.Unmarshal([]byte(gotBody), &body)
+	if err := json.Unmarshal([]byte(gotBody), &body); err != nil {
+		t.Fatalf("PUT body %s: %v", gotBody, err)
+	}
 	doc := body["document"].(map[string]any)
 	if body["manager"] != "terraform" || doc["apiVersion"] != APIVersion || doc["spec"].(map[string]any)["severity"] != "high" {
 		t.Fatalf("PUT body %s", gotBody)

@@ -20,9 +20,9 @@ import (
 
 // Environment variables the provider reads when an argument is not set.
 const (
-	EnvAPIKey   = "VULNESIS_API_KEY"
+	EnvAPIKey   = "VULNESIS_API_KEY" // nosec GOSEC-G101 -- environment variable name, not a credential
 	EnvOrgID    = "VULNESIS_ORG_ID"
-	EnvToken    = "VULNESIS_API_TOKEN"
+	EnvToken    = "VULNESIS_API_TOKEN" // nosec GOSEC-G101 -- environment variable name, not a credential
 	EnvEndpoint = "VULNESIS_ENDPOINT"
 	EnvBrand    = brand.EnvVar
 )
