@@ -12,3 +12,9 @@ terraform-provider-resolve_*
 
 # go build ./cmd/... writes the generator binary here
 /genresources
+
+# Vulnesis scan output and credentials
+.vulnesis/*
+!.vulnesis/workflow.yaml
+!.vulnesis/license-policy.yaml
+!.vulnesis/memory.yaml
