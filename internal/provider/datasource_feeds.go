@@ -19,7 +19,7 @@ import (
 // are not a config kind yet, so they are created and published in the
 // console. Feeds need a Pro plan or higher.
 
-type feedModel struct {
+type feedModel struct { // nosec VNX-1043 -- Terraform data source model: one tfsdk field per schema attribute of a feed
 	UUID          types.String     `tfsdk:"uuid"`
 	Name          types.String     `tfsdk:"name"`
 	Description   types.String     `tfsdk:"description"`

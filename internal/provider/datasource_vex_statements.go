@@ -29,7 +29,7 @@ type vexStatementsModel struct {
 	Statements      []vexStatementModel `tfsdk:"statements"`
 }
 
-type vexStatementModel struct {
+type vexStatementModel struct { // nosec VNX-1043 -- Terraform data source model: one tfsdk field per schema attribute of a VEX statement
 	UUID              types.String `tfsdk:"uuid"`
 	DocumentUUID      types.String `tfsdk:"document_uuid"`
 	DocumentID        types.String `tfsdk:"document_id"`
