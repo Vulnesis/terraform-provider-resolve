@@ -10,7 +10,7 @@ import (
 )
 
 // node is the subset of JSON Schema 2020-12 the kind schemas use.
-type node struct {
+type node struct { // nosec VNX-1043 -- mirrors the JSON Schema 2020-12 keywords the kind schemas use; one field per keyword
 	Ref         string           `json:"$ref"`
 	Type        json.RawMessage  `json:"type"`
 	Title       string           `json:"title"`
