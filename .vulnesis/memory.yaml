@@ -152,3 +152,36 @@ suppressions:
       created_at: 1797114928
       is_active: true
       origin: cli
+    - uuid: 5cd0009b-b9b2-450b-90ab-2d40e9f547e1
+      rule_id: LICENSE:unknown-license:golang:go.opentelemetry.io/otel/log@1.47.0
+      category: license
+      type: risk_accepted
+      reason: 'Resolved by hand: LICENSE in the module is Apache-2.0 (permissive)'
+      created_at: 1797129793
+      is_active: true
+      origin: cli
+    - uuid: 5d175511-302c-4123-b030-80a411f77bbe
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sast/go@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action; it is not linked into or distributed with the provider
+      created_at: 1797129813
+      is_active: true
+      origin: cli
+    - uuid: d31d1144-b882-4b17-a2f3-d2aa790bc15a
+      rule_id: LICENSE:copyleft-in-production:github-actions:vulnesis/cli/sca/go@v0.2.5
+      category: license
+      type: risk_accepted
+      reason: Vulnesis/cli is our own AGPL CLI, run as a CI action; it is not linked into or distributed with the provider
+      created_at: 1797129813
+      is_active: true
+      origin: cli
+    - uuid: 6a122db2-c0c9-4997-ba66-1d95fc27aba7
+      category: sca
+      type: false_positive
+      reason: 'Not affected: GO-2026-5932 is the unmaintained golang.org/x/crypto/openpgp package, which has no fixed version; go mod why shows the provider does not import it (ProtonMail/go-crypto/openpgp is used instead)'
+      finding_id: GO-2026-5932
+      repository_full_name: Vulnesis/terraform-provider-resolve
+      created_at: 1797130306
+      is_active: true
+      origin: cli
