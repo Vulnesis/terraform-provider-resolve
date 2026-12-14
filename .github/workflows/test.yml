@@ -95,7 +95,7 @@ jobs:
         if: steps.secrets.outputs.ok == 'true' && matrix.tool == 'opentofu'
         run: |
           echo "TF_ACC_TERRAFORM_PATH=$(command -v tofu)" >> "$GITHUB_ENV"
-          echo "TF_ACC_PROVIDER_NAMESPACE=vulnetix" >> "$GITHUB_ENV"
+          echo "TF_ACC_PROVIDER_HOST=registry.opentofu.org" >> "$GITHUB_ENV"
       - name: Acceptance tests (${{ matrix.tool }})
         if: steps.secrets.outputs.ok == 'true'
         env:
