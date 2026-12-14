@@ -149,7 +149,7 @@ func checkCredentials(apiKey, orgID, token string) diag.Diagnostics {
 	var d diag.Diagnostics
 	switch {
 	case apiKey != "" && token != "":
-		d.AddError("Two Vulnetix credentials",
+		d.AddError("Two Vulnesis credentials",
 			"Both an ApiKey (api_key / "+EnvAPIKey+") and a bearer token (token / "+EnvToken+") are set. "+
 				"Configure one: api_key with org_id, or token.")
 	case apiKey != "" && orgID == "":
@@ -159,7 +159,7 @@ func checkCredentials(apiKey, orgID, token string) diag.Diagnostics {
 		d.AddError("org_id needs api_key",
 			"org_id is set without an api_key. Set api_key or "+EnvAPIKey+", or use token or "+EnvToken+" instead.")
 	case apiKey == "" && token == "":
-		d.AddWarning("No Vulnetix credentials",
+		d.AddWarning("No Vulnesis credentials",
 			"Set api_key and org_id ("+EnvAPIKey+" and "+EnvOrgID+"), or token ("+EnvToken+"). "+
 				"Every request will be refused without one. The principal must be an owner or admin; "+
 				"an admin or owner service account's ApiKey is the recommended automation credential.")
