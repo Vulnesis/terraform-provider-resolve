@@ -422,7 +422,7 @@ func TestCredentialConflicts(t *testing.T) {
 	for name, tc := range map[string]struct{ creds, want string }{
 		"both": {`api_key = "k"
   org_id  = "o"
-  token   = "t"`, `Two Vulnetix credentials`},
+  token   = "t"`, `Two Vulnesis credentials`},
 		"key without org": {`api_key = "k"`, `api_key needs org_id`},
 		"org without key": {`org_id = "o"`, `org_id needs api_key`},
 	} {
