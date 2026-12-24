@@ -41,7 +41,7 @@ A bearer token instead of the ApiKey:
 
 ## Brand
 
-The provider speaks for Vulnesis (vulnes.is) by default: the default `endpoint` is `https://www.vulnes.is/api/site/v1`. Set `brand = "vulnetix"`, or `VULNESIS_BRAND=vulnetix`, to speak for Vulnetix (vulnetix.com) instead: the default `endpoint` becomes `https://www.vulnetix.com/api/site/v1`. Under Vulnesis a vulnetix.com host maps onto vulnes.is with its subdomain labels joined by hyphens (`www.vulnetix.com` is `www.vulnes.is`, `api.vdb.vulnetix.com` is `api-vdb.vulnes.is`). An explicit `endpoint` or `VULNESIS_ENDPOINT` always wins.
+The default `endpoint` is `https://www.vulnes.is/api/site/v1`. An `endpoint` or `VULNESIS_ENDPOINT` on vulnetix.com is used as its vulnes.is address, with a warning; one on vulnetix.app is refused. The `brand` argument has no effect.
 
 The provider reads only `VULNESIS_*` environment variables. Variables that start `VULNETIX_` are ignored without a message.
 

@@ -1,18 +1,7 @@
-// Package brand selects which brand the provider speaks for: Vulnesis
-// (vulnes.is, the default) or Vulnetix (vulnetix.com). It is adapted from the
-// Vulnetix CLI's pkg/brand.
-//
-// The brand is chosen by the provider's brand argument or, when that is not
-// set, by the VULNESIS_BRAND environment variable: "vulnetix" or "vulnesis", in any case. Anything else in the
-// environment, or nothing, is Vulnesis: the vulnetix.com hosts are retired,
-// so a configuration speaks for Vulnetix only when the user opts in. Unlike
-// the CLI there is no process-wide brand: each provider configuration
-// resolves its own, so two aliased provider blocks can speak for different
-// brands.
-//
-// Code that builds or shows a vulnetix.com endpoint or link passes it through
-// Brand.URL (or Brand.Host for a bare hostname). Under Vulnetix both are the
-// identity. Under Vulnesis a vulnetix.com host maps onto vulnes.is:
+// Package brand knows the project's hosts, which are on vulnes.is. It is adapted
+// from the CLI's pkg/brand. An endpoint from before the domain changed can still
+// be in a configuration or an environment variable; URL (or Host for a bare
+// hostname) maps it to its present host:
 //
 //	vulnetix.com          -> vulnes.is
 //	www.vulnetix.com      -> www.vulnes.is
@@ -22,74 +11,18 @@
 package brand
 
 import (
-	"os"
-	"regexp"
 	"strings"
 )
-
-// Brand is one of the brands the provider can speak for.
-type Brand int
-
-const (
-	// Vulnetix is vulnetix.com, selected by "vulnetix".
-	Vulnetix Brand = iota
-	// Vulnesis is vulnes.is, the default.
-	Vulnesis
-)
-
-// EnvVar selects the brand.
-const EnvVar = "VULNESIS_BRAND"
 
 const (
 	vulnetixDomain = "vulnetix.com"
 	vulnesisDomain = "vulnes.is"
 )
 
-// Parse reads a brand name, case-insensitively and ignoring surrounding space.
-// ok is false for anything that is not a brand, and b is then Vulnesis, the
-// default.
-func Parse(s string) (b Brand, ok bool) {
-	switch strings.ToLower(strings.TrimSpace(s)) {
-	case "vulnetix":
-		return Vulnetix, true
-	case "vulnesis":
-		return Vulnesis, true
-	}
-	return Vulnesis, false
-}
-
-// FromEnv is the brand the environment selects, read now. It is what a
-// provider configuration without a brand argument speaks for.
-func FromEnv() Brand {
-	b, _ := Parse(os.Getenv(EnvVar))
-	return b
-}
-
-// Name is the display name: "Vulnetix" or "Vulnesis".
-func (b Brand) Name() string {
-	if b == Vulnesis {
-		return "Vulnesis"
-	}
-	return "Vulnetix"
-}
-
-// String is the lower-case name VULNESIS_BRAND takes.
-func (b Brand) String() string {
-	return strings.ToLower(b.Name())
-}
-
-// Domain is the brand's apex domain.
-func (b Brand) Domain() string {
-	if b == Vulnesis {
-		return vulnesisDomain
-	}
-	return vulnetixDomain
-}
-
-// Host maps a hostname, optionally with a port, for b. Under Vulnetix, and for
-// any host that is not vulnetix.com or below it, h is returned unchanged.
-func (b Brand) Host(h string) string {
-	if b != Vulnesis || h == "" {
+// Host maps a hostname, optionally with a port. Any host that is not
+// vulnetix.com or below it is returned unchanged.
+func Host(h string) string {
+	if h == "" {
 		return h
 	}
 	if strings.ContainsAny(h, "[]") || strings.Count(h, ":") > 1 {
@@ -117,14 +50,11 @@ func (b Brand) Host(h string) string {
 	return h
 }
 
-// URL maps the host of an absolute (or scheme-relative) URL for b. Scheme,
+// URL maps the host of an absolute (or scheme-relative) URL. Scheme,
 // userinfo, port, path, query and fragment are kept byte for byte; only the
 // host changes, and only when it is vulnetix.com or below it. Anything that is
 // not such a URL is returned unchanged.
-func (b Brand) URL(raw string) string {
-	if b != Vulnesis {
-		return raw
-	}
+func URL(raw string) string {
 	start := authorityStart(raw)
 	if start < 0 {
 		return raw
@@ -142,7 +72,7 @@ func (b Brand) URL(raw string) string {
 	if !validHostPort(hostport) {
 		return raw
 	}
-	mapped := b.Host(hostport)
+	mapped := Host(hostport)
 	if mapped == hostport {
 		return raw
 	}
@@ -195,17 +125,4 @@ func validHostPort(hp string) bool {
 		}
 	}
 	return true
-}
-
-// urlInText finds http(s) URLs in prose: the scheme and the authority are
-// enough, since only the host is rewritten.
-var urlInText = regexp.MustCompile(`(?i)\bhttps?://[^\s/?#"'<>(),;\x60]+`)
-
-// Text maps the host of every http(s) URL in s for b. Bare hostnames and
-// non-URL identifiers (urn:tei:..., apiVersion vulnetix.com/v1) are untouched.
-func (b Brand) Text(s string) string {
-	if b != Vulnesis {
-		return s
-	}
-	return urlInText.ReplaceAllStringFunc(s, b.URL)
 }

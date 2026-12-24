@@ -25,8 +25,4 @@ provider "vulnesis" {
   # Recorded as the owner of every object this provider applies, so
   # "vulnetix config apply --prune" leaves them alone.
   manager = "terraform"
-
-  # The brand: "vulnesis" (the default) or "vulnetix", which moves the default
-  # endpoint onto vulnetix.com. Defaults to $VULNESIS_BRAND, then "vulnesis".
-  brand = "vulnesis"
 }

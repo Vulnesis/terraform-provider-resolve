@@ -33,7 +33,7 @@ import (
 
 // DefaultEndpoint is the console API every signed-in surface calls. The
 // config routes are mounted flat under its /v1.
-const DefaultEndpoint = "https://www.vulnetix.com/api/site/v1"
+const DefaultEndpoint = "https://www.vulnes.is/api/site/v1"
 
 // DefaultManager is how objects this provider applies are recorded in the
 // server's ownership table, so a GitOps apply with --prune never deletes them.

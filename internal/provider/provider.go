@@ -3,7 +3,9 @@ package provider
 
 import (
 	"context"
+	"net/url"
 	"os"
+	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
@@ -24,7 +26,6 @@ const (
 	EnvOrgID    = "VULNESIS_ORG_ID"
 	EnvToken    = "VULNESIS_API_TOKEN" // nosec GOSEC-G101 -- environment variable name, not a credential
 	EnvEndpoint = "VULNESIS_ENDPOINT"
-	EnvBrand    = brand.EnvVar
 )
 
 // roleNote is appended to every credential argument: what the principal must
@@ -77,15 +78,13 @@ func (p *vulnetixProvider) Schema(_ context.Context, _ provider.SchemaRequest, r
 			"server-side engine as `vulnetix config apply`.",
 		Attributes: map[string]schema.Attribute{
 			"endpoint": schema.StringAttribute{
-				MarkdownDescription: "The Vulnetix API base URL. Defaults to `$" + EnvEndpoint + "`, then `" + brand.Vulnesis.URL(client.DefaultEndpoint) + "` " +
-					"(`" + client.DefaultEndpoint + "` when `brand` is `vulnetix`).",
+				MarkdownDescription: "The Vulnetix API base URL. Defaults to `$" + EnvEndpoint + "`, then `" + client.DefaultEndpoint + "`. " +
+					"A vulnetix.com address is used as its vulnes.is one (`www.vulnetix.com` is `www.vulnes.is`), with a warning.",
 				Optional: true,
 			},
 			"brand": schema.StringAttribute{
-				MarkdownDescription: "The brand the provider speaks for: `vulnesis` (vulnes.is, the default) or `vulnetix` (vulnetix.com). " +
-					"It only changes the default `endpoint`: under `vulnesis` a vulnetix.com host maps onto vulnes.is " +
-					"(`www.vulnetix.com` is `www.vulnes.is`, `api.vdb.vulnetix.com` is `api-vdb.vulnes.is`); an explicit `endpoint` or `$" + EnvEndpoint + "` always wins. " +
-					"Defaults to `$" + EnvBrand + "`, then `vulnesis`; an unrecognised environment value is `vulnesis`.",
+				MarkdownDescription: "`vulnesis` or `vulnetix`. It has no effect: the API is on vulnes.is for both. " +
+					"Accepted so that a configuration that sets it stays valid.",
 				Optional:   true,
 				Validators: []validator.String{stringvalidator.OneOfCaseInsensitive("vulnetix", "vulnesis")},
 			},
@@ -122,7 +121,8 @@ func (p *vulnetixProvider) Configure(ctx context.Context, req provider.Configure
 	if resp.Diagnostics.HasError() {
 		return
 	}
-	endpoint := defaultEndpoint(firstSet(m.Endpoint, os.Getenv(EnvEndpoint)), resolveBrand(m.Brand))
+	endpoint, d := resolveEndpoint(firstSet(m.Endpoint, os.Getenv(EnvEndpoint)))
+	resp.Diagnostics.Append(d...)
 	manager := firstSet(m.Manager, "")
 	apiKey := firstSet(m.APIKey, os.Getenv(EnvAPIKey))
 	orgID := firstSet(m.OrgID, os.Getenv(EnvOrgID))
@@ -167,24 +167,27 @@ func checkCredentials(apiKey, orgID, token string) diag.Diagnostics {
 	return d
 }
 
-// resolveBrand is the brand argument when it is set, else the brand the
-// environment selects (Vulnesis unless VULNESIS_BRAND says
-// vulnetix). The schema validator has already refused any other argument.
-func resolveBrand(v types.String) brand.Brand {
-	if b, ok := brand.Parse(firstSet(v, "")); ok {
-		return b
+// resolveEndpoint is the configured endpoint when there is one, else the default.
+// An endpoint on vulnetix.com, where the API was before, becomes its vulnes.is
+// one. vulnetix.app has no counterpart and is refused, so that no credential is
+// sent to it.
+func resolveEndpoint(configured string) (string, diag.Diagnostics) {
+	var d diag.Diagnostics
+	if configured == "" {
+		return client.DefaultEndpoint, d
 	}
-	return brand.FromEnv()
-}
-
-// defaultEndpoint is the configured endpoint when there is one, else the
-// brand's console API. Under Vulnetix that is client.DefaultEndpoint; under
-// Vulnesis, the default, it maps onto vulnes.is.
-func defaultEndpoint(configured string, b brand.Brand) string {
-	if configured != "" {
-		return configured
+	if u, err := url.Parse(configured); err == nil {
+		if h := strings.ToLower(u.Hostname()); h == "vulnetix.app" || strings.HasSuffix(h, ".vulnetix.app") {
+			d.AddError("The endpoint is not a Vulnesis address",
+				"vulnetix.app is not in use. Remove the endpoint argument or "+EnvEndpoint+" to use "+client.DefaultEndpoint+".")
+			return "", d
+		}
 	}
-	return b.URL(client.DefaultEndpoint)
+	mapped := brand.URL(configured)
+	if mapped != configured {
+		d.AddWarning("The endpoint has moved", "Using "+mapped+". Set the endpoint argument or "+EnvEndpoint+" to it, or remove it to use the default.")
+	}
+	return mapped, d
 }
 
 // firstSet is the argument when it is set, else fallback. An unknown value
