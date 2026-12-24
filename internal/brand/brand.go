@@ -12,12 +12,34 @@ package brand
 
 import (
 	"strings"
+
+	"golang.org/x/net/idna"
 )
 
 const (
 	vulnetixDomain = "vulnetix.com"
 	vulnesisDomain = "vulnes.is"
 )
+
+// formerDomains are the domains of earlier addresses, which are not in use.
+var formerDomains = []string{vulnetixDomain, "vulnetix.app"}
+
+// IsFormer is whether a hostname, without a port, is an earlier domain or below one.
+func IsFormer(hostname string) bool {
+	ascii, err := idna.Lookup.ToASCII(hostname)
+	if err != nil && strings.ContainsFunc(hostname, func(r rune) bool { return r > 127 }) {
+		return true // no name that can be looked up
+	}
+	for _, h := range []string{hostname, ascii} {
+		h = strings.ToLower(strings.TrimRight(h, "."))
+		for _, d := range formerDomains {
+			if h == d || strings.HasSuffix(h, "."+d) {
+				return true
+			}
+		}
+	}
+	return false
+}
 
 // Host maps a hostname, optionally with a port. Any host that is not
 // vulnetix.com or below it is returned unchanged.

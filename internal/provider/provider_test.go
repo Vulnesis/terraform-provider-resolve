@@ -101,6 +101,9 @@ func TestResolveEndpoint(t *testing.T) {
 		"https://www.vulnetix.com/api/site/v1": {want: def, warning: true},
 		"https://WWW.Vulnetix.com/api/site/v1": {want: def, warning: true},
 		"https://api.vulnetix.app/v1":          {fails: true},
+		"https://API.vulnetix.app.:443/v1":     {fails: true},
+		"https://a_b.vulnetix.com/v1":          {fails: true},
+		"https://www.vulnetix\u3002com/v1":     {fails: true},
 		"https://notvulnetix.app/v1":           {want: "https://notvulnetix.app/v1"},
 	} {
 		got, d := resolveEndpoint(in)

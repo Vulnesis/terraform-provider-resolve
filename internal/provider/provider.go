@@ -5,7 +5,6 @@ import (
 	"context"
 	"net/url"
 	"os"
-	"strings"
 
 	"github.com/hashicorp/terraform-plugin-framework-validators/stringvalidator"
 	"github.com/hashicorp/terraform-plugin-framework/datasource"
@@ -169,21 +168,20 @@ func checkCredentials(apiKey, orgID, token string) diag.Diagnostics {
 
 // resolveEndpoint is the configured endpoint when there is one, else the default.
 // An endpoint on vulnetix.com, where the API was before, becomes its vulnes.is
-// one. vulnetix.app has no counterpart and is refused, so that no credential is
-// sent to it.
+// one. An earlier address without a counterpart is refused.
 func resolveEndpoint(configured string) (string, diag.Diagnostics) {
 	var d diag.Diagnostics
 	if configured == "" {
 		return client.DefaultEndpoint, d
 	}
-	if u, err := url.Parse(configured); err == nil {
-		if h := strings.ToLower(u.Hostname()); h == "vulnetix.app" || strings.HasSuffix(h, ".vulnetix.app") {
+	mapped := brand.URL(configured)
+	if u, err := url.Parse(mapped); err == nil {
+		if h := u.Hostname(); brand.IsFormer(h) {
 			d.AddError("The endpoint is not a Vulnesis address",
-				"vulnetix.app is not in use. Remove the endpoint argument or "+EnvEndpoint+" to use "+client.DefaultEndpoint+".")
+				h+" is not in use. Remove the endpoint argument or "+EnvEndpoint+" to use "+client.DefaultEndpoint+".")
 			return "", d
 		}
 	}
-	mapped := brand.URL(configured)
 	if mapped != configured {
 		d.AddWarning("The endpoint has moved", "Using "+mapped+". Set the endpoint argument or "+EnvEndpoint+" to it, or remove it to use the default.")
 	}
