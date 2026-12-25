@@ -22,16 +22,11 @@ concurrency:
 
 jobs:
   release:
-    # The large pool: goreleaser builds 14 targets in parallel up to the CPU count,
-    # and on the small runner the build alone took over 26 minutes (v2.0.0 was
-    # cancelled at the old 30-minute limit).
-    runs-on: [self-hosted, vulnesis-cf-large]
-    # The x64 pool is Amazon Linux 2023 with no apt or sudo, and its image has
-    # no gpg or gpgconf, which crazy-max/ghaction-import-gpg needs. Docker is
-    # there, so run the job in a Debian image that carries GnuPG (gpg, gpgconf,
-    # gpg-agent) and unzip (setup-terraform), pinned by the digest of the
-    # multi-arch index. The local podman pool answers the same label, so this
-    # runs on either.
+    # goreleaser builds 14 targets in parallel up to the CPU count.
+    runs-on: ubuntu-latest
+    # Run the job in a Debian image that carries GnuPG (gpg, gpgconf, gpg-agent,
+    # which crazy-max/ghaction-import-gpg needs) and unzip (setup-terraform),
+    # pinned by the digest of the multi-arch index.
     container:
       image: buildpack-deps:bookworm@sha256:db73e309a26ddb362c11c0ee35b3d957c3a8fd2ef6a9d6c2cc76438fae2c0988
     timeout-minutes: 75
