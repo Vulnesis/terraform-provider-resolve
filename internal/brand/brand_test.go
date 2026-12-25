@@ -2,7 +2,7 @@ package brand
 
 import "testing"
 
-func TestHostVulnesis(t *testing.T) {
+func TestHost(t *testing.T) {
 	cases := []struct{ in, want string }{
 		{"vulnetix.com", "vulnes.is"},
 		{"www.vulnetix.com", "www.vulnes.is"},
@@ -32,13 +32,13 @@ func TestHostVulnesis(t *testing.T) {
 		{"::1", "::1"},
 	}
 	for _, c := range cases {
-		if got := Vulnesis.Host(c.in); got != c.want {
-			t.Errorf("Vulnesis.Host(%q) = %q, want %q", c.in, got, c.want)
+		if got := Host(c.in); got != c.want {
+			t.Errorf("Host(%q) = %q, want %q", c.in, got, c.want)
 		}
 	}
 }
 
-func TestURLVulnesis(t *testing.T) {
+func TestURL(t *testing.T) {
 	cases := []struct{ in, want string }{
 		{"https://vulnetix.com", "https://vulnes.is"},
 		{"https://vulnetix.com/", "https://vulnes.is/"},
@@ -79,121 +79,8 @@ func TestURLVulnesis(t *testing.T) {
 		{"not a url", "not a url"},
 	}
 	for _, c := range cases {
-		if got := Vulnesis.URL(c.in); got != c.want {
-			t.Errorf("Vulnesis.URL(%q) = %q, want %q", c.in, got, c.want)
+		if got := URL(c.in); got != c.want {
+			t.Errorf("URL(%q) = %q, want %q", c.in, got, c.want)
 		}
-	}
-}
-
-func TestVulnetixIsIdentity(t *testing.T) {
-	for _, s := range []string{
-		"https://api.vdb.vulnetix.com/v1",
-		"https://www.vulnetix.com",
-		"vulnetix.com",
-		"packages.vulnetix.com",
-		"Docs: https://docs.vulnetix.com/cli/",
-		"",
-		"%%%",
-	} {
-		if got := Vulnetix.URL(s); got != s {
-			t.Errorf("Vulnetix.URL(%q) = %q", s, got)
-		}
-		if got := Vulnetix.Host(s); got != s {
-			t.Errorf("Vulnetix.Host(%q) = %q", s, got)
-		}
-		if got := Vulnetix.Text(s); got != s {
-			t.Errorf("Vulnetix.Text(%q) = %q", s, got)
-		}
-	}
-}
-
-func TestTextVulnesis(t *testing.T) {
-	cases := []struct{ in, want string }{
-		{"Docs: https://docs.vulnetix.com/cli/", "Docs: https://docs.vulnes.is/cli/"},
-		{
-			"see https://www.vulnetix.com/pricing, or https://api.vdb.vulnetix.com/v1.",
-			"see https://www.vulnes.is/pricing, or https://api-vdb.vulnes.is/v1.",
-		},
-		{"(https://guardrails.vulnetix.com)", "(https://guardrails.vulnes.is)"},
-		{"at https://vulnetix.com.", "at https://vulnes.is."},
-		{"`https://cli.vulnetix.com/install.sh`", "`https://cli.vulnes.is/install.sh`"},
-		{"machine packages.vulnetix.com", "machine packages.vulnetix.com"},
-		{"apiVersion vulnetix.com/v1", "apiVersion vulnetix.com/v1"},
-		{"urn:tei:purl:vulnetix.com:pkg:npm/lodash@4.17.20", "urn:tei:purl:vulnetix.com:pkg:npm/lodash@4.17.20"},
-		{"https://example.com and https://www.vulnetix.com", "https://example.com and https://www.vulnes.is"},
-	}
-	for _, c := range cases {
-		if got := Vulnesis.Text(c.in); got != c.want {
-			t.Errorf("Vulnesis.Text(%q) = %q, want %q", c.in, got, c.want)
-		}
-	}
-}
-
-func TestParse(t *testing.T) {
-	cases := []struct {
-		in   string
-		want Brand
-		ok   bool
-	}{
-		{"vulnetix", Vulnetix, true},
-		{"VULNETIX", Vulnetix, true},
-		{"vulnesis", Vulnesis, true},
-		{"Vulnesis", Vulnesis, true},
-		{"  vulnesis\n", Vulnesis, true},
-		{"", Vulnesis, false},
-		{"vulnes.is", Vulnesis, false},
-		{"acme", Vulnesis, false},
-	}
-	for _, c := range cases {
-		got, ok := Parse(c.in)
-		if got != c.want || ok != c.ok {
-			t.Errorf("Parse(%q) = %v, %v; want %v, %v", c.in, got, ok, c.want, c.ok)
-		}
-	}
-}
-
-func TestNameStringDomain(t *testing.T) {
-	if Vulnetix.Name() != "Vulnetix" || Vulnesis.Name() != "Vulnesis" {
-		t.Fatalf("names: %q %q", Vulnetix.Name(), Vulnesis.Name())
-	}
-	if Vulnetix.String() != "vulnetix" || Vulnesis.String() != "vulnesis" {
-		t.Fatalf("strings: %q %q", Vulnetix.String(), Vulnesis.String())
-	}
-	if Vulnetix.Domain() != "vulnetix.com" || Vulnesis.Domain() != "vulnes.is" {
-		t.Fatalf("domains: %q %q", Vulnetix.Domain(), Vulnesis.Domain())
-	}
-	if Brand(42).Name() != "Vulnetix" {
-		t.Fatalf("unknown brand must display as Vulnetix")
-	}
-}
-
-func TestFromEnv(t *testing.T) {
-	const def = "https://www.vulnetix.com/api/site/v1"
-	cases := []struct {
-		name           string
-		brand, retired string
-		want           Brand
-		wantURL        string
-	}{
-		{"unset is vulnesis", "", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
-		{"explicit vulnetix", "vulnetix", "", Vulnetix, def},
-		{"vulnesis", "vulnesis", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
-		{"case-insensitive", "VulNeSiS", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
-		{"garbage is vulnesis", "acme-corp", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
-		{"blank is vulnesis", "  ", "", Vulnesis, "https://www.vulnes.is/api/site/v1"},
-		{"the retired name is ignored", "", "vulnetix", Vulnesis, "https://www.vulnes.is/api/site/v1"},
-	}
-	for _, c := range cases {
-		t.Run(c.name, func(t *testing.T) {
-			t.Setenv(EnvVar, c.brand)
-			t.Setenv("VULNETIX_BRAND", c.retired)
-			b := FromEnv()
-			if b != c.want {
-				t.Fatalf("FromEnv() = %v, want %v", b, c.want)
-			}
-			if got := b.URL(def); got != c.wantURL {
-				t.Fatalf("URL = %q, want %q", got, c.wantURL)
-			}
-		})
 	}
 }

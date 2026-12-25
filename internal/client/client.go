@@ -29,11 +29,13 @@ import (
 	"net/url"
 	"strings"
 	"time"
+
+	"github.com/vulnesis/terraform-provider-resolve/internal/brand"
 )
 
 // DefaultEndpoint is the console API every signed-in surface calls. The
 // config routes are mounted flat under its /v1.
-const DefaultEndpoint = "https://www.vulnetix.com/api/site/v1"
+const DefaultEndpoint = "https://www.vulnes.is/api/site/v1"
 
 // DefaultManager is how objects this provider applies are recorded in the
 // server's ownership table, so a GitOps apply with --prune never deletes them.
@@ -240,6 +242,9 @@ func (c *Client) request(ctx context.Context, method, path string, query url.Val
 	req, err := http.NewRequestWithContext(ctx, method, u, rd)
 	if err != nil {
 		return nil, err
+	}
+	if h := req.URL.Hostname(); brand.IsFormer(h) {
+		return nil, fmt.Errorf("%s is an earlier address that is not in use: use %s", h, DefaultEndpoint)
 	}
 	req.Header.Set("Accept", accept)
 	if body != nil {

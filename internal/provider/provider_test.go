@@ -10,9 +10,6 @@ import (
 	"github.com/hashicorp/terraform-plugin-framework/provider"
 	"github.com/hashicorp/terraform-plugin-framework/provider/schema"
 	"github.com/hashicorp/terraform-plugin-framework/resource"
-	"github.com/hashicorp/terraform-plugin-framework/types"
-
-	"github.com/vulnesis/terraform-provider-resolve/internal/client"
 )
 
 // The provider offers exactly the kinds the engine applies: an unserved
@@ -90,36 +87,29 @@ func TestCheckCredentials(t *testing.T) {
 	}
 }
 
-// The brand only moves the default endpoint: Vulnesis (the default) maps
-// client.DefaultEndpoint onto vulnes.is, Vulnetix keeps it, and an explicit
-// endpoint (argument or VULNESIS_ENDPOINT) always wins.
-func TestBrandEndpoint(t *testing.T) {
-	for name, tc := range map[string]struct {
-		arg               types.String
-		envBrand, retired string
-		configured        string
-		want              string
+// The endpoint is on vulnes.is unless the configuration names another host. A
+// former address is mapped with a warning, or refused.
+func TestResolveEndpoint(t *testing.T) {
+	const def = "https://www.vulnes.is/api/site/v1"
+	for in, tc := range map[string]struct {
+		want           string
+		warning, fails bool
 	}{
-		"default":                       {arg: types.StringNull(), want: "https://www.vulnes.is/api/site/v1"},
-		"argument vulnetix":             {arg: types.StringValue("vulnetix"), want: client.DefaultEndpoint},
-		"argument vulnesis":             {arg: types.StringValue("vulnesis"), want: "https://www.vulnes.is/api/site/v1"},
-		"argument any case":             {arg: types.StringValue("Vulnesis"), want: "https://www.vulnes.is/api/site/v1"},
-		"env vulnesis":                  {arg: types.StringNull(), envBrand: "vulnesis", want: "https://www.vulnes.is/api/site/v1"},
-		"retired env is ignored":        {arg: types.StringNull(), retired: "vulnetix", want: "https://www.vulnes.is/api/site/v1"},
-		"env vulnetix":                  {arg: types.StringNull(), envBrand: "vulnetix", want: client.DefaultEndpoint},
-		"env garbage":                   {arg: types.StringNull(), envBrand: "acme", want: "https://www.vulnes.is/api/site/v1"},
-		"argument wins over env":        {arg: types.StringValue("vulnetix"), envBrand: "vulnesis", want: client.DefaultEndpoint},
-		"unknown argument falls to env": {arg: types.StringUnknown(), envBrand: "vulnesis", want: "https://www.vulnes.is/api/site/v1"},
-		"explicit endpoint wins":        {arg: types.StringValue("vulnesis"), configured: "https://staging.example/v1", want: "https://staging.example/v1"},
-		"explicit vulnetix endpoint":    {arg: types.StringValue("vulnesis"), configured: client.DefaultEndpoint, want: client.DefaultEndpoint},
+		"":                                     {want: def},
+		def:                                    {want: def},
+		"https://staging.example/v1":           {want: "https://staging.example/v1"},
+		"https://www.vulnetix.com/api/site/v1": {want: def, warning: true},
+		"https://WWW.Vulnetix.com/api/site/v1": {want: def, warning: true},
+		"https://api.vulnetix.app/v1":          {fails: true},
+		"https://API.vulnetix.app.:443/v1":     {fails: true},
+		"https://a_b.vulnetix.com/v1":          {fails: true},
+		"https://www.vulnetix\u3002com/v1":     {fails: true},
+		"https://notvulnetix.app/v1":           {want: "https://notvulnetix.app/v1"},
 	} {
-		t.Run(name, func(t *testing.T) {
-			t.Setenv(EnvBrand, tc.envBrand)
-			t.Setenv("VULNETIX_BRAND", tc.retired)
-			if got := defaultEndpoint(tc.configured, resolveBrand(tc.arg)); got != tc.want {
-				t.Errorf("endpoint %q, want %q", got, tc.want)
-			}
-		})
+		got, d := resolveEndpoint(in)
+		if got != tc.want || d.HasError() != tc.fails || (d.WarningsCount() > 0) != tc.warning {
+			t.Errorf("resolveEndpoint(%q) = %q, %v", in, got, d)
+		}
 	}
 }
 

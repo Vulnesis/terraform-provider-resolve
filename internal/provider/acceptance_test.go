@@ -18,7 +18,7 @@ import (
 // its kind's examples (examples/resources/vulnesis_<kind>), including
 // singletons such as the QualityGate. Point them at a test tenant only.
 //
-//	TF_ACC=1 VULNESIS_ENDPOINT=https://www.vulnetix.com/api/site/v1 \
+//	TF_ACC=1 VULNESIS_ENDPOINT=https://www.vulnes.is/api/site/v1 \
 //	VULNESIS_API_KEY=... VULNESIS_ORG_ID=... go test ./internal/provider -run TestAcc
 //
 // or, with a bearer token (an Authentik access token) instead of the ApiKey,

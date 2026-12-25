@@ -42,9 +42,9 @@ The registry address is `vulnesis/resolve` (namespace `vulnetix`, type `resolve`
 | `api_key`  | `VULNESIS_API_KEY`      | none                                   | The organisation ApiKey, sent as `Authorization: ApiKey <org_id>:<api_key>`. Needs `org_id`. Sensitive. |
 | `org_id`   | `VULNESIS_ORG_ID`       | none                                   | The organisation UUID the ApiKey belongs to. |
 | `token`    | `VULNESIS_API_TOKEN`    | none                                   | A bearer token, sent as `Authorization: Bearer`: an Authentik OAuth2 access token or a session JWT. Sensitive. |
-| `endpoint` | `VULNESIS_ENDPOINT`     | `https://www.vulnes.is/api/site/v1` | The console API. Config routes are under `/config/...`. Under `brand = "vulnesis"` the default is `https://www.vulnes.is/api/site/v1`. |
+| `endpoint` | `VULNESIS_ENDPOINT`     | `https://www.vulnes.is/api/site/v1` | The console API. Config routes are under `/config/...`. A vulnetix.com address is used as its vulnes.is one, with a warning. |
 | `manager`  | none                    | `terraform`                            | Recorded as the owner of each object, so `vulnetix config apply --prune` leaves Terraform's objects alone. |
-| `brand`    | `VULNESIS_BRAND`        | `vulnesis`                             | `vulnesis` (vulnes.is) or `vulnetix` (vulnetix.com). Only changes the default `endpoint`; an explicit `endpoint` or `VULNESIS_ENDPOINT` always wins. An unrecognised environment value is `vulnesis`. |
+| `brand`    |                         |                                        | `vulnesis` or `vulnetix`. No effect; accepted so that a configuration that sets it stays valid. |
 
 These are the credentials the Vulnesis CLI and API already accept. Configure either `api_key` with `org_id`, or `token`; both together is an error, and neither is a warning (every request is refused).
 
