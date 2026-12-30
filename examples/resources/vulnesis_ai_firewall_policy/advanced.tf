@@ -40,6 +40,7 @@ resource "vulnesis_ai_firewall_policy" "default" {
     },
     {
       action    = "redact"
+      direction = "both"
       name      = "redact-pii"
       priority  = 20
       rule_type = "pii_redact"

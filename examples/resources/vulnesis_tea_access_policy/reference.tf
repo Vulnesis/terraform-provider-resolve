@@ -5,5 +5,5 @@
 resource "vulnesis_tea_access_policy" "acme_payments" {
   name       = "acme-payments"
   product    = "acme-payments"
-  visibility = "private"
+  visibility = "internal"
 }

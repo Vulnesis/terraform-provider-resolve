@@ -71,6 +71,12 @@ Every resource has a minimal example (only the required arguments) and an advanc
 
 | Resource | Kind | Examples | Docs |
 |----------|------|----------|------|
+| `vulnesis_access_app` | AccessApp | [minimal](examples/resources/vulnesis_access_app/minimal.tf), [advanced](examples/resources/vulnesis_access_app/advanced.tf) | [docs](docs/resources/access_app.md) |
+| `vulnesis_access_auth_method` | AccessAuthMethod | [minimal](examples/resources/vulnesis_access_auth_method/minimal.tf), [advanced](examples/resources/vulnesis_access_auth_method/advanced.tf) | [docs](docs/resources/access_auth_method.md) |
+| `vulnesis_access_identity` | AccessIdentity | [minimal](examples/resources/vulnesis_access_identity/minimal.tf), [advanced](examples/resources/vulnesis_access_identity/advanced.tf) | [docs](docs/resources/access_identity.md) |
+| `vulnesis_access_list` | AccessList | [minimal](examples/resources/vulnesis_access_list/minimal.tf), [advanced](examples/resources/vulnesis_access_list/advanced.tf) | [docs](docs/resources/access_list.md) |
+| `vulnesis_access_provider` | AccessProvider | [minimal](examples/resources/vulnesis_access_provider/minimal.tf), [advanced](examples/resources/vulnesis_access_provider/advanced.tf) | [docs](docs/resources/access_provider.md) |
+| `vulnesis_access_rule` | AccessRule | [minimal](examples/resources/vulnesis_access_rule/minimal.tf), [advanced](examples/resources/vulnesis_access_rule/advanced.tf) | [docs](docs/resources/access_rule.md) |
 | `vulnesis_agent_profile` | AgentProfile | [minimal](examples/resources/vulnesis_agent_profile/minimal.tf), [advanced](examples/resources/vulnesis_agent_profile/advanced.tf) | [docs](docs/resources/agent_profile.md) |
 | `vulnesis_ai_firewall_policy` | AiFirewallPolicy, one per tenant | [minimal](examples/resources/vulnesis_ai_firewall_policy/minimal.tf), [advanced](examples/resources/vulnesis_ai_firewall_policy/advanced.tf) | [docs](docs/resources/ai_firewall_policy.md) |
 | `vulnesis_ai_governance_list` | AiGovernanceList | [minimal](examples/resources/vulnesis_ai_governance_list/minimal.tf), [advanced](examples/resources/vulnesis_ai_governance_list/advanced.tf) | [docs](docs/resources/ai_governance_list.md) |

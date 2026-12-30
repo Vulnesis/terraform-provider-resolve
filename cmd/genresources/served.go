@@ -13,6 +13,12 @@ package main
 // Validate-only kinds (x-vulnetix.validateOnly) are registered with the
 // engine too, but get no resource at all: the server stores nothing for them.
 var served = map[string]bool{
+	"AccessApp":             true,
+	"AccessAuthMethod":      true,
+	"AccessIdentity":        true,
+	"AccessList":            true,
+	"AccessProvider":        true,
+	"AccessRule":            true,
 	"AgentProfile":          true,
 	"AiFirewallPolicy":      true,
 	"AiGovernanceList":      true,

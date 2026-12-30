@@ -106,6 +106,12 @@ The provider reads only `VULNESIS_*` environment variables. Variables that start
 
 | Resource | Kind |
 |----------|------|
+| [`vulnesis_access_app`](resources/access_app) | AccessApp |
+| [`vulnesis_access_auth_method`](resources/access_auth_method) | AccessAuthMethod |
+| [`vulnesis_access_identity`](resources/access_identity) | AccessIdentity |
+| [`vulnesis_access_list`](resources/access_list) | AccessList |
+| [`vulnesis_access_provider`](resources/access_provider) | AccessProvider |
+| [`vulnesis_access_rule`](resources/access_rule) | AccessRule |
 | [`vulnesis_agent_profile`](resources/agent_profile) | AgentProfile |
 | [`vulnesis_ai_firewall_policy`](resources/ai_firewall_policy) | AiFirewallPolicy, one per tenant |
 | [`vulnesis_ai_governance_list`](resources/ai_governance_list) | AiGovernanceList |

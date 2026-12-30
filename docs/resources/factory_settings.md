@@ -414,13 +414,15 @@ resource "vulnesis_factory_settings" "default" {
     rotate_days = "180"
   }
   systemone = {
-    below_threshold = "escalate_human"
-    fallback        = "jev"
-    min_confidence  = 0.85
-    model           = "clef-flash"
-    on_abstain      = "escalate_human"
-    override        = true
-    retention       = "full_400d"
+    below_threshold         = "escalate_human"
+    fallback                = "jev"
+    fallback_provider_model = ""
+    min_confidence          = 0.85
+    model                   = "clef-flash"
+    on_abstain              = "escalate_human"
+    override                = true
+    provider_model          = ""
+    retention               = "full_400d"
   }
   tea = {
     publish = "on_release_tag"
@@ -812,13 +814,15 @@ resource "vulnesis_factory_settings" "default" {
     rotate_days = "365"
   }
   systemone = {
-    below_threshold = "escalate_human"
-    fallback        = "jev"
-    min_confidence  = 0.8
-    model           = "clef-flash"
-    on_abstain      = "escalate_human"
-    override        = true
-    retention       = "full_400d"
+    below_threshold         = "escalate_human"
+    fallback                = "jev"
+    fallback_provider_model = ""
+    min_confidence          = 0.8
+    model                   = "clef-flash"
+    on_abstain              = "escalate_human"
+    override                = true
+    provider_model          = ""
+    retention               = "full_400d"
   }
   tea = {
     publish = "on_release_tag"
@@ -1772,10 +1776,12 @@ Optional:
 
 - `below_threshold` (String) What happens to a decision scored below systemone.min_confidence. One of `escalate_human`, `route_to_fallback_model`, `take_safest_outcome`, `end_run`. Schema default: `escalate_human`.
 - `fallback` (String) The model a decision is routed to under route_to_fallback_model. One of `jev`, `pix-fast`, `none`. Schema default: `jev`.
+- `fallback_provider_model` (String) The same for systemone.fallback: which decision model of OpenRouter answers when the fallback is the organisation's own OpenRouter key. Empty otherwise. Schema default: ``.
 - `min_confidence` (Number) The confidence below which a System One decision is not taken on its own. Schema default: `0.8`.
 - `model` (String) The System One adapter that scores decisions. Confidences are not comparable across adapters, so changing it records systemone.min_confidence against the new adapter. One of `clef-flash`, `clef`, `jev`, `tev1`. Schema default: `clef-flash`.
 - `on_abstain` (String) What happens when System One abstains. One of `escalate_human`, `retry_once_then_escalate`, `end_run`. Schema default: `escalate_human`.
 - `override` (Boolean) Whether a person may override any System One decision. Schema default: `true`.
+- `provider_model` (String) Which decision model of OpenRouter answers, as its id (typesafe/jev-1.16). It applies only while the organisation decides with its own OpenRouter key, and is empty otherwise. Changing it needs systemone.min_confidence set for the new model. Schema default: ``.
 - `retention` (String) How System One decisions are kept: in full for 400 days, as hashes only, or for 30 days. One of `full_400d`, `hash_only`, `days_30`. Schema default: `full_400d`.
 
 
