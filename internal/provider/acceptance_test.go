@@ -127,6 +127,12 @@ func TestAccKinds(t *testing.T) {
 	})
 }
 
+func TestAccAccessApp(t *testing.T)             { testAccKind(t, "AccessApp") }
+func TestAccAccessAuthMethod(t *testing.T)      { testAccKind(t, "AccessAuthMethod") }
+func TestAccAccessIdentity(t *testing.T)        { testAccKind(t, "AccessIdentity") }
+func TestAccAccessList(t *testing.T)            { testAccKind(t, "AccessList") }
+func TestAccAccessProvider(t *testing.T)        { testAccKind(t, "AccessProvider") }
+func TestAccAccessRule(t *testing.T)            { testAccKind(t, "AccessRule") }
 func TestAccAgentProfile(t *testing.T)          { testAccKind(t, "AgentProfile") }
 func TestAccAiFirewallPolicy(t *testing.T)      { testAccKind(t, "AiFirewallPolicy") }
 func TestAccAiGovernanceList(t *testing.T)      { testAccKind(t, "AiGovernanceList") }
