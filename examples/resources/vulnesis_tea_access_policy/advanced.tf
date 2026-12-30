@@ -26,5 +26,12 @@ resource "vulnesis_tea_access_policy" "payments_api" {
 resource "vulnesis_tea_access_policy" "acme_payments_2_4_0" {
   name       = "acme-payments-2-4-0"
   collection = "acme-payments-2-4-0"
-  visibility = "private"
+  visibility = "internal"
+}
+
+resource "vulnesis_tea_access_policy" "acme_payments_2_5_0_rc_1" {
+  name                  = "acme-payments-2-5-0-rc-1"
+  collection            = "acme-payments-2-5-0-rc-1"
+  confirm_authenticated = true
+  visibility            = "private"
 }

@@ -78,6 +78,7 @@ resource "vulnesis_ai_firewall_policy" "default" {
     },
     {
       action    = "redact"
+      direction = "both"
       name      = "redact-pii"
       priority  = 20
       rule_type = "pii_redact"
@@ -192,7 +193,7 @@ resource "vulnesis_ai_firewall_policy" "default" {
 - `annotations` (Map of String) Free key/value notes for people and tools (`metadata.annotations`), such as a ticket link.
 - `baseline` (Attributes) The server's recommended guardrails. Left out, they are added to the desired set; set enabled to false to decline them. (see [below for nested schema](#nestedatt--baseline))
 - `capabilities` (Attributes Map) Capability allow and deny lists, keyed by a name for the list. Each pattern becomes one guardrail, the same rows the guardrails list writes; this is the shorter way to write a list of them. An AiGovernanceList is the same thing as its own object. (see [below for nested schema](#nestedatt--capabilities))
-- `guardrails` (Attributes Set) Rules the gateway applies to each request, reconciled by name, so names must be unique. Content rules match what a request says; capability rules match the tools, MCP servers and skills it offers and the client sending it. (see [below for nested schema](#nestedatt--guardrails))
+- `guardrails` (Attributes Set) Rules the gateway applies to each request, reconciled by name, so names must be unique. Content rules match what a request says, and with direction also what the model answers; capability rules match the tools, MCP servers and skills it offers and the client sending it. (see [below for nested schema](#nestedatt--guardrails))
 - `hold_policy` (Attributes) Hold for review: what the gateway does with a tool, MCP server, skill or client it has not seen before. An approved capability is recorded as reviewed rather than written as an allow rule, which would put its whole family into allowlist mode. (see [below for nested schema](#nestedatt--hold_policy))
 - `labels` (Map of String) Free key/value labels (`metadata.labels`). Stored with the object, never interpreted by the server.
 - `models` (Attributes Set) Model allow and deny entries. Once a provider has any allowed model, its other models are denied. (see [below for nested schema](#nestedatt--models))
@@ -244,6 +245,7 @@ Required:
 Optional:
 
 - `baseline_id` (String) The baseline guardrail this one came from.
+- `direction` (String) What a blocked_pattern or pii_redact rule reads: the request, the model's answer, or both. In an answer it reads the text and the arguments of tool calls, not the model's reasoning. In a streamed answer a match longer than 256 characters can be missed, and a block ends the stream with an error. One of `request`, `answer`, `both`. Schema default: `request`.
 - `enabled` (Boolean) Schema default: `true`.
 - `pattern` (String) What the rule matches. blocked_pattern: an RE2 regex, required (RE2 has no lookahead or lookbehind). pii_redact: an RE2 regex, or empty for the built-in detectors. max_messages: a positive integer, required. delimiter_integrity: none. Capability rules: a name or * glob, required, anchors implied.
 - `priority` (Number) Evaluation order, lowest first.

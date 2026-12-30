@@ -364,13 +364,15 @@ resource "vulnesis_factory_settings" "default" {
     rotate_days = "365"
   }
   systemone = {
-    below_threshold = "escalate_human"
-    fallback        = "jev"
-    min_confidence  = 0.8
-    model           = "clef-flash"
-    on_abstain      = "escalate_human"
-    override        = true
-    retention       = "full_400d"
+    below_threshold         = "escalate_human"
+    fallback                = "jev"
+    fallback_provider_model = ""
+    min_confidence          = 0.8
+    model                   = "clef-flash"
+    on_abstain              = "escalate_human"
+    override                = true
+    provider_model          = ""
+    retention               = "full_400d"
   }
   tea = {
     publish = "on_release_tag"
