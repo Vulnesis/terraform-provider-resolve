@@ -12,3 +12,10 @@ resource "vulnesis_access_list" "attackers" {
   feed = "blocklistde"
   use  = "deny"
 }
+
+resource "vulnesis_access_list" "payroll_from_the_office" {
+  name    = "payroll-from-the-office"
+  apps    = ["payroll"]
+  entries = ["203.0.113.0/24"]
+  use     = "allow"
+}

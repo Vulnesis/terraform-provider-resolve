@@ -18,7 +18,7 @@ Terraform 1.11 or later, or OpenTofu 1.11 or later: the provider uses write-only
 terraform {
   required_providers {
     vulnesis = {
-      source = "vulnesis/resolve"
+      source = "registry.opentofu.org/vulnesis/resolve"
     }
   }
 }

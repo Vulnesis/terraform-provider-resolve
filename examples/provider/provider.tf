@@ -1,7 +1,7 @@
 terraform {
   required_providers {
     vulnesis = {
-      source = "vulnesis/resolve"
+      source = "registry.opentofu.org/vulnesis/resolve"
     }
   }
 }
