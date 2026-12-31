@@ -2,14 +2,17 @@
 page_title: "vulnesis_access_list Resource - vulnesis"
 subcategory: ""
 description: |-
-  A list of addresses or domain names for the Access Broker, written here or kept up to date from a threat intelligence feed. Addresses are compared with where the caller is, domain names with the app's own address and with the site the request says it comes from.
+  A list of addresses or domain names for the Access Broker, written here or kept up to date from a threat intelligence feed. Addresses are compared with where the caller is, domain names with the app's own address and with the site the request says it comes from. Anybody can write that site, so an allow compares addresses only.
+  An object of this kind can reference AccessApp objects. Reference those resources' attributes, or add depends_on, so Terraform applies them first.
   Manages the AccessList config kind through /config/objects/AccessList/{name}. Applies are recorded with the provider's manager, so a GitOps vulnetix config apply --prune leaves this object alone.
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
 # vulnesis_access_list (Resource)
 
-A list of addresses or domain names for the Access Broker, written here or kept up to date from a threat intelligence feed. Addresses are compared with where the caller is, domain names with the app's own address and with the site the request says it comes from.
+A list of addresses or domain names for the Access Broker, written here or kept up to date from a threat intelligence feed. Addresses are compared with where the caller is, domain names with the app's own address and with the site the request says it comes from. Anybody can write that site, so an allow compares addresses only.
+
+An object of this kind can reference `AccessApp` objects. Reference those resources' attributes, or add `depends_on`, so Terraform applies them first.
 
 Manages the `AccessList` config kind through `/config/objects/AccessList/{name}`. Applies are recorded with the provider's `manager`, so a GitOps `vulnetix config apply --prune` leaves this object alone.
 
@@ -50,6 +53,13 @@ resource "vulnesis_access_list" "attackers" {
   feed = "blocklistde"
   use  = "deny"
 }
+
+resource "vulnesis_access_list" "payroll_from_the_office" {
+  name    = "payroll-from-the-office"
+  apps    = ["payroll"]
+  entries = ["203.0.113.0/24"]
+  use     = "allow"
+}
 ```
 
 ### Reference
@@ -74,11 +84,12 @@ resource "vulnesis_access_list" "known_bad" {
 ### Required
 
 - `name` (String) The object's name (`metadata.name`), unique per kind within the tenant. Changing it replaces the object.
-- `use` (String) deny: nobody on it may reach any app. allow: only those on it may. rules: it does nothing by itself, and AccessRules name it. One of `deny`, `allow`, `rules`.
+- `use` (String) deny: nobody on it may reach the apps. allow: only those on it, or on another allow list of the app, may. rules: it does nothing by itself, and AccessRules name it. One of `deny`, `allow`, `rules`.
 
 ### Optional
 
 - `annotations` (Map of String) Free key/value notes for people and tools (`metadata.annotations`), such as a ticket link.
+- `apps` (Set of String) The apps it is for, each the metadata.name of an AccessApp. Left out: every app.
 - `display_name` (String) The name shown in logs and in the console. Left out, metadata.name is shown.
 - `entries` (Set of String) Addresses, networks in CIDR form, or domain names. A domain name covers everything under it.
 - `feed` (String) The id of a feed in the Vulnesis catalogue, or of one of your own feeds. The hosted broker keeps it up to date; a self-hosted broker takes entries only.

@@ -14,7 +14,7 @@ Terraform 1.11 or later, or OpenTofu 1.11 or later (secrets use write-only argum
 terraform {
   required_providers {
     vulnesis = {
-      source = "vulnesis/resolve"
+      source = "registry.opentofu.org/vulnesis/resolve"
     }
   }
 }
@@ -27,7 +27,7 @@ resource "vulnesis_quality_gate" "default" {
 }
 ```
 
-Then `terraform init && terraform apply`, or `tofu init && tofu apply`. OpenTofu resolves the same `vulnesis/resolve` source from its own registry.
+Then `terraform init && terraform apply`, or `tofu init && tofu apply`. The full address is there for Terraform, whose own registry does not serve a release yet. In OpenTofu, `vulnesis/resolve` means the same.
 
 ## Publishing to the registries
 

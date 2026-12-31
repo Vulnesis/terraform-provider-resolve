@@ -9,7 +9,7 @@ require (
 	github.com/hashicorp/terraform-plugin-framework-validators v0.19.0
 	github.com/hashicorp/terraform-plugin-go v0.31.0
 	github.com/hashicorp/terraform-plugin-testing v1.16.0
-	github.com/vulnetix/config-schemas v1.23.0
+	github.com/vulnetix/config-schemas v1.24.0
 	golang.org/x/net v0.64.0
 	gopkg.in/yaml.v3 v3.0.1
 )
