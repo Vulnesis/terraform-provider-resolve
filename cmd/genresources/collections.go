@@ -134,6 +134,8 @@ var collections = map[string]collection{
 var renames = map[string]string{
 	// The resource's own name is metadata.name; the campaign's title, as the
 	// console shows it, is spec.name.
+	// The id of an enrolled host is the host's, not the resource's.
+	"AccessHost.spec.id":             "host_id",
 	"Campaign.spec.name":             "display_name",
 	"FactoryBudget.spec.provider":    "model_providers",
 	"RepositorySettings.spec.labels": "asset_labels",

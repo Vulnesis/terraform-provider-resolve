@@ -73,6 +73,7 @@ Every resource has a minimal example (only the required arguments) and an advanc
 |----------|------|----------|------|
 | `vulnesis_access_app` | AccessApp | [minimal](examples/resources/vulnesis_access_app/minimal.tf), [advanced](examples/resources/vulnesis_access_app/advanced.tf) | [docs](docs/resources/access_app.md) |
 | `vulnesis_access_auth_method` | AccessAuthMethod | [minimal](examples/resources/vulnesis_access_auth_method/minimal.tf), [advanced](examples/resources/vulnesis_access_auth_method/advanced.tf) | [docs](docs/resources/access_auth_method.md) |
+| `vulnesis_access_connection` | AccessConnection | [minimal](examples/resources/vulnesis_access_connection/minimal.tf), [advanced](examples/resources/vulnesis_access_connection/advanced.tf) | [docs](docs/resources/access_connection.md) |
 | `vulnesis_access_identity` | AccessIdentity | [minimal](examples/resources/vulnesis_access_identity/minimal.tf), [advanced](examples/resources/vulnesis_access_identity/advanced.tf) | [docs](docs/resources/access_identity.md) |
 | `vulnesis_access_list` | AccessList | [minimal](examples/resources/vulnesis_access_list/minimal.tf), [advanced](examples/resources/vulnesis_access_list/advanced.tf) | [docs](docs/resources/access_list.md) |
 | `vulnesis_access_provider` | AccessProvider | [minimal](examples/resources/vulnesis_access_provider/minimal.tf), [advanced](examples/resources/vulnesis_access_provider/advanced.tf) | [docs](docs/resources/access_provider.md) |

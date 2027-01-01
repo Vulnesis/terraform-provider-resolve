@@ -153,7 +153,8 @@ func writeReference(out, src string, k *kindOut) error {
 
 // conditional returns the properties of an object schema that a document may
 // not always carry: those that exist only in a oneOf or anyOf branch, and
-// those a not/required (in an if/then/else or allOf) forbids in some case.
+// those a not/required (in an if/then/else or allOf) forbids in some case, and
+// those that require another property.
 func (g *generator) conditional(raw *node) (map[string]bool, error) {
 	out := map[string]bool{}
 	r, _, err := g.set.resolve(raw)
@@ -182,6 +183,13 @@ func (g *generator) conditional(raw *node) (map[string]bool, error) {
 			}
 			for k := range nn.Properties {
 				out[k] = true
+			}
+		}
+		// A property that needs another one (if it is there, then that is
+		// required) cannot be declared by itself.
+		if n.If != nil && n.Then != nil && len(n.Then.Required) > 0 && len(n.If.Properties) == 0 {
+			for _, req := range n.If.Required {
+				out[req] = true
 			}
 		}
 		for _, c := range []*node{n.If, n.Then, n.Else} {

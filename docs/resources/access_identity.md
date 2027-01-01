@@ -104,6 +104,38 @@ resource "vulnesis_access_identity" "kim" {
   ]
   member = "kim@acme.example"
 }
+
+resource "vulnesis_access_identity" "release_notes_agent" {
+  name = "release-notes-agent"
+  links = [
+    {
+      issuer  = "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+      subject = "77777777-aaaa-bbbb-cccc-dddddddddddd"
+      type    = "oidc"
+    },
+    {
+      issuer  = "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+      subject = "66666666-aaaa-bbbb-cccc-dddddddddddd"
+      type    = "actor"
+    },
+    {
+      issuer  = "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+      subject = "66666666-aaaa-bbbb-cccc-dddddddddddd"
+      type    = "client"
+    },
+    {
+      issuer = "https://agents.acme.example"
+      type   = "webBotAuth"
+    },
+  ]
+  non_human = {
+    expires_at   = "2027-06-30T00:00:00Z"
+    kind         = "agent"
+    owners       = ["sam@acme.example"]
+    purpose      = "Writes the release notes from merged pull requests"
+    review_every = 90
+  }
+}
 ```
 
 ### Reference
@@ -131,10 +163,11 @@ resource "vulnesis_access_identity" "sam" {
 ### Optional
 
 - `annotations` (Map of String) Free key/value notes for people and tools (`metadata.annotations`), such as a ticket link.
-- `groups` (Set of String) Groups for AccessRules to name, beside those the sign-in itself tells.
+- `groups` (Set of String) Groups for AccessRules to name, beside those the sign-in itself tells. A user group that Vulnesis derived from somebody's programs is only a suggestion until it is written here.
 - `labels` (Map of String) Free key/value labels (`metadata.labels`). Stored with the object, never interpreted by the server.
 - `links` (Attributes Set) What the identity signs in with. A key or account belongs to one identity only. (see [below for nested schema](#nestedatt--links))
 - `member` (String) The member's email address, in lower case. The links of somebody who is only invited work once they accept.
+- `non_human` (Attributes) An agent or service that signs in with an account of its own elsewhere, such as an app registration at Entra. It has no role in the organisation and no Vulnesis API key. For one of your own that needs a key, use serviceAccount. (see [below for nested schema](#nestedatt--non_human))
 - `service_account` (String) The metadata.name of a ServiceAccount, for a machine.
 
 ### Read-Only
@@ -147,14 +180,29 @@ resource "vulnesis_access_identity" "sam" {
 
 Required:
 
-- `type` (String) wireguard: a tunnel key. oidc: an account at an OpenID Connect provider, tsidp included. saml: an account at a SAML provider. ssh, nostr, sqrl: a public key. bluesky, did: a DID. custom: the subject of a header or hmac method. One of `wireguard`, `oidc`, `saml`, `ssh`, `nostr`, `sqrl`, `bluesky`, `did`, `custom`.
+- `type` (String) wireguard: a tunnel key. oidc: an account at an OpenID Connect provider, tsidp included. saml: an account at a SAML provider. ssh, nostr, sqrl: a public key. bluesky, did: a DID. custom: the subject of a header or hmac method. actor: an agent as tokens of people name it in their outermost act claim. client: an app as tokens name it in azp, appid or client_id; it is only ever shown, and proves nothing. webBotAuth: a key directory. One of `wireguard`, `oidc`, `saml`, `ssh`, `nostr`, `sqrl`, `bluesky`, `did`, `custom`, `actor`, `client`, `webBotAuth`.
 
 Optional:
 
 - `email` (String) For oidc, instead of subject: the account's email address. It counts only when the token says the provider has verified it. Prefer subject where you know it, because an address can be given to somebody else.
-- `issuer` (String) The provider's issuer address or entity id, exactly as its tokens or answers write it.
+- `issuer` (String) The provider's issuer address or entity id, exactly as its tokens or answers write it. For actor and client, the issuer of the token, or of the act claim when that names one. For webBotAuth, the https address of the key directory.
 - `public_key` (String) For wireguard, the peer's public key in base64. For ssh, the line of the .pub file. For nostr, the npub. For sqrl, the identity key that the broker shows after a first sign-in.
-- `subject` (String) For oidc, the account's sub claim, which never changes. For saml, the NameID or the attribute the method names. For bluesky and did, the DID. For custom, the subject the method names.
+- `subject` (String) For oidc, the account's sub claim, which never changes. For saml, the NameID or the attribute the method names. For bluesky and did, the DID. For custom, the subject the method names. For actor, the sub of the act claim, or for Entra the id of the app. For client, the id of the app.
+
+
+<a id="nestedatt--non_human"></a>
+### Nested Schema for `non_human`
+
+Required:
+
+- `kind` (String) agent: it decides by itself what to do, such as an AI agent. service: it does what it was programmed to do. One of `agent`, `service`.
+- `owners` (Set of String) The members who answer for it, by email address. What a provider names as its sponsor or owner is shown, and is not this.
+
+Optional:
+
+- `expires_at` (String) From then on it gets in nowhere.
+- `purpose` (String) What it is for.
+- `review_every` (Number) After how many days somebody has to look at it again. It goes on working, and is shown under Needs attention. Schema default: `180`.
 
 
 <a id="nestedatt--status"></a>

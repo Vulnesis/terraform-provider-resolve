@@ -60,6 +60,13 @@ resource "vulnesis_access_list" "payroll_from_the_office" {
   entries = ["203.0.113.0/24"]
   use     = "allow"
 }
+
+resource "vulnesis_access_list" "forbidden_tools" {
+  name         = "forbidden-tools"
+  display_name = "Forbidden tools"
+  entries      = ["sha256:2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae", "package:deb/nmap", "app:flatpak/org.example.*", "signer:Example Games Ltd", "path:/home/*/Downloads/**"]
+  use          = "deny"
+}
 ```
 
 ### Reference
@@ -84,14 +91,14 @@ resource "vulnesis_access_list" "known_bad" {
 ### Required
 
 - `name` (String) The object's name (`metadata.name`), unique per kind within the tenant. Changing it replaces the object.
-- `use` (String) deny: nobody on it may reach the apps. allow: only those on it, or on another allow list of the app, may. rules: it does nothing by itself, and AccessRules name it. One of `deny`, `allow`, `rules`.
+- `use` (String) deny: nobody on it may reach the apps, and no program on it may run. allow: for addresses, only those on it, or on another allow list of the app, may reach the app; for programs, those on it may run without an AccessRule. rules: it does nothing by itself, and AccessRules name it. One of `deny`, `allow`, `rules`.
 
 ### Optional
 
 - `annotations` (Map of String) Free key/value notes for people and tools (`metadata.annotations`), such as a ticket link.
-- `apps` (Set of String) The apps it is for, each the metadata.name of an AccessApp. Left out: every app.
+- `apps` (Set of String) The apps it is for, each the metadata.name of an AccessApp. Left out: every app, and programs on every enrolled host.
 - `display_name` (String) The name shown in logs and in the console. Left out, metadata.name is shown.
-- `entries` (Set of String) Addresses, networks in CIDR form, or domain names. A domain name covers everything under it.
+- `entries` (Set of String) Addresses, networks in CIDR form, or domain names; a domain name covers everything under it. For programs on enrolled hosts: sha256: and a digest, package: such as package:deb/nmap, app: such as app:flatpak/org.gimp.GIMP, signer: and a name, or path: and a full path. In all of these but the digest * is any run of characters.
 - `feed` (String) The id of a feed in the Vulnesis catalogue, or of one of your own feeds. The hosted broker keeps it up to date; a self-hosted broker takes entries only.
 - `labels` (Map of String) Free key/value labels (`metadata.labels`). Stored with the object, never interpreted by the server.
 

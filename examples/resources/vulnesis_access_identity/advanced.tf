@@ -64,3 +64,35 @@ resource "vulnesis_access_identity" "kim" {
   ]
   member = "kim@acme.example"
 }
+
+resource "vulnesis_access_identity" "release_notes_agent" {
+  name = "release-notes-agent"
+  links = [
+    {
+      issuer  = "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+      subject = "77777777-aaaa-bbbb-cccc-dddddddddddd"
+      type    = "oidc"
+    },
+    {
+      issuer  = "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+      subject = "66666666-aaaa-bbbb-cccc-dddddddddddd"
+      type    = "actor"
+    },
+    {
+      issuer  = "https://login.microsoftonline.com/11111111-2222-3333-4444-555555555555/v2.0"
+      subject = "66666666-aaaa-bbbb-cccc-dddddddddddd"
+      type    = "client"
+    },
+    {
+      issuer = "https://agents.acme.example"
+      type   = "webBotAuth"
+    },
+  ]
+  non_human = {
+    expires_at   = "2027-06-30T00:00:00Z"
+    kind         = "agent"
+    owners       = ["sam@acme.example"]
+    purpose      = "Writes the release notes from merged pull requests"
+    review_every = 90
+  }
+}
