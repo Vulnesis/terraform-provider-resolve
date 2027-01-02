@@ -49,3 +49,23 @@ resource "vulnesis_package_list" "banned" {
   ]
   list = "deny"
 }
+
+resource "vulnesis_package_list" "build_bots" {
+  name = "build-bots"
+  entries = [
+    {
+      purl   = "pkg:brew/openssl%403"
+      reason = "The release build links against it."
+    },
+    {
+      purl   = "pkg:alpm/aur/yay"
+      reason = "Used by the image build."
+    },
+    {
+      purl   = "pkg:helm/cert-manager"
+      reason = "Cluster bootstrap."
+    },
+  ]
+  list           = "allow"
+  permission_set = "build-bots"
+}

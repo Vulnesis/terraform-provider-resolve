@@ -58,6 +58,7 @@ var served = map[string]bool{
 	"Organization":          true,
 	"PackageFirewallPolicy": true,
 	"PackageList":           true,
+	"PermissionSet":         true,
 	"QualityGate":           true,
 	"RegistryConnection":    true,
 	"RemediationPolicy":     true,
