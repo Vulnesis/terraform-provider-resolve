@@ -19,3 +19,10 @@ resource "vulnesis_access_list" "payroll_from_the_office" {
   entries = ["203.0.113.0/24"]
   use     = "allow"
 }
+
+resource "vulnesis_access_list" "forbidden_tools" {
+  name         = "forbidden-tools"
+  display_name = "Forbidden tools"
+  entries      = ["sha256:2c26b46b68ffc68ff99b453c1d30413413422d706483bfa0f98a5e886266e7ae", "package:deb/nmap", "app:flatpak/org.example.*", "signer:Example Games Ltd", "path:/home/*/Downloads/**"]
+  use          = "deny"
+}

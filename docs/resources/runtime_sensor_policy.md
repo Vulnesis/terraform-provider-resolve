@@ -55,6 +55,7 @@ resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
     sensorFeed = "7d6c5b4a-3f2e-4d1c-9b8a-7f6e5d4c3b2a"
   }])
   forward                 = ["siem"]
+  hbom                    = true
   heartbeat_alert_minutes = 30
   hold                    = "15m"
   inventory_every         = "6h"
@@ -66,6 +67,8 @@ resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
   mode            = "guard"
   priority        = 200
   protection      = "hardened"
+  read_homes      = false
+  sbom            = true
   update_base_url = "https://mirror.example.com/vulnetix/cli"
   labels = {
     fleet = "laptops"
@@ -87,9 +90,10 @@ resource "vulnesis_runtime_sensor_policy" "servers_locked" {
   match = {
     mdm_integrations = ["5e4d3c2b-1a09-4f8e-9d7c-6b5a4f3e2d1c"]
   }
-  mode       = "enforce"
-  priority   = 10
-  protection = "locked"
+  mode           = "enforce"
+  priority       = 10
+  protection     = "locked"
+  serial_numbers = true
 }
 ```
 
@@ -109,12 +113,16 @@ resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
   auto_update             = true
   credential_mode         = "device-key"
   enabled                 = true
+  hbom                    = true
   heartbeat_alert_minutes = 15
   hold                    = "15m"
   inventory_every         = "6h"
   mode                    = "monitor"
   priority                = 100
   protection              = "hardened"
+  read_homes              = true
+  sbom                    = true
+  serial_numbers          = false
 }
 ```
 
@@ -139,6 +147,7 @@ resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
 - `feed_key` (String) The base64 Ed25519 public key feed manifests must be signed with. Left out, the sensor's built-in key.
 - `feeds` (String) The feeds the sensor pulls: a DetectionRuleFeed by name, which the server resolves to its published URL; one of the organization's own indicator feeds, by uuid; or an https URL, which must be a published Vulnetix rule feed (https://vulnetix.com/feeds/<org>/<feed>) or a feed in the sensor feed catalogue. Left out, the profile pulls the catalogue's default feeds; an empty list pulls none. A JSON-encoded value; use jsonencode().
 - `forward` (Set of String) siem: send every DNS and egress decision to Guardian as dns_events and net_events rows.
+- `hbom` (Boolean) Keep a list of the host's hardware and its firmware (HBOM), and report firmware that has a newer stable release. Functions and Fargate tasks have none whatever this says. Schema default: `true`.
 - `heartbeat_alert_minutes` (Number) Alert when an enrolled sensor has been silent this long. Schema default: `15`.
 - `hold` (String) How long guard mode holds a match, as a Go duration from 1s to 24h. Schema default: `15m`.
 - `inventory_every` (String) How often the sensor reports the packages on its host, installed and loaded by a running process, as a Go duration from 1m to 168h. Schema default: `6h`.
@@ -147,6 +156,9 @@ resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
 - `mode` (String) monitor: report matches, block nothing. guard: hold a match on a rule safe to block (a request denied, an exec refused, a connection dropped) until a person confirms a block or marks a false positive, or the hold lapses; an action that cannot be undone is never held. enforce: block every match on a block-mode rule, a running process included. In every mode a rule from a feed whose signature does not verify only detects. One of `monitor`, `guard`, `enforce`. Schema default: `monitor`.
 - `priority` (Number) Highest wins when several profiles match a device; ties go to the oldest. Schema default: `100`.
 - `protection` (String) How hard the install resists being stopped or removed on the host. standard: a plain service. hardened: a guard restores a sensor that was stopped, disabled or masked, and the user cannot stop it unless allowUserStop. locked: as hardened, and uninstalling needs a one-time code from the console. One of `standard`, `hardened`, `locked`. Schema default: `hardened`.
+- `read_homes` (Boolean) Read the program folders and package caches in people's home folders, for the software that they installed themselves. Documents are never read. false hides home folders from the sensor's service completely. Schema default: `true`.
+- `sbom` (Boolean) Keep a list of all software on the host (SBOM), report software that was never there before, and send each changed list. It is stored as one version a day and checked for vulnerabilities. false sends only the package inventory. Schema default: `true`.
+- `serial_numbers` (Boolean) Put the serial numbers of the computer and its parts in the hardware list. Off by default: a serial number identifies a device, and so the person who uses it. Schema default: `false`.
 - `update_base_url` (String) An https mirror of the sensor's release layout (<base>/latest redirecting to <base>/tag/<tag>, and <base>/download/<tag>/checksums.txt with the binaries) for hosts that cannot reach GitHub. Absent: GitHub. Credentials in the URL are refused; a pinned release signing key still applies to a mirror.
 
 ### Read-Only

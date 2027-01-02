@@ -56,6 +56,16 @@ variable "openai_admin_value" {
   sensitive = true
   ephemeral = true
 }
+variable "github_token_value" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
+variable "every_way_value" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
 
 resource "vulnesis_vault_entry" "anthropic_production" {
   name       = "anthropic-production"
@@ -112,6 +122,121 @@ resource "vulnesis_vault_entry" "openai_admin" {
   value_wo         = var.openai_admin_value
   value_wo_version = 1
 }
+
+resource "vulnesis_vault_entry" "github_token" {
+  name       = "github-token"
+  entry_name = "GITHUB_TOKEN"
+  grants = [
+    {
+      all     = true
+      surface = "secret_shield"
+    },
+  ]
+  shield = {
+    about   = "GitHub for the acme organisation. Issues, pull requests and code, by REST and GraphQL."
+    closed  = ["/applications/**", "/app/installations/*/access_tokens"]
+    hosts   = ["api.github.com"]
+    methods = ["GET", "POST", "PATCH"]
+    name    = "GITHUB_TOKEN"
+    non_human = {
+      distinct  = "readOnly"
+      on_behalf = "inherit"
+    }
+    paths      = ["/repos/acme/**", "/graphql", "/mcp"]
+    per_minute = 120
+    reads = {
+      graphql = ["/graphql"]
+      mcp     = ["/mcp"]
+      paths   = ["/markdown"]
+      tools   = ["list_issues"]
+    }
+    ways = [
+      {
+        as = "bearer"
+      },
+      {
+        as     = "header"
+        name   = "Authorization"
+        prefix = "token "
+      },
+    ]
+  }
+  type             = "env"
+  value_wo         = var.github_token_value
+  value_wo_version = 1
+}
+
+resource "vulnesis_vault_entry" "every_way" {
+  name       = "every-way"
+  entry_name = "EVERY_WAY"
+  grants = [
+    {
+      all     = true
+      surface = "secret_shield"
+    },
+  ]
+  shield = {
+    about = "Shows each way that a key can be added."
+    hosts = ["api.acme.example"]
+    name  = "EVERY_WAY"
+    ways = [
+      {
+        as       = "basic"
+        username = "sam@acme.example"
+      },
+      {
+        as   = "query"
+        name = "key"
+      },
+      {
+        as = "path"
+      },
+      {
+        as   = "cookie"
+        name = "session"
+      },
+      {
+        as = "body"
+        at = "/auth/token"
+      },
+      {
+        as        = "hmac"
+        encoding  = "hex"
+        hash      = "sha256"
+        name      = "X-Signature"
+        over      = "{time}.{body}"
+        prefix    = "sha256="
+        time_name = "X-Timestamp"
+      },
+      {
+        access_key_id = "AKIAIOSFODNN7EXAMPLE"
+        as            = "aws"
+        region        = "ap-southeast-2"
+        service       = "s3"
+      },
+      {
+        alg = "RS256"
+        as  = "jwt"
+        claims = {
+          iss = "12345"
+        }
+        key_id  = "main"
+        minutes = 9
+      },
+      {
+        as        = "oauth"
+        audience  = "https://api.acme.example"
+        client_id = "reports"
+        grant     = "client_credentials"
+        scope     = "reports.read"
+        token_url = "https://idp.acme.example/oauth2/token"
+      },
+    ]
+  }
+  type             = "env"
+  value_wo         = var.every_way_value
+  value_wo_version = 1
+}
 ```
 
 ### Reference
@@ -148,6 +273,7 @@ resource "vulnesis_vault_entry" "npm_token" {
 - `grants` (Attributes Set) Where the value may be used. Each grant names a surface and either every subject on it or a list of subject ids. Left out or empty, the entry is stored but nothing may use it. At most 12 grants. (see [below for nested schema](#nestedatt--grants))
 - `labels` (Map of String) Free key/value labels (`metadata.labels`). Stored with the object, never interpreted by the server.
 - `provider_slug` (String) The AI Firewall provider slug the key is for, a built-in provider or one of the tenant's AiProvider objects. Required for provider_key and management, and not allowed for env. The provider must exist and be enabled when the plan runs. It cannot change: declare a new entry instead.
+- `shield` (Attributes) How agents may use the value through Secret Shield. They name it, and the Access Broker adds it to their request. They never get it. At least 8 characters are needed, so that it can be taken out of an answer. (see [below for nested schema](#nestedatt--shield))
 - `value_wo` (String, Sensitive, [Write-only](https://developer.hashicorp.com/terraform/language/resources/ephemeral#write-only-arguments)) Where the client reads the secret value. Required when the entry is created; left out, the stored value is kept. Supplying the value the entry already holds is no change; a different value makes a new version and keeps the old one's fingerprint in the entry's history. An env value is at least 8 characters, so that it can be scrubbed from output reliably, and at most 4096; a key has no line breaks. Write-only: never stored in state. Needs Terraform 1.11 or later. Change `value_wo_version` to send a new value.
 - `value_wo_version` (Number) Any number. Change it to send `value_wo` again; Terraform cannot see a write-only value change.
 
@@ -161,13 +287,81 @@ resource "vulnesis_vault_entry" "npm_token" {
 
 Required:
 
-- `surface` (String) pix_sandbox: Pix sandboxes, by their canonical sandbox id, which survives relaunches. belai_host: self-hosted Belai hosts, by host id. ai_firewall: AI Firewall callers, by the id of the principal that owns the Vulnetix API key making the request. One of `pix_sandbox`, `belai_host`, `ai_firewall`.
+- `surface` (String) pix_sandbox: Pix sandboxes, by their canonical sandbox id, which survives relaunches. belai_host: self-hosted Belai hosts, by host id. ai_firewall: AI Firewall callers, by the id of the principal that owns the Vulnetix API key making the request. secret_shield: Secret Shield, which adds the value to a request and never hands it over. It needs shield, and covers every subject: who may use the key is decided by AccessRules. One of `pix_sandbox`, `belai_host`, `ai_firewall`, `secret_shield`.
 
 Optional:
 
 - `all` (Boolean) true covers every subject on the surface, now and later. A grant is all or a list of ids, not both.
 - `effect` (String) allow lets the subjects use the value; deny takes subjects away from an allow, and wins over it. One of `allow`, `deny`. Schema default: `allow`.
 - `ids` (Set of String) The subjects covered, as UUIDs. 1 to 100 ids; duplicates are dropped and the list is kept sorted.
+
+
+<a id="nestedatt--shield"></a>
+### Nested Schema for `shield`
+
+Required:
+
+- `about` (String) What the key is for. Agents read this to choose, so write it for them.
+- `hosts` (Set of String) The only hosts that the key goes to, exactly, with a port when it is not 443. Always over https, and never to an address inside a network.
+- `name` (String) The name that agents use, such as GITHUB_TOKEN. No other entry may have it.
+- `ways` (Attributes Set) How the key is added. An agent picks one of these and cannot change it. body puts the key into the text of a request: a service that stores the text then also stores the key. (see [below for nested schema](#nestedatt--shield--ways))
+
+Optional:
+
+- `closed` (Set of String) Paths that are never used, whatever a rule says: those that show a key or make a new one.
+- `methods` (Set of String) The only HTTP methods. Left out: every method.
+- `non_human` (Attributes) What kinds of agents may do with the key. One that cannot be identified never uses a key. (see [below for nested schema](#nestedatt--shield--non_human))
+- `paths` (Set of String) The only paths. Left out: every path that is not closed.
+- `per_minute` (Number) How many requests one caller may send in a minute. Schema default: `60`.
+- `reads` (Attributes) Requests that only read although they are a POST, for callers who may only read. GET, HEAD and OPTIONS always count as reading, and every other POST as changing something. (see [below for nested schema](#nestedatt--shield--reads))
+
+<a id="nestedatt--shield--ways"></a>
+### Nested Schema for `shield.ways`
+
+Optional:
+
+- `access_key_id` (String) The access key id.
+- `alg` (String) One of `RS256`, `ES256`, `HS256`.
+- `as` (String) One of `bearer`, `basic`, `header`, `query`, `path`, `cookie`, `body`, `hmac`, `aws`, `jwt`, `oauth`.
+- `at` (String) A JSON pointer such as /auth/token, or the name of a form field or part.
+- `audience` (String) The audience.
+- `claims` (Map of String) Claims beside iat and exp, such as iss.
+- `client_id` (String) The client, or for jwt_bearer the issuer.
+- `encoding` (String) One of `hex`, `base64`. Schema default: `hex`.
+- `grant` (String) client_credentials: the key is the client secret. refresh_token: the key is the refresh token. jwt_bearer: the key signs, as for Google service accounts. One of `client_credentials`, `refresh_token`, `jwt_bearer`.
+- `hash` (String) One of `sha256`, `sha512`, `sha1`. Schema default: `sha256`.
+- `key_id` (String) The kid of the token.
+- `minutes` (Number) How long it is good. Schema default: `9`.
+- `name` (String) The header.
+- `over` (String) What is signed: a text with {body}, {method}, {path} and {time}. Schema default: `{body}`.
+- `prefix` (String) Text before the key, such as "token ".
+- `region` (String) Left out: the agent says it.
+- `scope` (String) Scopes with spaces between.
+- `service` (String) Such as s3 or sts.
+- `time_name` (String) A header that says the time, in seconds since 1970.
+- `token_url` (String) Where the token is got.
+- `username` (String) The name before the key.
+
+
+<a id="nestedatt--shield--non_human"></a>
+### Nested Schema for `shield.non_human`
+
+Optional:
+
+- `distinct` (String) One on its own, with an id of its own that was proven, such as a service account or an app registration. It also needs an AccessRule that names it or its kind. Once it is let through it counts as one identity. One of `block`, `readOnly`, `readWrite`. Schema default: `block`.
+- `on_behalf` (String) One that acts for a person we can name. inherit: it may do what that person may do now, and never more. readOnly: of that, only what reads. It counts as the person. One of `inherit`, `readOnly`. Schema default: `inherit`.
+
+
+<a id="nestedatt--shield--reads"></a>
+### Nested Schema for `shield.reads`
+
+Optional:
+
+- `graphql` (Set of String) GraphQL addresses. The text of each request is read: only queries pass. A mutation, a subscription, a stored query and one that cannot be read do not.
+- `mcp` (Set of String) Addresses of MCP servers. Listing and reading pass, and a tool only when it is in tools.
+- `paths` (Set of String) Every POST here only reads, such as a search.
+- `tools` (Set of String) Names of MCP tools that only read. What a server says of its own tools is not believed.
+
 
 
 <a id="nestedatt--status"></a>

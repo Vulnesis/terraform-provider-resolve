@@ -130,6 +130,7 @@ func TestAccKinds(t *testing.T) {
 func TestAccAccessApp(t *testing.T)             { testAccKind(t, "AccessApp") }
 func TestAccAccessAuthMethod(t *testing.T)      { testAccKind(t, "AccessAuthMethod") }
 func TestAccAccessIdentity(t *testing.T)        { testAccKind(t, "AccessIdentity") }
+func TestAccAccessConnection(t *testing.T)      { testAccKind(t, "AccessConnection") }
 func TestAccAccessList(t *testing.T)            { testAccKind(t, "AccessList") }
 func TestAccAccessProvider(t *testing.T)        { testAccKind(t, "AccessProvider") }
 func TestAccAccessRule(t *testing.T)            { testAccKind(t, "AccessRule") }

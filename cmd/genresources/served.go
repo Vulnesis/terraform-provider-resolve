@@ -15,6 +15,7 @@ package main
 var served = map[string]bool{
 	"AccessApp":             true,
 	"AccessAuthMethod":      true,
+	"AccessConnection":      true,
 	"AccessIdentity":        true,
 	"AccessList":            true,
 	"AccessProvider":        true,

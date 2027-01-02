@@ -16,6 +16,7 @@ resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
     sensorFeed = "7d6c5b4a-3f2e-4d1c-9b8a-7f6e5d4c3b2a"
   }])
   forward                 = ["siem"]
+  hbom                    = true
   heartbeat_alert_minutes = 30
   hold                    = "15m"
   inventory_every         = "6h"
@@ -27,6 +28,8 @@ resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
   mode            = "guard"
   priority        = 200
   protection      = "hardened"
+  read_homes      = false
+  sbom            = true
   update_base_url = "https://mirror.example.com/vulnetix/cli"
   labels = {
     fleet = "laptops"
@@ -48,7 +51,8 @@ resource "vulnesis_runtime_sensor_policy" "servers_locked" {
   match = {
     mdm_integrations = ["5e4d3c2b-1a09-4f8e-9d7c-6b5a4f3e2d1c"]
   }
-  mode       = "enforce"
-  priority   = 10
-  protection = "locked"
+  mode           = "enforce"
+  priority       = 10
+  protection     = "locked"
+  serial_numbers = true
 }

@@ -65,7 +65,19 @@ resource "vulnesis_access_provider" "wiki_api" {
       when = "headers['content-type'].startsWith('application/graphql')"
     },
   ]
+  non_human = {
+    distinct          = "readOnly"
+    on_behalf         = "inherit"
+    origins_per_month = 5
+    unidentified      = "block"
+  }
   priority = 10
+  reads = {
+    graphql = ["/graphql"]
+    mcp     = ["/mcp"]
+    paths   = ["/api/search"]
+    tools   = ["search_pages", "get_page"]
+  }
 }
 ```
 
@@ -79,7 +91,13 @@ Every argument that has a schema default, set to that default, plus the required
 # a tenant left unset. See advanced.tf for the arguments that have no default.
 
 resource "vulnesis_access_provider" "wiki_pages" {
-  name     = "wiki-pages"
+  name = "wiki-pages"
+  non_human = {
+    distinct          = "block"
+    on_behalf         = "inherit"
+    origins_per_month = 10
+    unidentified      = "block"
+  }
   priority = 0
 }
 ```
@@ -98,7 +116,9 @@ resource "vulnesis_access_provider" "wiki_pages" {
 - `display_name` (String) The name shown in logs and in the console. Left out, metadata.name is shown.
 - `labels` (Map of String) Free key/value labels (`metadata.labels`). Stored with the object, never interpreted by the server.
 - `match` (Attributes Set) The signs of a request for this service. One entry is enough, and everything set in an entry must be there. Left out, the provider fits every request, but any provider with a matching sign wins over it. (see [below for nested schema](#nestedatt--match))
+- `non_human` (Attributes) What agents and services may do here. An agent or service is only ever detected: one that hides what it is looks like a person. Who may come at all is decided by AccessRules, and both must allow it. (see [below for nested schema](#nestedatt--non_human))
 - `priority` (Number) Decides ahead of how exact a match is: a provider with a higher priority wins whenever it fits. Schema default: `0`.
+- `reads` (Attributes) Requests that only read although they are a POST, for callers who may only read. GET, HEAD and OPTIONS always count as reading, and every other POST as changing something. (see [below for nested schema](#nestedatt--reads))
 
 ### Read-Only
 
@@ -131,6 +151,28 @@ Optional:
 - `path` (String) The path. In a path * is anything up to the next slash and ** in the place of a folder is any number of folders.
 - `query` (Map of String) Query fields with the value each must have. * is any run of characters.
 - `when` (String) A CEL condition over the access variables (host, method, path, headers, query, body, ip, country, asn, identity, email, groups, role, signedInWith, claims, now). If it cannot be evaluated the entry does not match. A CEL expression, evaluated in the `access` environment.
+
+
+<a id="nestedatt--non_human"></a>
+### Nested Schema for `non_human`
+
+Optional:
+
+- `distinct` (String) One on its own, with an id of its own that was proven, such as a service account or an app registration. It also needs an AccessRule that names it or its kind. Once it is let through it counts as one identity. One of `block`, `readOnly`, `readWrite`. Schema default: `block`.
+- `on_behalf` (String) One that acts for a person we can name. inherit: it may do what that person may do now, and never more. readOnly: of that, only what reads. It counts as the person. One of `inherit`, `readOnly`. Schema default: `inherit`.
+- `origins_per_month` (Number) How many origins of unidentified callers may come in a calendar month. A caller can invent the name that it states, so this limits what they can cost. The next one is blocked. Schema default: `10`.
+- `unidentified` (String) One that says it is an agent or a bot, without proof of which. It also needs an AccessRule with who.kinds unidentified. Each origin that it states counts as one identity. One of `block`, `readOnly`, `readWrite`. Schema default: `block`.
+
+
+<a id="nestedatt--reads"></a>
+### Nested Schema for `reads`
+
+Optional:
+
+- `graphql` (Set of String) GraphQL addresses. The text of each request is read: only queries pass. A mutation, a subscription, a stored query and one that cannot be read do not.
+- `mcp` (Set of String) Addresses of MCP servers. Listing and reading pass, and a tool only when it is in tools.
+- `paths` (Set of String) Every POST here only reads, such as a search.
+- `tools` (Set of String) Names of MCP tools that only read. What a server says of its own tools is not believed.
 
 
 <a id="nestedatt--status"></a>

@@ -11,9 +11,13 @@ spec:
   autoUpdate: true
   credentialMode: device-key
   enabled: true
+  hbom: true
   heartbeatAlertMinutes: 15
   hold: 15m
   inventoryEvery: 6h
   mode: monitor
   priority: 100
   protection: hardened
+  readHomes: true
+  sbom: true
+  serialNumbers: false

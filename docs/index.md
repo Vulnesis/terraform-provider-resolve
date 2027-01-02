@@ -108,6 +108,7 @@ The provider reads only `VULNESIS_*` environment variables. Variables that start
 |----------|------|
 | [`vulnesis_access_app`](resources/access_app) | AccessApp |
 | [`vulnesis_access_auth_method`](resources/access_auth_method) | AccessAuthMethod |
+| [`vulnesis_access_connection`](resources/access_connection) | AccessConnection |
 | [`vulnesis_access_identity`](resources/access_identity) | AccessIdentity |
 | [`vulnesis_access_list`](resources/access_list) | AccessList |
 | [`vulnesis_access_provider`](resources/access_provider) | AccessProvider |

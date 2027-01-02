@@ -443,3 +443,25 @@ func TestReferenceDocumentsValid(t *testing.T) {
 		}
 	}
 }
+
+// A property that each branch of a oneOf fixes to its own value takes every one
+// of them: with the first branch's alone, the provider would refuse the rest.
+func TestUnionTakesEveryConst(t *testing.T) {
+	fsys := fstest.MapFS{
+		"common.schema.json": {Data: []byte(commonOnly)},
+		"Bad.schema.json": {Data: []byte(kindSchema(`{"properties": {"way": {"oneOf": [
+			{"type": "object", "properties": {"as": {"const": "bearer"}}},
+			{"type": "object", "properties": {"as": {"const": "query"}, "field": {"type": "string"}}}]}}}`))},
+	}
+	set, err := loadSchemas(fsys, ".")
+	if err != nil {
+		t.Fatal(err)
+	}
+	k, err := (&generator{set: set}).generate("Bad")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if want := `stringvalidator.OneOf("bearer", "query")`; !strings.Contains(string(k.Source), want) {
+		t.Errorf("generated source lacks %s", want)
+	}
+}

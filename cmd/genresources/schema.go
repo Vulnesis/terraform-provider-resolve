@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"io/fs"
 	"path"
+	"slices"
 	"sort"
 	"strings"
 )
@@ -353,7 +354,9 @@ func (s *schemaSet) union(n *node) (*node, error) {
 		out.Properties = map[string]*node{}
 		for _, f := range flat {
 			for k, v := range f.Properties {
-				if _, dup := out.Properties[k]; !dup {
+				if cur, dup := out.Properties[k]; dup {
+					out.Properties[k] = eitherValue(cur, v)
+				} else {
 					out.Properties[k] = v
 				}
 			}
@@ -364,6 +367,34 @@ func (s *schemaSet) union(n *node) (*node, error) {
 		return &out, nil
 	}
 	return n, nil
+}
+
+// eitherValue is a property that two branches have. When both fix its value (the
+// "as" of a way to add a key: bearer in one, basic in the next), each value is
+// right in some branch, so the result takes all of them. Otherwise the first
+// branch's stays.
+func eitherValue(a, b *node) *node {
+	values := func(n *node) []any {
+		if n.Const != nil {
+			return []any{n.Const}
+		}
+		return n.Enum
+	}
+	va, vb := values(a), values(b)
+	if len(va) == 0 || len(vb) == 0 {
+		return a
+	}
+	out := *a
+	out.Const, out.Enum = nil, slices.Clone(va)
+	for _, v := range vb {
+		if !slices.Contains(out.Enum, v) {
+			out.Enum = append(out.Enum, v)
+		}
+	}
+	if len(out.Enum) == 1 {
+		return a
+	}
+	return &out
 }
 
 // isValueFrom reports whether a property is a secret: a valueFrom

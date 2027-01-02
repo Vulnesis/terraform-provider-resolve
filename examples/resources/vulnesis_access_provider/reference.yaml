@@ -6,4 +6,9 @@ kind: AccessProvider
 metadata:
   name: wiki-pages
 spec:
+  nonHuman:
+    distinct: block
+    onBehalf: inherit
+    originsPerMonth: 10
+    unidentified: block
   priority: 0

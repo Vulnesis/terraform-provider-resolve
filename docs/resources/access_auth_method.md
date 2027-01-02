@@ -136,6 +136,14 @@ resource "vulnesis_access_auth_method" "bluesky" {
   }
   type = "bluesky"
 }
+
+resource "vulnesis_access_auth_method" "signed_agents" {
+  name = "signed-agents"
+  type = "webBotAuth"
+  web_bot_auth = {
+    directories = ["https://agents.acme.example", "https://keys.example.com/agents/release-notes"]
+  }
+}
 ```
 
 ### Reference
@@ -159,7 +167,7 @@ resource "vulnesis_access_auth_method" "vulnesis" {
 ### Required
 
 - `name` (String) The object's name (`metadata.name`), unique per kind within the tenant. Changing it replaces the object.
-- `type` (String) vulnesis: the person's Vulnesis account; every member is linked already. oidc: your own OpenID Connect provider, in a browser or with a token a machine sends. tailscale: a tailnet's own provider, tsidp. wireguard: the key of the tunnel the request came through; self-hosted only, because the broker must be the end of the tunnel. cidr: a network, whose callers share one identity. header: a key in a header. hmac: a signature over the request. saml: your own SAML 2.0 provider, in a browser. ssh: an SSH key, by a signature that ssh-keygen makes, in a browser or for each request. nostr: a Nostr key, by a browser extension or a NIP-98 event for each request. bluesky: a Bluesky or other AT Protocol account. did: a did:key, did:web or did:plc, by a token its key signs. sqrl: a SQRL client. none: no proof; callers are logged by address and user agent, and only rules with who.anonymous let them in. One of `vulnesis`, `oidc`, `tailscale`, `wireguard`, `cidr`, `header`, `hmac`, `saml`, `ssh`, `nostr`, `bluesky`, `did`, `sqrl`, `none`.
+- `type` (String) vulnesis: the person's Vulnesis account; every member is linked already. oidc: your own OpenID Connect provider, in a browser or with a token a machine sends. tailscale: a tailnet's own provider, tsidp. wireguard: the key of the tunnel the request came through; self-hosted only, because the broker must be the end of the tunnel. cidr: a network, whose callers share one identity. header: a key in a header. hmac: a signature over the request. saml: your own SAML 2.0 provider, in a browser. ssh: an SSH key, by a signature that ssh-keygen makes, in a browser or for each request. nostr: a Nostr key, by a browser extension or a NIP-98 event for each request. bluesky: a Bluesky or other AT Protocol account. did: a did:key, did:web or did:plc, by a token its key signs. sqrl: a SQRL client. webBotAuth: a bot or agent that signs its requests with a key of its directory (Web Bot Auth). none: no proof; callers are logged by address and user agent, and only rules with who.anonymous let them in. One of `vulnesis`, `oidc`, `tailscale`, `wireguard`, `cidr`, `header`, `hmac`, `saml`, `ssh`, `nostr`, `bluesky`, `did`, `sqrl`, `webBotAuth`, `none`.
 
 ### Optional
 
@@ -173,6 +181,7 @@ resource "vulnesis_access_auth_method" "vulnesis" {
 - `oidc` (Attributes) Settings for type oidc. (see [below for nested schema](#nestedatt--oidc))
 - `saml` (Attributes) Settings for type saml. Give the provider https://access.vulnes.is/.access/saml as the entity id (audience) and https://access.vulnes.is/.access/callback as the reply address (ACS), or the same paths at a self-hosted broker's own address. The provider must sign the assertion with SHA-256 or better and must not encrypt it. Only sign-ins that begin at the broker are accepted. (see [below for nested schema](#nestedatt--saml))
 - `tailscale` (Attributes) Settings for type tailscale. Run tsidp in the tailnet with Funnel on. Clients need nothing new, and somebody outside the tailnet cannot sign in. (see [below for nested schema](#nestedatt--tailscale))
+- `web_bot_auth` (Attributes) Settings for type webBotAuth. (see [below for nested schema](#nestedatt--web_bot_auth))
 
 ### Read-Only
 
@@ -223,7 +232,7 @@ Required:
 
 Required:
 
-- `client_id` (String) The client id the provider gave the broker. Register https://access.vulnes.is/.access/callback as the redirect address, or the same path at a self-hosted broker's own address.
+- `client_id` (String) The client id the provider gave the broker. Register https://access.vulnes.is/.access/callback/<organisation id>/<name of this method> as the redirect address. The console shows it. A self-hosted broker has the same path at its own address.
 - `issuer` (String) The provider's issuer address, exactly as its tokens write it. Its settings are read from /.well-known/openid-configuration under it.
 
 Optional:
@@ -262,6 +271,14 @@ Required:
 Optional:
 
 - `client_secret` (String) The metadata.name of the VaultEntry with the client secret.
+
+
+<a id="nestedatt--web_bot_auth"></a>
+### Nested Schema for `web_bot_auth`
+
+Required:
+
+- `directories` (Set of String) The key directories that are accepted, each by its https address, as the Signature-Agent header says it. Only a host: its well-known address. A host can have the directories of many agents, and only the one that is written here counts. A key proves that it is from there, and nothing about who runs it.
 
 
 <a id="nestedatt--status"></a>

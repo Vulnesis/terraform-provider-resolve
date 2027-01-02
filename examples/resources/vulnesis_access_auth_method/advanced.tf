@@ -96,3 +96,11 @@ resource "vulnesis_access_auth_method" "bluesky" {
   }
   type = "bluesky"
 }
+
+resource "vulnesis_access_auth_method" "signed_agents" {
+  name = "signed-agents"
+  type = "webBotAuth"
+  web_bot_auth = {
+    directories = ["https://agents.acme.example", "https://keys.example.com/agents/release-notes"]
+  }
+}

@@ -1,0 +1,15 @@
+# Every field with a schema default, set to that default, plus the required
+# fields from config-schemas examples/AccessConnection/minimal.yaml. reference.tf is the same
+# document as Terraform.
+apiVersion: vulnetix.com/v1
+kind: AccessConnection
+metadata:
+  name: github
+spec:
+  direct: show
+  distinct: block
+  everyHours: 24
+  github:
+    organization: acme
+  type: github
+  unidentified: block
