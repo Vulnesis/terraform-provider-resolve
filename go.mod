@@ -3,14 +3,14 @@ module github.com/vulnesis/terraform-provider-resolve
 go 1.26.0
 
 require (
-	github.com/hashicorp/hcl/v2 v2.25.0
+	github.com/hashicorp/hcl/v2 v2.26.0
 	github.com/hashicorp/terraform-plugin-framework v1.19.0
 	github.com/hashicorp/terraform-plugin-framework-jsontypes v0.2.0
 	github.com/hashicorp/terraform-plugin-framework-validators v0.19.0
 	github.com/hashicorp/terraform-plugin-go v0.31.0
 	github.com/hashicorp/terraform-plugin-testing v1.16.0
 	github.com/vulnetix/config-schemas v1.27.0
-	golang.org/x/net v0.64.0
+	golang.org/x/net v0.65.0
 	gopkg.in/yaml.v3 v3.0.1
 )
 
