@@ -138,7 +138,7 @@ resource "vulnesis_runtime_sensor_policy" "engineering_laptops" {
 - `allow_major_update` (Boolean) Let enrolled sensors take a release with a higher major version. Off by default: a major release can change the profile format, the units and the protocol, so a sensor stays on its major version until the profile says otherwise. Has no effect when autoUpdate is false. Schema default: `false`.
 - `allow_user_stop` (Boolean) Let the device's user stop the sensor. Schema default: `false`.
 - `annotations` (Map of String) Free key/value notes for people and tools (`metadata.annotations`), such as a ticket link.
-- `auto_update` (Boolean) Let enrolled sensors install new CLI releases themselves. The guard checks the latest release about every 6 hours, verifies its checksum, keeps the previous binary as .prev and restarts onto the new one. false holds a sensor on its installed version, for hosts that take releases on a change window. Schema default: `true`.
+- `auto_update` (Boolean) Let enrolled sensors install new CLI releases themselves. The guard checks the latest release every 15 minutes, verifies its checksum, keeps the previous binary as .prev and restarts onto the new one. false holds a sensor on its installed version, for hosts that take releases on a change window. Schema default: `true`.
 - `credential_mode` (String) The credential an enrolled device gets. device-key: a key that works on the sensor routes only, of which the server keeps a hash. user-key: the enrolling person's. org-key: the organization's. One of `device-key`, `user-key`, `org-key`. Schema default: `device-key`.
 - `description` (String)
 - `dns_listen` (String) Where the DNS guard listens.

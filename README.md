@@ -114,6 +114,7 @@ Every resource has a minimal example (only the required arguments) and an advanc
 | `vulnesis_organization` | Organization, one per tenant, owner token | [minimal](examples/resources/vulnesis_organization/minimal.tf), [advanced](examples/resources/vulnesis_organization/advanced.tf) | [docs](docs/resources/organization.md) |
 | `vulnesis_package_firewall_policy` | PackageFirewallPolicy, one per tenant | [minimal](examples/resources/vulnesis_package_firewall_policy/minimal.tf), [advanced](examples/resources/vulnesis_package_firewall_policy/advanced.tf) | [docs](docs/resources/package_firewall_policy.md) |
 | `vulnesis_package_list` | PackageList | [minimal](examples/resources/vulnesis_package_list/minimal.tf), [advanced](examples/resources/vulnesis_package_list/advanced.tf) | [docs](docs/resources/package_list.md) |
+| `vulnesis_permission_set` | PermissionSet | [minimal](examples/resources/vulnesis_permission_set/minimal.tf), [advanced](examples/resources/vulnesis_permission_set/advanced.tf) | [docs](docs/resources/permission_set.md) |
 | `vulnesis_quality_gate` | QualityGate, one per tenant | [minimal](examples/resources/vulnesis_quality_gate/minimal.tf), [advanced](examples/resources/vulnesis_quality_gate/advanced.tf) | [docs](docs/resources/quality_gate.md) |
 | `vulnesis_registry_connection` | RegistryConnection | [minimal](examples/resources/vulnesis_registry_connection/minimal.tf), [advanced](examples/resources/vulnesis_registry_connection/advanced.tf) | [docs](docs/resources/registry_connection.md) |
 | `vulnesis_remediation_policy` | RemediationPolicy, one per tenant | [minimal](examples/resources/vulnesis_remediation_policy/minimal.tf), [advanced](examples/resources/vulnesis_remediation_policy/advanced.tf) | [docs](docs/resources/remediation_policy.md) |
@@ -186,7 +187,7 @@ A name the console allowed that the name pattern does not (capitals or spaces, s
 
 ## How state is read
 
-Most kinds merge a document into the stored object, and the tenant's row can hold values the configuration never set. So a refresh only reads the arguments you manage: an argument removed from the configuration stops being managed and keeps its last server value. Only these kinds merge: AiFirewallPolicy, AiProvider, AwsAccount, AwsConnection, CloudSensors, JailExemption, JailPolicy, Organization, PackageFirewallPolicy, PackageList and QualityGate. Every other kind is wholly declared and is replaced instead, so a removed argument goes back to its default. Import reads every field the server holds.
+Most kinds merge a document into the stored object, and the tenant's row can hold values the configuration never set. So a refresh only reads the arguments you manage: an argument removed from the configuration stops being managed and keeps its last server value. Only these kinds merge: AiFirewallPolicy, AiProvider, AwsAccount, AwsConnection, CloudSensors, JailExemption, JailPolicy, Organization, PackageFirewallPolicy, PackageList, PermissionSet and QualityGate. Every other kind is wholly declared and is replaced instead, so a removed argument goes back to its default. Import reads every field the server holds.
 
 ## Secrets
 

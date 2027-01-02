@@ -356,7 +356,7 @@ func allTestKinds() []kindSpec {
 var mergeKinds = map[string]bool{
 	"AiFirewallPolicy": true, "AiProvider": true, "AwsAccount": true, "AwsConnection": true,
 	"CloudSensors": true, "JailExemption": true, "JailPolicy": true, "Organization": true,
-	"PackageFirewallPolicy": true, "PackageList": true, "QualityGate": true,
+	"PackageFirewallPolicy": true, "PackageList": true, "PermissionSet": true, "QualityGate": true,
 }
 
 func (f *fakeAPI) phaseOf(key string) string {

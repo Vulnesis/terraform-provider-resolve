@@ -170,6 +170,7 @@ func TestAccNotificationDefaults(t *testing.T)  { testAccKind(t, "NotificationDe
 func TestAccOrganization(t *testing.T)          { testAccKind(t, "Organization") }
 func TestAccPackageFirewallPolicy(t *testing.T) { testAccKind(t, "PackageFirewallPolicy") }
 func TestAccPackageList(t *testing.T)           { testAccKind(t, "PackageList") }
+func TestAccPermissionSet(t *testing.T)         { testAccKind(t, "PermissionSet") }
 func TestAccQualityGate(t *testing.T)           { testAccKind(t, "QualityGate") }
 func TestAccRemediationPolicy(t *testing.T)     { testAccKind(t, "RemediationPolicy") }
 func TestAccRepositorySettings(t *testing.T)    { testAccKind(t, "RepositorySettings") }

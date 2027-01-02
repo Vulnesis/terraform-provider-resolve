@@ -2,17 +2,17 @@
 page_title: "vulnesis_package_list Resource - vulnesis"
 subcategory: ""
 description: |-
-  Entries for the tenant's package firewall allow list or deny list. The tenant has one of each; every PackageList contributes its entries to one of them, and owns only the entries it declares. A deny entry always blocks, in every mode, ahead of every other check. An allow entry waives every policy block (thresholds, KEV, exploits, bad actors, end of life, cooldown, version lag) but never an exact-version malware match, a known-bad artifact hash or a malware scan verdict.
-  An object of this kind can reference PackageFirewallPolicy objects. Reference those resources' attributes, or add depends_on, so Terraform applies them first.
+  Entries for the tenant's package firewall allow list or deny list. The tenant has one of each; every PackageList contributes its entries to one of them, and owns only the entries it declares. With permissionSet the entries go on the lists of that PermissionSet instead, and count only for its members, together with the tenant's. A deny entry always blocks, in every mode, ahead of every other check. An allow entry waives every policy block (thresholds, KEV, exploits, bad actors, end of life, cooldown, version lag) but never an exact-version malware match, a known-bad artifact hash or a malware scan verdict.
+  An object of this kind can reference PackageFirewallPolicy, PermissionSet objects. Reference those resources' attributes, or add depends_on, so Terraform applies them first.
   Manages the PackageList config kind through /config/objects/PackageList/{name}. Applies are recorded with the provider's manager, so a GitOps vulnetix config apply --prune leaves this object alone.
   Most kinds merge: an argument removed from the configuration is no longer managed, and keeps its last value on the server. A kind that is wholly declared (most of them, such as ApiSpecSource, RiskStrategy and VexSource) is replaced instead: a removed argument goes back to its default. Destroying the resource deletes the object, or lets go of it for a kind the server never deletes (such as Organization). Some kinds wait on a person after they are applied (an invited Member, a Slack connection): status.phase says so, and Terraform does not wait.
 ---
 
 # vulnesis_package_list (Resource)
 
-Entries for the tenant's package firewall allow list or deny list. The tenant has one of each; every PackageList contributes its entries to one of them, and owns only the entries it declares. A deny entry always blocks, in every mode, ahead of every other check. An allow entry waives every policy block (thresholds, KEV, exploits, bad actors, end of life, cooldown, version lag) but never an exact-version malware match, a known-bad artifact hash or a malware scan verdict.
+Entries for the tenant's package firewall allow list or deny list. The tenant has one of each; every PackageList contributes its entries to one of them, and owns only the entries it declares. With permissionSet the entries go on the lists of that PermissionSet instead, and count only for its members, together with the tenant's. A deny entry always blocks, in every mode, ahead of every other check. An allow entry waives every policy block (thresholds, KEV, exploits, bad actors, end of life, cooldown, version lag) but never an exact-version malware match, a known-bad artifact hash or a malware scan verdict.
 
-An object of this kind can reference `PackageFirewallPolicy` objects. Reference those resources' attributes, or add `depends_on`, so Terraform applies them first.
+An object of this kind can reference `PackageFirewallPolicy`, `PermissionSet` objects. Reference those resources' attributes, or add `depends_on`, so Terraform applies them first.
 
 Manages the `PackageList` config kind through `/config/objects/PackageList/{name}`. Applies are recorded with the provider's `manager`, so a GitOps `vulnetix config apply --prune` leaves this object alone.
 
@@ -94,6 +94,26 @@ resource "vulnesis_package_list" "banned" {
   ]
   list = "deny"
 }
+
+resource "vulnesis_package_list" "build_bots" {
+  name = "build-bots"
+  entries = [
+    {
+      purl   = "pkg:brew/openssl%403"
+      reason = "The release build links against it."
+    },
+    {
+      purl   = "pkg:alpm/aur/yay"
+      reason = "Used by the image build."
+    },
+    {
+      purl   = "pkg:helm/cert-manager"
+      reason = "Cluster bootstrap."
+    },
+  ]
+  list           = "allow"
+  permission_set = "build-bots"
+}
 ```
 
 ### Reference
@@ -129,6 +149,7 @@ resource "vulnesis_package_list" "banned" {
 
 - `annotations` (Map of String) Free key/value notes for people and tools (`metadata.annotations`), such as a ticket link.
 - `labels` (Map of String) Free key/value labels (`metadata.labels`). Stored with the object, never interpreted by the server.
+- `permission_set` (String) The PermissionSet whose lists the entries go on, by its metadata.name, or its UUID when it was made in the console. Left out, they go on the tenant's lists, which count for everybody.
 
 ### Read-Only
 
@@ -140,7 +161,7 @@ resource "vulnesis_package_list" "banned" {
 
 Required:
 
-- `purl` (String) The package, as a purl without qualifiers or subpath. With a version (pkg:npm/lodash@4.17.21) the entry covers that version, and wins over a whole-package entry for it; without one it covers every version. On an allow list a purl whose name is * covers every package in a namespace, matched at a separator, so @acme/* never covers @acme-evil/x: pkg:npm/@acme/* (npm @acme/*), pkg:golang/github.com/acme/* (Go github.com/acme/*, which needs a host and an owner), pkg:maven/com.acme/* (Maven com.acme:*). A namespace entry has no version. The purl type maps to the firewall ecosystem: golang to go, gem to gem, deb to debian, apk to alpine, the rest to the same name.
+- `purl` (String) The package, as a purl without qualifiers or subpath. With a version (pkg:npm/lodash@4.17.21) the entry covers that version, and wins over a whole-package entry for it; without one it covers every version. On an allow list a purl whose name is * covers every package in a namespace, matched at a separator, so @acme/* never covers @acme-evil/x: pkg:npm/@acme/* (npm @acme/*), pkg:golang/github.com/acme/* (Go github.com/acme/*, which needs a host and an owner), pkg:maven/com.acme/* (Maven com.acme:*). A namespace entry has no version. The purl type maps to the firewall ecosystem: golang to go, gem to gem, deb to debian, apk to alpine, brew to homebrew, alpm to aur or arch (pkg:alpm/aur/yay, pkg:alpm/arch/curl), the rest to the same name. An entry for golang counts for go-dev too, and one for brew for homebrew-bottle. An @ that is part of a name is written %40 (pkg:brew/openssl%403).
 
 Optional:
 

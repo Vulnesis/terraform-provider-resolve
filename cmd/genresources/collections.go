@@ -32,6 +32,9 @@ var collections = map[string]collection{
 
 	"PackageList.spec.entries": {false, "packagelist.go keys entries by purl and reads them back sorted by " +
 		"purl; an entry's effect does not depend on its position."},
+	"PermissionSet.spec.members": {false, "permissionset_kind.go compares who is in the set and reads the names " +
+		"back sorted; a login is a member or not."},
+	"PermissionSet.spec.packageFirewall.mirrors": {false, "the mirrors of PackageFirewallPolicy, by (ecosystem, url)."},
 	"PackageFirewallPolicy.spec.mirrors": {false, "pkgfirewall.go matches mirrors by (ecosystem, url) and " +
 		"reads them back sorted by ecosystem then priority; the priority field, not the position, is the order."},
 
